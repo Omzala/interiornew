@@ -1,0 +1,74 @@
+/* ---- the portfolio: a building after dark ---- */
+.bld { position: relative; z-index: 2; background: linear-gradient(#170a24, var(--raat) 46rem); color: var(--moon); padding-top: clamp(96px, 12vw, 190px); overflow: clip; }
+.bld::before { content: ''; position: absolute; inset: 0 0 auto; height: 900px; pointer-events: none; opacity: 0.85; background-image: radial-gradient(1.3px 1.3px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 27% 42%, #fff, transparent), radial-gradient(1.6px 1.6px at 44% 12%, #ffe9cf, transparent), radial-gradient(1px 1px at 58% 33%, #fff, transparent), radial-gradient(1.4px 1.4px at 71% 9%, #fff, transparent), radial-gradient(1px 1px at 83% 27%, #ffe9cf, transparent), radial-gradient(1.5px 1.5px at 93% 45%, #fff, transparent), radial-gradient(1px 1px at 6% 60%, #fff, transparent), radial-gradient(1.2px 1.2px at 36% 66%, #fff, transparent); }
+.bld-head { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px clamp(32px, 6vw, 110px); align-items: end; margin-bottom: clamp(56px, 7vw, 110px); }
+.bld-head .lead { max-width: 30em; }
+.bld-filter { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 20px; }
+.bld-filter button { position: relative; display: inline-flex; align-items: baseline; gap: 7px; min-height: 46px; padding-top: 11px; font-weight: 500; color: var(--moon-soft); transition: color 0.3s; }
+.bld-filter button span { font-size: 14px; opacity: 0.75; }
+.bld-filter button::before { content: ''; position: absolute; left: 50%; top: 1px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--kesar); box-shadow: 0 0 12px 3px rgb(240 166 60 / 0.6); opacity: 0; transform: scale(0.3); transition: opacity 0.35s, transform 0.45s var(--swing); }
+.bld-filter button[aria-pressed='true'] { color: var(--moon); }
+.bld-filter button[aria-pressed='true']::before { opacity: 1; transform: none; }
+@media (hover: hover) { .bld-filter button:hover { color: var(--moon); } }
+
+.bld-block { --wall: #45203c; position: relative; width: min(1500px, 100% - 2 * var(--gutter)); margin: 0 auto; background: linear-gradient(90deg, #351731, var(--wall) 22%, #4b2341 60%, #391934); }
+/* parapet with a jaali pattern cut through to the sky */
+.bld-roof { position: absolute; left: -14px; right: -14px; bottom: calc(100% - 1px); height: 64px; background: linear-gradient(90deg, #3a1a35, #4b2341 40%, #3a1a35); -webkit-mask: linear-gradient(#000 0 0) top / 100% 9px no-repeat, linear-gradient(#000 0 0) bottom / 100% 10px no-repeat, conic-gradient(from 45deg, #0000 0 25%, #000 0) 0 4px / 0 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='46'%3E%3Cpath fill-rule='evenodd' d='M0 0h34v46H0zM17 5l7 9-7 9-7-9zM0 23l7 9-7 9zM34 23l-7 9 7 9zM17 27l6 8-6 8-6-8z'/%3E%3C/svg%3E") left 9px / 34px 46px repeat-x; mask: linear-gradient(#000 0 0) top / 100% 9px no-repeat, linear-gradient(#000 0 0) bottom / 100% 10px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='46'%3E%3Cpath fill-rule='evenodd' d='M0 0h34v46H0zM17 5l7 9-7 9-7-9zM0 23l7 9-7 9zM34 23l-7 9 7 9zM17 27l6 8-6 8-6-8z'/%3E%3C/svg%3E") left 9px / 34px 46px repeat-x; }
+.floor { position: relative; padding: clamp(46px, 5.4vw, 88px) clamp(20px, 4.6vw, 78px) clamp(30px, 3.4vw, 54px); }
+.floor + .floor::before { content: ''; position: absolute; left: -9px; right: -9px; top: -5px; height: 10px; background: linear-gradient(#5c2f50, #34162e); box-shadow: 0 9px 16px -3px rgb(20 6 20 / 0.55); }
+.floor-label { position: absolute; left: clamp(20px, 4.6vw, 78px); top: clamp(15px, 1.7vw, 27px); font-size: 14.5px; color: #a4869b; }
+.floor ul { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(28px, 4.4vw, 76px); }
+.floor li, .win { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.win-frame { position: relative; display: block; align-self: end; }
+.floor--first ul { grid-template-columns: repeat(4, 1fr); column-gap: clamp(22px, 3.2vw, 54px); }
+.floor--ground ul { grid-template-columns: 1fr 1.55fr 1fr 0.74fr; column-gap: clamp(22px, 3vw, 50px); }
+
+.win { position: relative; color: var(--moon); row-gap: 0; }
+.win .doorway { --arch-clip: ellipse(0 0 at 50% 50%); aspect-ratio: 4 / 4.9; transition: transform 0.7s var(--swing); }
+.floor--top .doorway { --arch-clip: inset(0 round 50% 50% 0 0 / 40.8% 40.8% 0 0); }
+.floor--second .win .doorway { aspect-ratio: 4 / 4.1; --arch-clip: inset(0 round 50% 50% 0 0 / 20.5% 20.5% 0 0); }
+.floor--first .win .doorway { aspect-ratio: 4 / 5.3; --arch-clip: inset(0 round 50% 50% 0 0 / 37.7% 37.7% 0 0); }
+.floor--ground .win .doorway { aspect-ratio: auto; height: clamp(230px, 24vw, 400px); --arch-clip: inset(0 round 50% 50% 0 0 / 22% 22% 0 0); }
+.win .photo img { filter: brightness(0.16) saturate(0.6); transition: filter 0.7s; }
+.win.is-lit .photo img { filter: none; }
+.win-sill { position: relative; display: block; height: 11px; margin: 0 -11px; background: linear-gradient(#8b5a78, #5a2f4e); box-shadow: 0 7px 12px -3px rgb(20 6 20 / 0.6); transition: background-color 0.6s; }
+/* light spilling onto the wall */
+.win-frame::before { content: ''; position: absolute; z-index: 0; left: -17%; right: -17%; top: -9%; bottom: -14%; background: radial-gradient(56% 50% at 50% 50%, rgb(255 190 110 / 0.3), transparent 72%); opacity: 0; transition: opacity 0.9s; pointer-events: none; }
+.win.is-lit .win-frame::before { opacity: 1; }
+.win.is-lit .win-sill { background: linear-gradient(#e3b98c, #85506a); }
+.win-text { position: relative; display: grid; align-content: start; padding: 17px 0 0; }
+.win-text strong { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 1.75vw, 28px); line-height: 1.14; letter-spacing: -0.012em; }
+.win-text span { font-size: 15px; line-height: 1.4; color: var(--moon-soft); margin-top: 3px; }
+@media (hover: hover) { .win:hover .doorway { transform: scale(1.022); transform-origin: 50% 100%; } .win:hover .win-text strong { color: #ffd592; } }
+.win:focus-visible { outline-offset: 12px; }
+
+/* the empty flat */
+.yours { position: relative; display: block; height: clamp(250px, 27vw, 450px); border-radius: 999px 999px 0 0; background: linear-gradient(#2c1128, #1c0a1b); box-shadow: inset 0 0 0 9px #5a3050, inset 0 0 0 10.5px #2c1128; overflow: hidden; perspective: 900px; }
+.yours::before { content: ''; position: absolute; inset: 9px; border-radius: inherit; background: radial-gradient(90% 60% at 50% 100%, #ffe3ae, var(--kesar) 45%, #b4603a); }
+.yours i { position: absolute; inset: 9px; border-radius: inherit; background: repeating-linear-gradient(90deg, #6a2744 0 1px, #8a3a5e 6px, #7a2f50 12px, #64233f 18px 19px); transform-origin: 0 50%; transform: rotateY(-13deg); transition: transform 1s var(--swing); }
+.yours i::after { content: ''; position: absolute; right: 16px; top: 55%; width: 9px; height: 9px; border-radius: 50%; background: var(--kesar); }
+.win--yours.is-quiet { opacity: 0.45; transition: opacity 0.4s; }
+@media (hover: hover) { .win--yours:hover .yours i { transform: rotateY(-72deg); } }
+.win--yours:focus-visible .yours i { transform: rotateY(-72deg); }
+.bld-street { height: clamp(64px, 8vw, 130px); margin: 0 calc((100% - 100vw) / 2); background: linear-gradient(#1d0a1c, var(--raat)); box-shadow: 0 -10px 0 #34162e; }
+
+@media (max-width: 900px) {
+  .bld-head { grid-template-columns: 1fr; }
+  .floor--first ul, .floor--ground ul { grid-template-columns: 1fr 1fr; column-gap: clamp(22px, 5vw, 44px); }
+  .floor li { margin-bottom: 34px; }
+  .floor--ground .win .doorway, .yours { height: clamp(210px, 46vw, 400px); }
+}
+@media (max-width: 640px) {
+  .bld-block { width: 100%; }
+  .bld-roof { left: 0; right: 0; }
+  .bld-head { margin-bottom: 104px; }
+  .bld-filter { gap: 0 22px; margin-top: 12px; }
+  .floor { padding: 54px 20px 34px; }
+  .floor + .floor::before { left: 0; right: 0; }
+  .floor ul { grid-template-columns: 1fr 1fr; column-gap: 22px; }
+  .floor--top li:first-child, .floor--second li:last-child { grid-column: 1 / -1; }
+  .floor--top li:first-child .doorway { aspect-ratio: 4 / 4.4; --arch-clip: inset(0 round 50% 50% 0 0 / 45.4% 45.4% 0 0); }
+  .floor--second li:last-child .doorway { aspect-ratio: 4 / 3; --arch-clip: inset(0 round 50% 50% 0 0 / 28% 28% 0 0); }
+  .win-sill { margin: 0 -7px; height: 9px; }
+  .win-text { padding-top: 13px; }
+}

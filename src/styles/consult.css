@@ -1,0 +1,54 @@
+/* ---- consultation: three rooms, one question each ---- */
+.cs { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: stretch; background: var(--pista); color: var(--ink); overflow: hidden; transition: color 0.5s 0.2s; }
+.cs[data-step='2'] { color: var(--moon); }
+/* the next rooms, seen through each other; answering a question scales you through the nearest one */
+.cs-arches { position: absolute; inset: 0; pointer-events: none; }
+.cs-arches i { --d: calc(var(--n) - var(--s)); position: absolute; left: 73%; bottom: 0; width: 44vw; height: min(86vh, 62vw); margin-left: -22vw; border-radius: 22vw 22vw 0 0; transform-origin: 50% 100%; transition: transform 1.15s var(--walk); }
+.cs-arches i:nth-child(1) { --n: 0; background: var(--gulabi); } .cs-arches i:nth-child(2) { --n: 1; background: var(--jamun); } .cs-arches i:nth-child(3) { --n: 2; background: var(--raat); }
+.cs[data-step='0'] i:nth-child(1), .cs[data-step='1'] i:nth-child(2), .cs[data-step='2'] i:nth-child(3) { transform: none; }
+.cs[data-step='0'] i:nth-child(2), .cs[data-step='1'] i:nth-child(3) { transform: scale(0.8); }
+.cs[data-step='0'] i:nth-child(3) { transform: scale(0.62); }
+.cs[data-step='1'] i:nth-child(1), .cs[data-step='2'] i:nth-child(1), .cs[data-step='2'] i:nth-child(2) { transform: scale(5.4); }
+.cs-grid { position: relative; display: grid; grid-template-columns: 1fr 44vw; gap: 3vw; padding-top: 96px; padding-bottom: 40px; }
+.cs-main { display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 2.2vh, 26px); min-width: 0; }
+.cs-door { position: absolute; bottom: 0; left: 73%; width: 20.6vw; margin-left: -10.3vw; }
+.cs-door .doorway { height: calc(min(86vh, 62vw) * 0.5); --arch-clip: inset(0 round 10.3vw 10.3vw 0 0); }
+.cs-top { display: flex; align-items: center; gap: 16px; }
+.cs-top ol { display: flex; gap: 7px; }
+.cs-top li { width: 17px; height: 22px; border: 1.8px solid currentColor; border-radius: 9px 9px 1px 1px; opacity: 0.45; transition: background-color 0.4s, opacity 0.4s; }
+.cs-top li.is-now { opacity: 1; } .cs-top li.is-done { opacity: 1; background: currentColor; }
+.cs h1 { outline: none; margin-left: -0.03em; font-size: clamp(38px, 5vw, 80px); animation: room-in 0.8s var(--swing) 0.18s both; }
+.cs-body { display: grid; gap: 22px; animation: room-in 0.8s var(--swing) 0.28s both; }
+@keyframes room-in { from { opacity: 0; transform: scale(0.9); } }
+.cs-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cs-kinds button { display: grid; align-content: space-between; justify-items: start; gap: 26px; min-height: 154px; padding: 20px 20px 15px; text-align: left; background: rgb(238 241 234 / 0.74); border-radius: 5px; transition: background-color 0.35s, color 0.35s, transform 0.5s var(--swing); }
+.cs-kinds strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(25px, 2.1vw, 34px); line-height: 1.15; }
+.cs-kinds span { line-height: 1.35; }
+.cs-kinds [aria-pressed='true'] { background: var(--ink); color: var(--chuna); }
+@media (hover: hover) { .cs-kinds button:hover { transform: translateY(-4px); background: var(--chuna); } .cs-kinds [aria-pressed='true']:hover { background: var(--ink); } }
+.cs-spaces { display: flex; flex-wrap: wrap; gap: 9px; }
+.cs-spaces button { display: inline-flex; align-items: center; gap: 9px; min-height: 52px; padding: 3px 20px 0 16px; border-radius: 26px 26px 5px 5px; background: rgb(238 241 234 / 0.76); font-weight: 500; transition: background-color 0.3s, color 0.3s; }
+.cs-spaces [aria-pressed='true'] { background: var(--ink); color: var(--chuna); }
+.cs-area { border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cs-area legend { font-weight: 500; padding-bottom: 8px; }
+.cs-area label { position: relative; }
+.cs-area input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.cs-area span { display: inline-flex; align-items: center; min-height: 48px; padding: 3px 19px 0; border-radius: 5px; box-shadow: inset 0 0 0 1.5px currentColor; font-weight: 500; }
+.cs-area input:checked + span { background: var(--ink); color: var(--chuna); box-shadow: none; }
+.cs[data-step='2'] .cs-area input:checked + span { background: var(--moon); color: var(--ink); }
+.cs-area input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 3px; }
+#cs-form { display: grid; gap: 20px; max-width: 620px; }
+.cs .field input { border-color: rgb(244 232 225 / 0.6); } .cs .field input:focus { border-color: var(--kesar); box-shadow: 0 1.5px 0 var(--kesar); } .cs .field ::placeholder { color: #d9b4c4; }
+.cs-brief { max-width: 40em; padding-top: 14px; border-top: 1.5px solid color-mix(in srgb, currentColor 26%, transparent); }
+.cs-look { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 5px; }
+.cs-look i { width: 18px; height: 22px; border-radius: 9px 9px 1px 1px; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.5); }
+.cs-look button { min-height: 36px; text-decoration: underline; text-underline-offset: 3px; padding: 0 6px; }
+.cs-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; min-height: 56px; }
+.cs-back { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 500; padding-top: 2px; }
+@media (max-width: 900px) {
+  .cs-grid { grid-template-columns: 1fr; padding-top: 84px; } .cs-door { display: none; }
+  .cs-arches i { left: 50%; width: 92vw; height: 62vh; margin-left: -46vw; border-radius: 46vw 46vw 0 0; }
+  .cs-main { justify-content: flex-start; }
+  .cs-kinds button { min-height: 128px; gap: 14px; padding: 15px 15px 11px; }
+}
+@media (max-width: 360px) { .cs-kinds { grid-template-columns: 1fr; } .cs-kinds button { min-height: 0; } }

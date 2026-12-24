@@ -1,266 +1,332 @@
 {
-    "/projects/aaranya-99/img_2200.jpg":  {
-                                              "height":  2160,
-                                              "width":  2880
-                                          },
-    "/projects/aaranya-99/img_2201.jpg":  {
-                                              "height":  1882,
-                                              "width":  2509
-                                          },
-    "/projects/aaranya-99/img_2203.jpg":  {
-                                              "height":  1278,
-                                              "width":  1704
-                                          },
-    "/projects/ankleshwar/img_2205.jpg":  {
-                                              "height":  2160,
-                                              "width":  2880
-                                          },
-    "/projects/ankleshwar/img_2206.jpg":  {
-                                              "height":  2160,
-                                              "width":  2880
-                                          },
-    "/projects/ankleshwar/img_2207.jpg":  {
-                                              "height":  2122,
-                                              "width":  2829
-                                          },
-    "/projects/ankleshwar/img_2209.jpg":  {
-                                              "height":  2160,
-                                              "width":  3840
-                                          },
-    "/projects/ankleshwar/img_2210.jpg":  {
-                                              "height":  2160,
-                                              "width":  2880
-                                          },
-    "/projects/ankleshwar/img_2211.jpg":  {
-                                              "height":  2160,
-                                              "width":  2880
-                                          },
-    "/projects/auro-vivanta/img_2212.jpg":  {
-                                                "height":  2160,
-                                                "width":  2880
-                                            },
-    "/projects/auro-vivanta/img_2214.jpg":  {
-                                                "height":  1911,
-                                                "width":  2548
-                                            },
-    "/projects/auro-vivanta/img_2217.jpg":  {
-                                                "height":  1909,
-                                                "width":  2546
-                                            },
-    "/projects/auro-vivanta/img_2218.jpg":  {
-                                                "height":  2160,
-                                                "width":  2880
-                                            },
-    "/projects/auro-vivanta/img_2219.jpg":  {
-                                                "height":  2160,
-                                                "width":  2880
-                                            },
-    "/projects/hiya-horizon/img_1456.jpg":  {
-                                                "height":  1825,
-                                                "width":  2433
-                                            },
-    "/projects/hiya-horizon/img_1469.jpg":  {
-                                                "height":  2144,
-                                                "width":  2858
-                                            },
-    "/projects/hiya-horizon/img_2220.jpg":  {
-                                                "height":  1902,
-                                                "width":  2536
-                                            },
-    "/projects/hiya-horizon/img_2221.jpg":  {
-                                                "height":  2160,
-                                                "width":  3840
-                                            },
-    "/projects/hiya-horizon/img_2227.jpg":  {
-                                                "height":  929,
-                                                "width":  1640
-                                            },
-    "/projects/krishnapark-waghodia/img_2169.jpg":  {
-                                                        "height":  896,
-                                                        "width":  1187
-                                                    },
-    "/projects/krishnapark-waghodia/img_2171.jpg":  {
-                                                        "height":  896,
-                                                        "width":  1187
-                                                    },
-    "/projects/samriddhi-60-onyx/img_1446.jpg":  {
-                                                     "height":  2116,
-                                                     "width":  2821
-                                                 },
-    "/projects/samriddhi-60-onyx/img_1449.jpg":  {
-                                                     "height":  1949,
-                                                     "width":  2598
-                                                 },
-    "/projects/samriddhi-60-onyx/img_1474.jpg":  {
-                                                     "height":  1648,
-                                                     "width":  1167
-                                                 },
-    "/projects/samriddhi-60-onyx/img_2225.jpg":  {
-                                                     "height":  875,
-                                                     "width":  1167
-                                                 },
-    "/projects/samriddhi-60-onyx/img_2226.jpg":  {
-                                                     "height":  887,
-                                                     "width":  1183
-                                                 },
-    "/projects/vriund-residences/img_1661.jpg":  {
-                                                     "height":  2160,
-                                                     "width":  2880
-                                                 },
-    "/projects/vriund-residences/img_1666.jpg":  {
-                                                     "height":  2160,
-                                                     "width":  2880
-                                                 },
-    "/projects/vriund-residences/img_1667.jpg":  {
-                                                     "height":  2060,
-                                                     "width":  2747
-                                                 },
-    "/projects/vriund-residences/img_1671.jpg":  {
-                                                     "height":  2160,
-                                                     "width":  2880
-                                                 },
-    "/projects/vriund-residences/img_1682.jpg":  {
-                                                     "height":  2160,
-                                                     "width":  2880
-                                                 },
-    "/projects/vriund-residences/img_1684.jpg":  {
-                                                     "height":  1933,
-                                                     "width":  1450
-                                                 },
-    "/projects/vriund-residences/img_1747.jpg":  {
-                                                     "height":  768,
-                                                     "width":  1024
-                                                 },
-    "/projects/vriund-residences/img_1759.jpg":  {
-                                                     "height":  767,
-                                                     "width":  1023
-                                                 },
-    "/projects/vriund-residences/img_1844.jpg":  {
-                                                     "height":  1085,
-                                                     "width":  814
-                                                 },
-    "/projects/vriund-residences/img_1859.jpg":  {
-                                                     "height":  683,
-                                                     "width":  911
-                                                 },
-    "/projects/vriund-residences/img_1868.jpg":  {
-                                                     "height":  2159,
-                                                     "width":  2879
-                                                 },
-    "/projects/vriund-residences/img_1878.jpg":  {
-                                                     "height":  952,
-                                                     "width":  1270
-                                                 },
-    "/projects/ahmedabad-office/img_2182.jpg":  {
-                                                    "height":  1495,
-                                                    "width":  1994
-                                                },
-    "/projects/ahmedabad-office/img_2186.jpg":  {
-                                                    "height":  2145,
-                                                    "width":  2861
-                                                },
-    "/projects/ahmedabad-office/img_2189.jpg":  {
-                                                    "height":  2106,
-                                                    "width":  2808
-                                                },
-    "/projects/ahmedabad-office/img_2190.jpg":  {
-                                                    "height":  2138,
-                                                    "width":  2851
-                                                },
-    "/projects/janmahal-sayajigunj-office/img_2114.jpg":  {
-                                                              "height":  2325,
-                                                              "width":  3100
-                                                          },
-    "/projects/janmahal-sayajigunj-office/img_2116.jpg":  {
-                                                              "height":  3387,
-                                                              "width":  2540
-                                                          },
-    "/projects/janmahal-sayajigunj-office/img_2120.jpg":  {
-                                                              "height":  3947,
-                                                              "width":  5263
-                                                          },
-    "/projects/janmahal-sayajigunj-office/img_2130.jpg":  {
-                                                              "height":  3992,
-                                                              "width":  5323
-                                                          },
-    "/projects/janmahal-sayajigunj-office/img_2138.jpg":  {
-                                                              "height":  3324,
-                                                              "width":  4432
-                                                          },
-    "/projects/janmahal-sayajigunj-office/img_2141.jpg":  {
-                                                              "height":  3847,
-                                                              "width":  5129
-                                                          },
-    "/projects/manjalpur-office/img_2044.jpg":  {
-                                                    "height":  4118,
-                                                    "width":  6177
-                                                },
-    "/projects/manjalpur-office/img_2048.jpg":  {
-                                                    "height":  3802,
-                                                    "width":  5546
-                                                },
-    "/projects/manjalpur-office/img_2052.jpg":  {
-                                                    "height":  4118,
-                                                    "width":  6177
-                                                },
-    "/projects/manjalpur-office/img_2063.jpg":  {
-                                                    "height":  4120,
-                                                    "width":  6180
-                                                },
-    "/projects/manjalpur-office/img_2064.jpg":  {
-                                                    "height":  4122,
-                                                    "width":  6183
-                                                },
-    "/projects/manjalpur-office/img_2069.jpg":  {
-                                                    "height":  3643,
-                                                    "width":  5466
-                                                },
-    "/projects/racecourse-office/img_2005.jpg":  {
-                                                     "height":  4119,
-                                                     "width":  6178
-                                                 },
-    "/projects/racecourse-office/img_2035.jpg":  {
-                                                     "height":  3813,
-                                                     "width":  5720
-                                                 },
-    "/projects/racecourse-office/img_2038.jpg":  {
-                                                     "height":  3865,
-                                                     "width":  4555
-                                                 },
-    "/projects/studio/img_2094.jpg":  {
-                                          "height":  4961,
-                                          "width":  3974
-                                      },
-    "/projects/studio/img_2095.jpg":  {
-                                          "height":  3976,
-                                          "width":  3384
-                                      },
-    "/projects/studio/img_2097.jpg":  {
-                                          "height":  3881,
-                                          "width":  5803
-                                      },
-    "/projects/studio/img_2098.jpg":  {
-                                          "height":  3799,
-                                          "width":  5398
-                                      },
-    "/projects/jayant-packing/img_2193.jpg":  {
-                                                  "height":  2160,
-                                                  "width":  2880
-                                              },
-    "/projects/jayant-packing/img_2194.jpg":  {
-                                                  "height":  2160,
-                                                  "width":  2880
-                                              },
-    "/projects/jayant-packing/img_2195.jpg":  {
-                                                  "height":  2160,
-                                                  "width":  2880
-                                              },
-    "/projects/jayant-packing/img_2196.jpg":  {
-                                                  "height":  2160,
-                                                  "width":  2880
-                                              },
-    "/projects/jayant-packing/img_2199.jpg":  {
-                                                  "height":  2160,
-                                                  "width":  2880
-                                              }
+ "/projects/aaranya-99/img_2200.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#968064"
+ },
+ "/projects/aaranya-99/img_2201.jpg": {
+  "width": 2509,
+  "height": 1882,
+  "color": "#947e62"
+ },
+ "/projects/aaranya-99/img_2203.jpg": {
+  "width": 1704,
+  "height": 1278,
+  "color": "#a49574"
+ },
+ "/projects/ahmedabad-office/img_2182.jpg": {
+  "width": 1994,
+  "height": 1495,
+  "color": "#838278"
+ },
+ "/projects/ahmedabad-office/img_2186.jpg": {
+  "width": 2861,
+  "height": 2145,
+  "color": "#b0aea5"
+ },
+ "/projects/ahmedabad-office/img_2189.jpg": {
+  "width": 2808,
+  "height": 2106,
+  "color": "#abaaa4"
+ },
+ "/projects/ahmedabad-office/img_2190.jpg": {
+  "width": 2851,
+  "height": 2138,
+  "color": "#a39e98"
+ },
+ "/projects/ankleshwar/img_2205.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#918584"
+ },
+ "/projects/ankleshwar/img_2206.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#9a897b"
+ },
+ "/projects/ankleshwar/img_2207.jpg": {
+  "width": 2829,
+  "height": 2122,
+  "color": "#a49492"
+ },
+ "/projects/ankleshwar/img_2209.jpg": {
+  "width": 3840,
+  "height": 2160,
+  "color": "#695c49"
+ },
+ "/projects/ankleshwar/img_2210.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#947f72"
+ },
+ "/projects/ankleshwar/img_2211.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#76747d"
+ },
+ "/projects/auro-vivanta/img_2212.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#bbb6a9"
+ },
+ "/projects/auro-vivanta/img_2214.jpg": {
+  "width": 2548,
+  "height": 1911,
+  "color": "#b3b4bd"
+ },
+ "/projects/auro-vivanta/img_2217.jpg": {
+  "width": 2546,
+  "height": 1909,
+  "color": "#aca594"
+ },
+ "/projects/auro-vivanta/img_2218.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#a79b8e"
+ },
+ "/projects/auro-vivanta/img_2219.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#bdb8b1"
+ },
+ "/projects/hiya-horizon/img_1456.jpg": {
+  "width": 2433,
+  "height": 1825,
+  "color": "#bea88c"
+ },
+ "/projects/hiya-horizon/img_1469.jpg": {
+  "width": 2858,
+  "height": 2144,
+  "color": "#bfa384"
+ },
+ "/projects/hiya-horizon/img_2220.jpg": {
+  "width": 2536,
+  "height": 1902,
+  "color": "#ab9982"
+ },
+ "/projects/hiya-horizon/img_2221.jpg": {
+  "width": 3840,
+  "height": 2160,
+  "color": "#b4a394"
+ },
+ "/projects/hiya-horizon/img_2227.jpg": {
+  "width": 1640,
+  "height": 929,
+  "color": "#b5b2b0"
+ },
+ "/projects/janmahal-sayajigunj-office/img_2114.jpg": {
+  "width": 3100,
+  "height": 2325,
+  "color": "#92886f"
+ },
+ "/projects/janmahal-sayajigunj-office/img_2116.jpg": {
+  "width": 2540,
+  "height": 3387,
+  "color": "#b2a081"
+ },
+ "/projects/janmahal-sayajigunj-office/img_2120.jpg": {
+  "width": 5263,
+  "height": 3947,
+  "color": "#8a8c77"
+ },
+ "/projects/janmahal-sayajigunj-office/img_2130.jpg": {
+  "width": 5323,
+  "height": 3992,
+  "color": "#c7bba4"
+ },
+ "/projects/janmahal-sayajigunj-office/img_2138.jpg": {
+  "width": 4432,
+  "height": 3324,
+  "color": "#aeab9a"
+ },
+ "/projects/janmahal-sayajigunj-office/img_2141.jpg": {
+  "width": 5129,
+  "height": 3847,
+  "color": "#b9ae93"
+ },
+ "/projects/jayant-packing/img_2193.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#908c89"
+ },
+ "/projects/jayant-packing/img_2194.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#9e918a"
+ },
+ "/projects/jayant-packing/img_2195.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#aca2a0"
+ },
+ "/projects/jayant-packing/img_2196.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#acaab0"
+ },
+ "/projects/jayant-packing/img_2199.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#af9a95"
+ },
+ "/projects/krishnapark-waghodia/img_2169.jpg": {
+  "width": 1187,
+  "height": 896,
+  "color": "#a29889"
+ },
+ "/projects/krishnapark-waghodia/img_2171.jpg": {
+  "width": 1187,
+  "height": 896,
+  "color": "#a39a8b"
+ },
+ "/projects/manjalpur-office/img_2044.jpg": {
+  "width": 6177,
+  "height": 4118,
+  "color": "#b0b2af"
+ },
+ "/projects/manjalpur-office/img_2048.jpg": {
+  "width": 5546,
+  "height": 3802,
+  "color": "#a1a09d"
+ },
+ "/projects/manjalpur-office/img_2052.jpg": {
+  "width": 6177,
+  "height": 4118,
+  "color": "#a29f9c"
+ },
+ "/projects/manjalpur-office/img_2063.jpg": {
+  "width": 6180,
+  "height": 4120,
+  "color": "#aca49a"
+ },
+ "/projects/manjalpur-office/img_2064.jpg": {
+  "width": 6183,
+  "height": 4122,
+  "color": "#aa9f93"
+ },
+ "/projects/manjalpur-office/img_2069.jpg": {
+  "width": 5466,
+  "height": 3643,
+  "color": "#bfb4a8"
+ },
+ "/projects/racecourse-office/img_2005.jpg": {
+  "width": 6178,
+  "height": 4119,
+  "color": "#a09c96"
+ },
+ "/projects/racecourse-office/img_2035.jpg": {
+  "width": 5720,
+  "height": 3813,
+  "color": "#aaa69c"
+ },
+ "/projects/racecourse-office/img_2038.jpg": {
+  "width": 4555,
+  "height": 3865,
+  "color": "#c0b6a8"
+ },
+ "/projects/samriddhi-60-onyx/img_1446.jpg": {
+  "width": 2821,
+  "height": 2116,
+  "color": "#a4a3ad"
+ },
+ "/projects/samriddhi-60-onyx/img_1449.jpg": {
+  "width": 2598,
+  "height": 1949,
+  "color": "#bfac96"
+ },
+ "/projects/samriddhi-60-onyx/img_1474.jpg": {
+  "width": 1167,
+  "height": 1648,
+  "color": "#b8aca4"
+ },
+ "/projects/samriddhi-60-onyx/img_2225.jpg": {
+  "width": 1167,
+  "height": 875,
+  "color": "#95877a"
+ },
+ "/projects/samriddhi-60-onyx/img_2226.jpg": {
+  "width": 1183,
+  "height": 887,
+  "color": "#a89687"
+ },
+ "/projects/studio/img_2094.jpg": {
+  "width": 3974,
+  "height": 4961,
+  "color": "#a59f8f"
+ },
+ "/projects/studio/img_2095.jpg": {
+  "width": 3384,
+  "height": 3976,
+  "color": "#9d9589"
+ },
+ "/projects/studio/img_2097.jpg": {
+  "width": 5803,
+  "height": 3881,
+  "color": "#9c9488"
+ },
+ "/projects/studio/img_2098.jpg": {
+  "width": 5398,
+  "height": 3799,
+  "color": "#9a958f"
+ },
+ "/projects/vriund-residences/img_1661.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#aca7a3"
+ },
+ "/projects/vriund-residences/img_1666.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#998f8b"
+ },
+ "/projects/vriund-residences/img_1667.jpg": {
+  "width": 2747,
+  "height": 2060,
+  "color": "#b2a49c"
+ },
+ "/projects/vriund-residences/img_1671.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#9c9792"
+ },
+ "/projects/vriund-residences/img_1682.jpg": {
+  "width": 2880,
+  "height": 2160,
+  "color": "#a89e8f"
+ },
+ "/projects/vriund-residences/img_1684.jpg": {
+  "width": 1450,
+  "height": 1933,
+  "color": "#aea191"
+ },
+ "/projects/vriund-residences/img_1747.jpg": {
+  "width": 1024,
+  "height": 768,
+  "color": "#948979"
+ },
+ "/projects/vriund-residences/img_1759.jpg": {
+  "width": 1023,
+  "height": 767,
+  "color": "#907d65"
+ },
+ "/projects/vriund-residences/img_1844.jpg": {
+  "width": 814,
+  "height": 1085,
+  "color": "#664d38"
+ },
+ "/projects/vriund-residences/img_1859.jpg": {
+  "width": 911,
+  "height": 683,
+  "color": "#a59582"
+ },
+ "/projects/vriund-residences/img_1868.jpg": {
+  "width": 2879,
+  "height": 2159,
+  "color": "#a19c8c"
+ },
+ "/projects/vriund-residences/img_1878.jpg": {
+  "width": 1270,
+  "height": 952,
+  "color": "#8a7a6e"
+ }
 }

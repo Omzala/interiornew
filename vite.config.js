@@ -5,8 +5,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   build: {
-    // three.js lives in its own lazily loaded chunk (~590 kB, ~150 kB gzipped)
-    // that only downloads when the hero's 3D room mounts.
+    // three.js lives in its own lazily loaded chunk that only downloads when the 3D house starts.
     chunkSizeWarningLimit: 700,
   },
+  // Bundle everything into the prerender build so it runs with plain node.
+  ssr: { noExternal: true },
 })

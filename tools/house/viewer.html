@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;height:100%;background:#222}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas>
+<script type=module>
+import { createHouse, at } from '/src/three/house.js';
+const c = document.getElementById('c');
+try {
+  const t0 = performance.now(); const h = await createHouse(c, { quality: 'high' }); window.h = h; window.at = at; h.resize(innerWidth, innerHeight, devicePixelRatio);
+  await h.loadMoods(); window.shot = (s, t = 3.2) => { const st = h.state; for (const [k, v] of Object.entries(s)) { if (k === 'cam' || k === 'look') st[k].copy(at(...v)); else st[k] = v; } h.render(t); h.renderer.getContext().finish(); return { calls: h.renderer.info.render.calls, tris: h.renderer.info.render.triangles }; };
+  window.ready = Math.round(performance.now() - t0);
+} catch (e) { window.err = String(e.stack || e); console.error(e); }
+</script>

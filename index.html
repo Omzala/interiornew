@@ -1,27 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#15120f" />
-    <title>Anvee Interiors — Residential & Commercial Interior Design</title>
-    <meta
-      name="description"
-      content="Anvee Interiors is an interior design studio creating elegant residential and commercial spaces with natural materials, considered light and fine craftsmanship."
-    />
-    <meta property="og:title" content="Anvee Interiors" />
-    <meta property="og:description" content="Residential & commercial interior design studio." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--head-->
+    <meta name="theme-color" content="#c3d1c4" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/gotu.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hind-vadodara-400.woff2" as="font" type="font/woff2" crossorigin />
+    <!--home-->
+    <link rel="preload" as="image" type="image/avif" href="/stills/door-wide.avif" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" href="/stills/door-tall.avif" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
+    <!--/home-->
+    <script>
+      // Decide before first paint whether this device gets the walk through the 3D house.
+      (function (d) {
+        var c = d.classList, m = window.matchMedia;
+        c.add('js');
+        var calm = m('(prefers-reduced-motion: reduce)').matches;
+        var n = navigator.connection || {};
+        var thin = n.saveData || /(^|-)2g$/.test(n.effectiveType || '');
+        var gl = false;
+        try { gl = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+        if (gl && !calm && !thin && 'DecompressionStream' in window) c.add('house-on');
+        if (calm) c.add('calm');
+      })(document.documentElement);
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

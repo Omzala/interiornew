@@ -2,7 +2,7 @@ import imageDetails from './project-images.json';
 
 /*
  * Project library: originals are in project photos/. Generate web copies with
- * scripts/prepare-project-photos.ps1. Each image tuple is [file ID, caption, tag].
+ * `npm run photos`. Each image tuple is [file ID, caption, tag].
  * Add year, area and location only when known; omitted metadata stays hidden.
  */
 const photo = (slug, id) => `/projects/${slug}/img_${id}.jpg`;
@@ -36,7 +36,9 @@ export const categories = {
 
 export const projects = [
   {
-    slug: 'hiya-horizon', title: 'Hiya Horizon', category: 'residential',
+    slug: 'hiya-horizon', metaTitle: 'Hiya Horizon Home Interiors | Anvee Interiors, Vadodara',
+    summary: 'Hiya Horizon home interiors by Anvee Interiors, Vadodara: a living room with plaster arches, a fluted TV wall, a compact kitchen and two calm bedrooms.',
+    title: 'Hiya Horizon', category: 'residential',
     type: 'Home Interiors', cover: photo('hiya-horizon', 1469),
     description: 'Soft curves, pale finishes and warm wood bring the living spaces together. A fluted television wall, a compact kitchen and individually detailed bedrooms carry the same calm palette through the home.',
     images: gallery('hiya-horizon', [
@@ -48,7 +50,9 @@ export const projects = [
     ]),
   },
   {
-    slug: 'vriund-residences', title: 'Vriund Residences', category: 'residential',
+    slug: 'vriund-residences', metaTitle: 'Vriund Residences Home Interiors | Anvee Interiors',
+    summary: 'Two Vriund homes by Anvee Interiors, Vadodara: curved sofas, a burgundy kitchen, a dining corner under a statement pendant and lit headboard walls.',
+    title: 'Vriund Residences', category: 'residential',
     type: 'Two Residential Properties', cover: photo('vriund-residences', 1661),
     description: 'A collection of interiors across two Vriund properties. Sculptural seating, layered lighting and tailored storage connect the living spaces, while each kitchen and bedroom has its own material palette and character.',
     images: gallery('vriund-residences', [
@@ -67,7 +71,9 @@ export const projects = [
     ]),
   },
   {
-    slug: 'auro-vivanta', title: 'Auro Vivanta', category: 'residential',
+    slug: 'auro-vivanta', metaTitle: 'Auro Vivanta Home Interiors | Anvee Interiors, Vadodara',
+    summary: 'Auro Vivanta home interiors by Anvee Interiors, Vadodara: rounded seating, arched cabinetry and bedrooms in cream, grey and blue.',
+    title: 'Auro Vivanta', category: 'residential',
     type: 'Home Interiors', cover: photo('auro-vivanta', 2218),
     description: 'A gentle palette of cream, grey and blue runs through the living room and bedrooms. Rounded furniture, arched cabinetry and finely detailed wall panels give everyday spaces a quiet sense of character.',
     images: gallery('auro-vivanta', [
@@ -79,7 +85,9 @@ export const projects = [
     ]),
   },
   {
-    slug: 'samriddhi-60-onyx', title: 'Samriddhi 60 Onyx', category: 'residential',
+    slug: 'samriddhi-60-onyx', metaTitle: 'Samriddhi 60 Onyx Home Interiors | Anvee Interiors',
+    summary: 'Samriddhi 60 Onyx home interiors by Anvee Interiors, Vadodara: panelled walls, deep green seating, an arched headboard and warm lighting.',
+    title: 'Samriddhi 60 Onyx', category: 'residential',
     type: 'Home Interiors', cover: photo('samriddhi-60-onyx', 2225),
     description: 'Panelled walls, soft upholstery and warm lighting define this home. The living room pairs deep-toned seating with pale finishes, while the bedrooms explore patterned headboards and carefully framed lighting.',
     images: gallery('samriddhi-60-onyx', [
@@ -91,7 +99,9 @@ export const projects = [
     ]),
   },
   {
-    slug: 'aaranya-99', title: 'Aaranya 99', category: 'residential',
+    slug: 'aaranya-99', metaTitle: 'Aaranya 99 Home Interiors | Anvee Interiors, Vadodara',
+    summary: 'Aaranya 99 home interiors by Anvee Interiors, Vadodara: a warm lounge, a kitchen with a breakfast counter and a sculpted bedroom wall.',
+    title: 'Aaranya 99', category: 'residential',
     type: 'Home Interiors', cover: photo('aaranya-99', 2200),
     description: 'Warm neutrals, reflective surfaces and framed wall details connect the lounge and kitchen. A breakfast counter creates a compact gathering spot, while sculpted bedroom panels introduce a softer, more intimate mood.',
     images: gallery('aaranya-99', [
@@ -101,7 +111,9 @@ export const projects = [
     ]),
   },
   {
-    slug: 'ankleshwar', title: 'Ankleshwar Residence', category: 'residential',
+    slug: 'ankleshwar', metaTitle: 'Ankleshwar Home Interiors | Anvee Interiors',
+    summary: 'A home in Ankleshwar by Anvee Interiors: a green-accented living room and five bedrooms, each with its own feature wall.',
+    title: 'Ankleshwar Residence', category: 'residential',
     location: 'Ankleshwar', type: 'Home Interiors', cover: photo('ankleshwar', 2209),
     description: 'A green-accented living room anchors a series of individually styled bedrooms. Wood finishes, textured headboards and restrained lighting bring warmth to the simple, practical layouts.',
     images: gallery('ankleshwar', [
@@ -114,7 +126,9 @@ export const projects = [
     ]),
   },
   {
-    slug: 'janmahal-sayajigunj-office', title: 'Janmahal Sayajigunj Office', category: 'commercial',
+    slug: 'janmahal-sayajigunj-office', metaTitle: 'Sayajigunj Office Interiors, Vadodara | Anvee Interiors',
+    summary: 'Office and classrooms in Sayajigunj, Vadodara, by Anvee Interiors: timber ceilings, vertical screens and travel-inspired wall graphics.',
+    title: 'Janmahal Sayajigunj Office', category: 'commercial',
     location: 'Sayajigunj', type: 'Office & Learning Spaces', cover: photo('janmahal-sayajigunj-office', 2114),
     description: 'A softly lit reception leads into glazed workspaces and classrooms. Timber ceilings, vertical screens and travel-inspired wall graphics create a consistent identity across the office.',
     images: gallery('janmahal-sayajigunj-office', [
@@ -127,7 +141,9 @@ export const projects = [
     ]),
   },
   {
-    slug: 'manjalpur-office', title: 'Manjalpur Office', category: 'commercial',
+    slug: 'manjalpur-office', metaTitle: 'Manjalpur Office Interiors, Vadodara | Anvee Interiors',
+    summary: 'Office and classrooms in Manjalpur, Vadodara, by Anvee Interiors: a fluted blue-grey reception desk, glazed rooms and acoustic panels.',
+    title: 'Manjalpur Office', category: 'commercial',
     location: 'Manjalpur', type: 'Office & Learning Spaces', cover: photo('manjalpur-office', 2069),
     description: 'Pale finishes and blue-green accents connect the reception, open workstations and teaching spaces. Curved ceiling lighting and glazed partitions keep the interiors bright and visually connected.',
     images: gallery('manjalpur-office', [
@@ -140,7 +156,9 @@ export const projects = [
     ]),
   },
   {
-    slug: 'racecourse-office', title: 'Racecourse Office', category: 'commercial',
+    slug: 'racecourse-office', metaTitle: 'Race Course Office Interiors, Vadodara | Anvee Interiors',
+    summary: 'Office interiors at Race Course, Vadodara, by Anvee Interiors: a meeting room with geometric wall panels, open workstations and a compact reception.',
+    title: 'Racecourse Office', category: 'commercial',
     location: 'Racecourse', type: 'Office Interiors', cover: photo('racecourse-office', 2005),
     description: 'A shared meeting space, open workstations and a compact reception form this office. Geometric wall panels, timber accents and a light palette bring the different working areas together.',
     images: gallery('racecourse-office', [
@@ -150,7 +168,9 @@ export const projects = [
     ]),
   },
   {
-    slug: 'ahmedabad-office', title: 'Ahmedabad Office', category: 'commercial',
+    slug: 'ahmedabad-office', metaTitle: 'Ahmedabad Office Interiors | Anvee Interiors',
+    summary: 'Office interiors in Ahmedabad by Anvee Interiors, Vadodara: a fluted reception desk, a timber ceiling and glazed, shared workspaces.',
+    title: 'Ahmedabad Office', category: 'commercial',
     location: 'Ahmedabad', type: 'Office Interiors', cover: photo('ahmedabad-office', 2182),
     description: 'A fluted reception desk and timber ceiling welcome visitors into a bright office. Glazed partitions, shared workstations and destination-themed graphics shape the spaces beyond.',
     images: gallery('ahmedabad-office', [
@@ -161,7 +181,9 @@ export const projects = [
     ]),
   },
   {
-    slug: 'studio', title: 'Studio', category: 'commercial',
+    slug: 'studio', metaTitle: 'Recording Studio Interiors | Anvee Interiors, Vadodara',
+    summary: 'A recording studio by Anvee Interiors, Vadodara: soft seating, textured wall panels and warm overhead light for conversation and recording.',
+    title: 'Studio', category: 'commercial',
     type: 'Recording Studio', cover: photo('studio', 2097),
     description: 'Soft seating, textured wall panels and warm overhead lighting create an intimate studio setting. The arrangement accommodates both conversation and recording within a compact, carefully detailed space.',
     images: gallery('studio', [
@@ -172,7 +194,9 @@ export const projects = [
     ]),
   },
   {
-    slug: 'krishnapark-waghodia', title: 'Krishnapark Waghodia', category: 'hospitality',
+    slug: 'krishnapark-waghodia', metaTitle: 'Krishnapark Restaurant Interiors, Waghodia | Anvee Interiors',
+    summary: 'Krishnapark restaurant interiors in Waghodia by Anvee Interiors: turquoise seating, woven pendant lights, warm timber and long banquettes.',
+    title: 'Krishnapark Waghodia', category: 'hospitality',
     location: 'Waghodia', type: 'Restaurant Interiors', cover: photo('krishnapark-waghodia', 2169),
     description: 'Turquoise seating, woven pendant lights and warm timber give this dining space its identity. Long banquettes and generous windows create a bright, welcoming setting around the tables.',
     images: gallery('krishnapark-waghodia', [
@@ -181,7 +205,9 @@ export const projects = [
     ]),
   },
   {
-    slug: 'jayant-packing', title: 'Jayant Packing', category: 'industrial',
+    slug: 'jayant-packing', metaTitle: 'Jayant Packing Office Interiors | Anvee Interiors, Vadodara',
+    summary: 'Industrial office interiors for Jayant Packing by Anvee Interiors, Vadodara: reception, meeting rooms and workstations in glass and timber.',
+    title: 'Jayant Packing', category: 'industrial',
     type: 'Industrial Office', cover: photo('jayant-packing', 2199),
     description: 'A workplace concept for Jayant Packing, bringing together reception, meeting rooms and focused workstations. Glass partitions, pale surfaces and timber accents balance a practical layout with a welcoming arrival.',
     images: gallery('jayant-packing', [
@@ -193,17 +219,6 @@ export const projects = [
     ]),
   },
 ];
-
-export const normalizeImage = (img) => (typeof img === 'string' ? { src: img } : img);
-
-/** Small copies for grids and thumbnails; full size for the viewer. */
-export const sized = (src, width) => {
-  if (imageDetails[src]) {
-    const suffix = width <= 320 ? '-320' : width <= 1200 ? '-1000' : '';
-    return src.replace(/\.jpg$/, `${suffix}.jpg`);
-  }
-  return src?.includes('images.unsplash.com') ? `${src}&w=${width}` : src;
-};
 
 export const getProjectsByCategory = (category) => projects.filter((p) => p.category === category);
 export const getProject = (category, slug) => projects.find((p) => p.category === category && p.slug === slug);
