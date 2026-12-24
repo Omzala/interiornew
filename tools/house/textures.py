@@ -1,4 +1,5 @@
 import numpy as np, cv2, os, sys
+from PIL import Image
 O=sys.argv[1]; os.makedirs(O,exist_ok=True); rng=np.random.default_rng(7)
 def tnoise(n,fx,fy,oct=4,seed=0):
     """tileable value noise; fx, fy = cells across the tile"""
@@ -9,7 +10,7 @@ def tnoise(n,fx,fy,oct=4,seed=0):
         a=g[np.ix_(y0%gy,x0%gx)]; b=g[np.ix_(y0%gy,(x0+1)%gx)]; c=g[np.ix_((y0+1)%gy,x0%gx)]; d=g[np.ix_((y0+1)%gy,(x0+1)%gx)]
         out+=amp*((a*(1-tx)+b*tx)*(1-ty)+(c*(1-tx)+d*tx)*ty); tot+=amp; amp*=.5
     return out/tot
-def save(name,im,q): f=f'{O}/{name}.webp'; cv2.imwrite(f,np.clip(im,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,q]); print(name,im.shape,os.path.getsize(f)//1024,'KB')
+def save(name,im,q): f=f'{O}/{name}.avif'; im=np.clip(im,0,255).astype(np.uint8); Image.fromarray(im if im.ndim==2 else im[...,::-1]).save(f,quality=q,subsampling='4:4:4',speed=4); print(name,im.shape,os.path.getsize(f)//1024,'KB')
 n=512
 # timber: grain along v
 base=tnoise(n,5,1,3,1); warp=tnoise(n,3,1,2,2); x=np.arange(n)[None]/n

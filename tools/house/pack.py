@@ -62,7 +62,7 @@ def unwrap(obs, margin):
         me = o.data; n = len(me.loops); a = np.empty(n*2, np.float32); me.uv_layers['lm'].data.foreach_get('uv', a); w = np.empty(len(me.polygons), np.float32); me.attributes['wt'].data.foreach_get('value', w)
         lt = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_total', lt); a = a.reshape(-1, 2)*np.repeat(w, lt)[:, None]; me.uv_layers['lm'].data.foreach_set('uv', a.astype(np.float32).ravel())
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
-    bpy.ops.uv.pack_islands(udim_source='CLOSEST_UDIM', rotate=True, rotate_method='AXIS_ALIGNED', scale=True, margin_method='FRACTION', margin=margin, shape_method=('CONCAVE' if margin < .0013 else 'CONVEX')); bpy.ops.object.mode_set(mode='OBJECT'); log('packed')
+    bpy.ops.uv.pack_islands(udim_source='CLOSEST_UDIM', rotate=True, rotate_method='AXIS_ALIGNED', scale=True, margin_method='FRACTION', margin=margin, shape_method=('CONCAVE' if margin < .0013 else 'CONCAVE')); bpy.ops.object.mode_set(mode='OBJECT'); log('packed')
     area = 0
     for o in obs:
         me = o.data; a = np.empty(len(me.loops)*2, np.float32); me.uv_layers['lm'].data.foreach_get('uv', a); a = a.reshape(-1, 2); me.calc_loop_triangles(); t = np.empty(len(me.loop_triangles)*3, np.int32); me.loop_triangles.foreach_get('loops', t); q = a[t].reshape(-1, 3, 2)

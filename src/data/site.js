@@ -39,15 +39,32 @@ export const localities = ['Sayajigunj', 'Manjalpur', 'Race Course', 'Waghodia']
 export const otherCities = ['Ahmedabad', 'Ankleshwar'];
 
 export const process = [
-  { title: 'Discover', line: 'It starts as a line on paper', text: 'We visit the site, understand how you live or work, and agree on the brief, budget and timeline.' },
-  { title: 'Concept', line: 'The line becomes a shape', text: 'Mood boards, layouts and material palettes, refined together until the direction feels right.' },
-  { title: 'Design', line: 'The shape gets its colours', text: '3D visualisations, working drawings and a detailed specification for every surface and fixture.' },
-  { title: 'Deliver', line: 'Someone switches on the lamp', text: 'Our project team runs the site, manages craftsmen and styles the space for a turnkey handover.' },
+  {
+    title: 'Discover',
+    line: 'It starts as a line on paper',
+    text: 'We visit the site, understand how you live or work, and agree on the brief, budget and timeline.',
+  },
+  {
+    title: 'Concept',
+    line: 'The line becomes a shape',
+    text: 'Mood boards, layouts and material palettes, refined together until the direction feels right.',
+  },
+  {
+    title: 'Design',
+    line: 'The shape gets its colours',
+    text: '3D visualisations, working drawings and a detailed specification for every surface and fixture.',
+  },
+  {
+    title: 'Deliver',
+    line: 'Someone switches on the lamp',
+    text: 'Our project team runs the site, manages craftsmen and styles the space for a turnkey handover.',
+  },
 ];
 
 export const testimonials = [
   {
-    quote: 'Anvee understood our family before they drew a single line. Our home is calm, beautiful and completely ours.',
+    quote:
+      'Anvee understood our family before they drew a single line. Our home is calm, beautiful and completely ours.',
     author: 'Hemang & Monika Jani',
     role: 'Vrund Palace · Residential',
     project: null,

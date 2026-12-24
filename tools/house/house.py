@@ -63,7 +63,7 @@ def facade():
     f = quad((-9.5, -8, 0), (6.5, -8, 0), (6.5, 0, 0), (-9.5, 0, 0), 'floor', 'floor_out')
     t = quad((-W/2-.64, 0, 0), (W/2+.64, 0, 0), (W/2+.64, .62, 0), (-W/2-.64, .62, 0), 'floor', 'floor_sill')
     s = [box(6.2-o-W/2+.3 if x > 0 else 9.5-W/2-o, .03, .14, 'facade', ((6.5+W/2+o)/2 if x > 0 else -(9.5+W/2+o)/2, -.015, 0), .006, name='plinth') for x in (-1, 1)]
-    reg([a], 'arch', 'facade', weight=1.6); reg([w], 'arch', 'facade', weight=1.0); reg([f], 'arch', 'floor_front', weight=.75); reg([t], 'arch', 'floor_front'); reg(s, 'arch', 'facade', weight=.6)
+    reg([a], 'arch', 'facade', weight=1.6); reg([w], 'arch', 'facade', weight=.8); reg([f], 'arch', 'floor_front', weight=.75); reg([t], 'arch', 'floor_front'); reg(s, 'arch', 'facade', weight=1.6)
 
 def side_wall(x, y0, y1, face, wins, mat, name):
     hs = [[(-c+px, pz) for px, pz in opening(0, WW, WH, 28, .02)] for c in wins]
@@ -114,14 +114,14 @@ def shell(key, wins, east):
     run(y0, y1, 'y', x0 if east else x1, out)
     for t, at in trims:
         side = 'south' if at == y0 else ('east' if at == x1 else ('west' if at == x0 else 'north'))
-        reg([t], 'arch', part+('_'+side if key == 'living' and side in ('south', 'east') else ''), weight=.5)
-    reg([ent], 'arch', part+'_south' if key == 'living' else part, weight=.8); reg([far, arch], 'arch', part, weight=1.25)
+        reg([t], 'arch', part+('_'+side if key == 'living' and side in ('south', 'east') else ''), weight=1.6)
+    reg([ent], 'arch', part+'_south' if key == 'living' else part, weight=.8); reg([far], 'arch', part, weight=1.25); reg([arch], 'arch', part, weight=1.9)
     reg([west], 'arch', part, weight=1.15 if key != 'cafe' else 1.15); reg([eastw], 'arch', part+'_east' if key == 'living' else part, weight=1.0)
     reg([ceil], 'arch', part+'_ceil', weight=.8); reg([fl, th], 'arch', 'floor' if key != 'living' else 'floor_living', weight=1.2)
 
 # ------------------------------------------------------------------ furniture builders
 def pleats(x, y, h, w, seed, axis='y'):
-    return curtain(w, h, 'linen', folds=max(4, round(w/.085)), amp=.035, res=5, rows=3, loc=(x, y, .02), rot=(0, 0, pi/2 if axis == 'y' else 0), seed=seed)
+    return curtain(w, h, 'linen', folds=max(4, round(w/.085)), amp=.035, res=5, rows=3, loc=(x, y, .08), rot=(0, 0, pi/2 if axis == 'y' else 0), seed=seed)
 
 def sofa(x, y, rot, w=2.55, n=3):
     o = []; d = .96
@@ -230,7 +230,10 @@ def living():
     # nested arch relief behind the sofa
     for k, (w, h, dep) in enumerate(((2.7, 2.95, .1), (2.26, 2.73, .065), (1.82, 2.51, .03))):
         a = sweep_arch(w-.44, h-.22, [(.22, 0), (.22, -dep+.01), (.21, -dep), (.012, -dep), (0, -dep+.012), (0, 0)], 'living', x=X, y=7.0, seg=40, name='relief')
-        orient(a, lambda c, d=dep: ((c.x-X)*(1 if abs(c.y-(7-d/2)) < d/2-.012 and 0 else 0), -1, 0)); fix_normals(a); reg(a, 'arch', 'living', weight=1.2)
+        def face(c, ri=(w-.44)/2, zc=h-.22-(w-.44)/2, d=dep):      # which way each strip of the moulding looks
+            up = c.z > zc; rad = Vector((c.x-X, 0, c.z-zc if up else 0)); R_ = rad.length; rad.normalize()
+            return rad*((R_-ri-.11)/.11) + Vector((0, -1, 0))*(((7.0-c.y)-d/2)/(d/2))
+        orient(a, face); reg(a, 'arch', 'living', weight=2.6)
     # fig tree, floor lamp, side table
     reg(fig_tree(-4.98, 6.45), 'furn', P)
     lx, ly = -1.72, 6.55

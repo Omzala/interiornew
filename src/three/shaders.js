@@ -18,8 +18,8 @@ export const sharedUniforms = () => ({
   uEnvHi: { value: null },
   uEnvLo: { value: null },
   uEnvWin: { value: null },
-  uSky: { value: null },
-  uFogCol: { value: null },
+  uBalance: { value: null },
+  uDiya: { value: 0 },
 });
 
 const TONE = /* glsl */ `
@@ -69,7 +69,7 @@ void main(){
 
 const FRAG_HEAD = /* glsl */ `
 uniform sampler2D uLA, uLB; uniform float uSA, uSB, uMix, uExposure, uTime, uLamp, uGobo, uClay, uWipe, uBuild;
-uniform vec3 uEnvHi, uEnvLo, uEnvWin, uFogCol, uTint;
+uniform vec3 uEnvHi, uEnvLo, uEnvWin, uTint, uBalance; uniform float uDiya;
 varying vec2 vLm; varying vec2 vUv0; varying vec3 vPos; varying vec3 vN; varying vec4 vCol; varying vec4 vClip;
 ${TONE}
 vec3 baked(vec2 uv){ vec3 a = texture2D(uLA, uv).rgb, b = texture2D(uLB, uv).rgb; return mix(a*a*uSA, b*b*uSB, uMix); }
@@ -81,6 +81,12 @@ vec3 env(vec3 r){
   float bar = smoothstep(.02, .05, abs(fract(atan(r.z, abs(r.x))*2.6) - .5));
   return c + uEnvWin*win*bar;
 }
+// the diyas on the doorstep, as one warm light low in front of the door
+vec3 diyaGlow(vec3 n){
+  if(uDiya <= 0.) return vec3(0.);
+  vec3 l = vec3(0., .22, 1.2) - vPos; float d = dot(l, l);
+  return uDiya*vec3(1., .47, .17)*max(0., .3 + .7*dot(n, l)/sqrt(d))*1./(.35 + d);
+}
 vec3 clay(vec3 a){
   if(uClay <= 0.) return a;
   float edge = (vPos.x + 5.4)/8.*.82 + (vPos.y)/3.7*.18;
@@ -88,6 +94,16 @@ vec3 clay(vec3 a){
   return mix(a, vec3(.86,.85,.825), k);
 }
 `;
+
+/** Living leaf shadow: follow the sun back to a branch that hangs in front of the wall. */
+const LEAVES = /* glsl */ `
+float leaf(vec2 a){ a.y -= .395*max(0., a.x - 1.); return texture2D(uGoboTex, a).r; } // past the picture's edge the branch carries on at its own angle
+vec3 leafShade(vec3 irr){
+  vec3 sun = vec3(.4218, .7314, .5363); vec2 s = vPos.xy + sun.xy*(3.6 - vPos.z)/sun.z; vec2 wob = vec2(sin(uTime*.62 + s.y*1.1), cos(uTime*.47 + s.x*.9));
+  float sh = max(leaf((s - vec2(-1.35, 3.5))/6.4 + wob*.0052), .8*leaf((s - vec2(-5.6, 5.9))/7.6 + wob.yx*.0085));
+  float lit = smoothstep(.3, .75, lum(irr)/max(.05, mix(uSA, uSB, uMix)));
+  return mix(vec3(1.), vec3(.40, .455, .52), sh*uGobo*lit);
+}`;
 
 const TAIL = /* glsl */ `
   gl_FragColor = vec4(tone(col*uExposure), 1.);
@@ -97,14 +113,21 @@ const TAIL = /* glsl */ `
 export const FRAG_SURFACE = /* glsl */ `
 ${FRAG_HEAD}
 uniform sampler2D uTex, uGoboTex;
+${LEAVES}
 void main(){
   #ifndef PAINT
     if(uBuild > .5 && vPos.y > 3.6) discard; // no ceiling in the model, so nothing hangs from it
   #endif
   vec3 irr = baked(vLm);
-  if(uBuild > .5) irr = max(irr, vec3(.16)*uSA);
+  if(uBuild > .5) irr = max(irr, vec3(.26)*(1. - uLamp));
+  #if defined(WOOD) || defined(MATTE)
+    // the baked light is too soft for reeding and slats, so lean on the side each room's windows are on
+    float windows = vPos.z < -7.2 && vPos.z > -13.8 ? -1. : 1.; vec3 nn = normalize(vN);
+    irr *= .86 + .36*dot(nn, vec3(windows*.5, .35, .62));
+  #endif
   vec3 alb = uTint;
   vec3 V = normalize(cameraPosition - vPos), N = normalize(vN);
+  irr += diyaGlow(N);
   #ifdef PAINT
     vec3 an = abs(N); vec2 q = an.x > .6 ? vPos.zy : (an.y > .6 ? vPos.xz : vPos.xy);
     float g = texture2D(uTex, q*.137).r*.6 + texture2D(uTex, q.yx*.53 + .37).r*.4;
@@ -132,13 +155,7 @@ void main(){
   #endif
   alb = clay(alb);
   #ifdef GOBO
-    // living leaf shadow: follow the sun back to a branch that hangs in front of the wall
-    vec3 sd = vec3(.4218, .7314, .5363); float tt = (3.6 - vPos.z)/sd.z; vec2 s = vPos.xy + sd.xy*tt; vec2 wob = vec2(sin(uTime*.62 + s.y*1.1), cos(uTime*.47 + s.x*.9));
-    vec2 a1 = (s - vec2(-1.35, 3.5))/vec2(6.4, 6.4) + wob*.0052;
-    vec2 a2 = (s - vec2(-5.6, 5.9))/vec2(7.6, 7.6) + wob.yx*.0085;
-    float sh = max(texture2D(uGoboTex, a1).r, .8*texture2D(uGoboTex, vec2(a2.x, a2.y)).r);
-    float lit = smoothstep(.3, .75, lum(irr)/max(.05, mix(uSA, uSB, uMix)));
-    irr *= mix(vec3(1.), vec3(.40,.455,.52), sh*uGobo*lit);
+    irr *= leafShade(irr);
   #endif
   vec3 col = alb*irr;
   #ifdef LINEN
@@ -157,24 +174,26 @@ void main(){
   #endif
   #ifdef GLOW
     float rim = max(0., dot(N, V));
-    vec3 off = vec3(.93,.9,.85)*irr; vec3 on = mix(vec3(1.,.5,.2), vec3(1.,.74,.44), rim)*(.75 + 1.05*rim);
-    col = mix(off, on, clamp(uLamp, 0., 1.))*mix(1., .8, uClay*(1. - uWipe));
+    vec3 off = tone(vec3(.93,.9,.85)*irr*uExposure); vec3 on = mix(vec3(1.,.66,.32), vec3(1.,.93,.78), smoothstep(.1, .85, rim));
+    gl_FragColor = vec4(mix(off, on, clamp(uLamp, 0., 1.)), 1.); return;
   #endif
   #ifdef CUT
     col = uTint; gl_FragColor = vec4(col, 1.); return;
   #endif
+  col *= uBalance;
   ${TAIL}
 }`;
 
 export const FRAG_FLOOR = /* glsl */ `
 ${FRAG_HEAD}
 uniform sampler2D uTex, uGoboTex, uReflect; uniform float uReflectOn;
+${LEAVES}
 #ifdef RANGOLI
 uniform sampler2D uRangTex; uniform float uRang;
 #endif
 void main(){
   vec3 irr = baked(vLm);
-  if(uBuild > .5) irr = max(irr, vec3(.2)*uSA);
+  if(uBuild > .5) irr = max(irr, vec3(.34)*(1. - uLamp));
   vec2 q = vPos.xz;
   vec3 alb = texture2D(uTex, q/1.55).rgb; alb *= alb;
   // brass strips set into the terrazzo, as in so many mid-century homes here
@@ -188,13 +207,19 @@ void main(){
   #endif
   alb = clay(alb);
   #ifdef GOBO
-    vec3 sd = vec3(.4218, .7314, .5363); float tt = (3.6 - vPos.z)/sd.z; vec2 s = vPos.xy + sd.xy*tt; vec2 wob = vec2(sin(uTime*.62 + s.y*1.1), cos(uTime*.47 + s.x*.9));
-    vec2 a1 = (s - vec2(-1.35, 3.5))/6.4 + wob*.0052; vec2 a2 = (s - vec2(-5.6, 5.9))/7.6 + wob.yx*.0085;
-    float sh = max(texture2D(uGoboTex, a1).r, .8*texture2D(uGoboTex, a2).r);
-    float lit = smoothstep(.3, .75, lum(irr)/max(.05, mix(uSA, uSB, uMix)));
-    irr *= mix(vec3(1.), vec3(.40,.455,.52), sh*uGobo*lit);
+    irr *= leafShade(irr);
   #endif
-  vec3 col = alb*irr;
+  #ifdef RANGOLI
+    if(uDiya > 0.){
+      float s = 0.;
+      for(int i = 0; i < DIYAS; i++){
+        float k = float(i), a = k*6.2831853/float(DIYAS); vec2 d = q - vec2(0., 1.72) - DIYA_RING*vec2(cos(a), sin(a)); float d2 = dot(d, d);
+        s += clamp(uDiya*float(DIYAS + 2) - k, 0., 1.)*(1. + .1*sin(uTime*9. + k*4.))*(.009/(.009 + d2) + .042/(.22 + d2));
+      }
+      irr += s*vec3(1., .47, .17)*1.55;
+    }
+  #endif
+  vec3 col = alb*irr*uBalance;
   vec3 V = normalize(cameraPosition - vPos);
   float fr = (.035 + .72*pow(1. - max(0., V.y), 4.2))*(1. - .75*powder);
   if(uReflectOn > .5){
@@ -212,18 +237,33 @@ varying vec3 vPos;
 ${TONE}
 float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h2(i), h2(i+vec2(1,0)), f.x), mix(h2(i+vec2(0,1)), h2(i+vec2(1,1)), f.x), f.y); }
+// Laxmi Vilas Palace, far off: a long arcaded front, domes and one tall tower
+float dome(float x, float c, float r, float base){ float k = r*r - (x - c)*(x - c); return k > 0. ? base + sqrt(k)*1.25 : 0.; }
+float palace(float x){
+  float h = step(abs(x), 9.)*1.05 + step(abs(x + 5.5), 1.6)*.35 + step(abs(x - 6.4), 1.3)*.3;
+  h = max(h, step(abs(x - 1.2), .72)*4.3); h = max(h, dome(x, 1.2, .62, 4.3)); h = max(h, step(abs(x - 1.2), .05)*5.7);
+  h = max(h, dome(x, -5.5, .95, 1.4)); h = max(h, dome(x, -8.2, .5, 1.05)); h = max(h, dome(x, -2.2, .7, 1.05)); h = max(h, dome(x, 4.0, .55, 1.05)); h = max(h, dome(x, 6.4, .85, 1.35)); h = max(h, dome(x, 8.4, .45, 1.05));
+  h = max(h, step(abs(x + 5.5), .04)*3.1); return max(h, step(abs(x - 6.4), .04)*2.9);
+}
 void main(){
   vec3 d = normalize(vPos - cameraPosition);
   float y = d.y; vec3 c = mix(uHor, uZen, pow(clamp(y*1.25, 0., 1.), .62));
   float s = max(0., dot(d, uSunDir)); c += uSunCol*(pow(s, 5.)*.16 + pow(s, 60.)*.5);
   // tree line, two depths
-  float a = atan(d.x, -d.z)*5.; float t1 = -.012 + .046*vn(vec2(a*1.6, 3.)) + .014*vn(vec2(a*7., 9.)); float t2 = -.03 + .044*vn(vec2(a*2.7 + 9., 7.)) + .018*vn(vec2(a*13., 2.));
+  float a = atan(d.x, -d.z)*5.; float t1 = -.014 + .036*vn(vec2(a*1.6, 3.)) + .012*vn(vec2(a*7., 9.)); float t2 = -.03 + .044*vn(vec2(a*2.7 + 9., 7.)) + .018*vn(vec2(a*13., 2.));
+  float px = (atan(d.x, -d.z) + .14)*52., py = (y + .005)/.0165, ph = palace(px);
+  if(ph > 0. && y > -.02){
+    float in_ = smoothstep(.05, -.05, py - ph); vec3 stone = mix(uGround, uHor, .42);
+    stone += uStars*vec3(.62, .30, .12)*(.18 + .82*exp(-py*.55))*(.7 + .3*step(.5, fract(px*1.3))); // floodlit after dark
+    vec2 wg = vec2(px*2.6, py*1.7); vec2 wi = floor(wg); float lit = step(.42, h2(wi + 5.))*smoothstep(.3, .2, length((fract(wg) - .5)*vec2(1.15, .62)))*step(py, ph - .25);
+    c = mix(c, stone + uStars*lit*vec3(1.6, .95, .42), in_);
+  }
   c = mix(c, mix(uGround, uHor, .5), smoothstep(t1 + .006, t1 - .006, y)); c = mix(c, uGround, smoothstep(t2 + .005, t2 - .005, y));
   if(uStars > .01 && y > .08){
     vec2 g = vec2(atan(d.x, -d.z), y)*vec2(46., 60.); vec2 id = floor(g); float r = h2(id); vec2 o = fract(g) - .5 - (vec2(h2(id + 3.), h2(id + 7.)) - .5)*.7;
     c += uStars*step(.86, r)*smoothstep(.09, .0, length(o))*(.5 + .5*sin(uTime*(1. + r*3.) + r*40.))*vec3(1.,.93,.86)*1.5;
   }
-  vec3 md = normalize(vec3(.27, .235, -1.)); float m = dot(d, md); c += uMoon*(smoothstep(.9995, .99962, m)*vec3(1.9,1.8,1.6) + pow(max(0., m), 260.)*.32*vec3(.8,.85,1.));
+  vec3 md = normalize(vec3(.105, .245, -1.)); float m = max(0., dot(d, md)); c += uMoon*(smoothstep(.99955, .99966, m)*vec3(1.9,1.8,1.6) + (pow(m, 1400.)*.3 + pow(m, 160.)*.09)*vec3(.72,.8,1.));
   gl_FragColor = vec4(tone(c*uExposure), 1.);
 }`;
 
@@ -247,4 +287,35 @@ void main(){
   vec2 p = vec2(vQ.x*.75, vQ.y*1.475); float r = .75; vec2 q = vec2(p.x, max(0., p.y - (1.475 - r))); float d = p.y > 1.475 - r ? r - length(q) : min(r - abs(p.x), p.y + 1.475);
   float a = smoothstep(0., .12 + .3*vK, d); float bars = .55 + .45*smoothstep(.0, .06, abs(abs(p.x) - .02));
   gl_FragColor = vec4(uCol*a*bars*uPower*pow(1. - vK, 1.5), 1.);
+}`;
+
+/** Diyas: clay oil lamps in a ring around the rangoli. `uDiya` runs from 0 to 1 and lights them one by one. */
+export const DIYA = { count: 11, ring: 1.36, z: 1.72 };
+export const DIYA_DEFINES = { DIYAS: DIYA.count, DIYA_RING: DIYA.ring.toFixed(2) };
+export const BOWL_VERT = /* glsl */ `
+varying vec3 vN; varying float vR;
+void main(){ vR = length(position.xz)/.06; vN = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(position, 1.); }`;
+export const BOWL_FRAG = /* glsl */ `
+varying vec3 vN; varying float vR; uniform float uDiya, uExposure;
+${TONE}
+void main(){
+  float up = max(0., normalize(vN).y), oil = smoothstep(.95, .3, vR)*up;
+  vec3 c = vec3(.34, .12, .05)*(vec3(.10, .12, .17) + uDiya*vec3(1., .5, .2)*(.10 + 1.5*oil));
+  gl_FragColor = vec4(tone(c*uExposure), 1.);
+}`;
+export const FLAME_VERT = /* glsl */ `
+attribute vec4 aFlame; uniform float uTime, uDiya; varying vec2 vM; varying float vK, vS;
+void main(){
+  float k = aFlame.w; vK = clamp(uDiya*DIYA_STEPS - k, 0., 1.); vS = .5*sin(uTime*9. + k*4.) + .5*sin(uTime*13.7 + k*7.);
+  vM = position.xy*.3; float lean = (vM.y + .3)*.05*sin(uTime*1.9 + k*2.3 + vS*.4);
+  vec4 mv = viewMatrix*modelMatrix*vec4(aFlame.xyz, 1.); mv.xy += vec2(vM.x + lean, vM.y*sign(modelMatrix[1][1])); mv.z += .06; gl_Position = projectionMatrix*mv;
+}`;
+export const FLAME_FRAG = /* glsl */ `
+varying vec2 vM; varying float vK, vS;
+void main(){
+  float glow = pow(max(0., 1. - length(vM)/.3), 3.2)*.34*(1. + .12*vS);
+  float y = (vM.y + .035)/(.105*(.35 + .65*vK)*(1. + .09*vS)), w = .021*sin(3.14159*pow(clamp(y, 0., 1.), .55)), x = abs(vM.x)/max(w, 1e-4);
+  float a = smoothstep(1., .5, x)*step(0., y)*step(y, 1.);
+  vec3 c = mix(vec3(1., .46, .10), vec3(1., .92, .66), smoothstep(1., .1, x)*smoothstep(1., .2, y));
+  gl_FragColor = vec4((vec3(1., .5, .18)*glow + c*a)*vK, 1.);
 }`;

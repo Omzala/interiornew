@@ -1,4 +1,6 @@
+# The branch whose shadow moves across the facade.  Usage: leaves.py <folder>
 import numpy as np, cv2, sys
+from PIL import Image
 rng=np.random.default_rng(23); n=1400; im=np.zeros((n,n),np.float32)
 def bez(p,k=40):
     t=np.linspace(0,1,k)[:,None]; p=np.array(p,float); return (1-t)**3*p[0]+3*(1-t)**2*t*p[1]+3*(1-t)*t*t*p[2]+t**3*p[3]
@@ -16,4 +18,4 @@ for i,u in enumerate(np.linspace(.12,.97,13)):
     k=int(u*58); d=main[k+1]-main[k]; a=np.arctan2(d[1],d[0]); s=1 if i%2 else -1; l=rng.uniform(300,460)*(1-.25*abs(u-.5)); b=a+s*rng.uniform(.5,1.0); p0=main[k]; e=p0+l*np.array([np.cos(b),np.sin(b)]); m1=p0+l*.35*np.array([np.cos(a+s*.25),np.sin(a+s*.25)]); m2=p0+l*.7*np.array([np.cos(b),np.sin(b)])
     branch([p0,m1,m2,e+np.array([0,rng.uniform(10,60)])],5,9,rng.uniform(120,165))
 f=np.ones(n); f[:60]=np.linspace(0,1,60); f[-60:]=np.linspace(1,0,60)
-im=cv2.GaussianBlur(im,(0,0),5)*f[:,None]*np.where(np.arange(n)<60,f,1)[None]; im=cv2.resize(im,(512,512),interpolation=cv2.INTER_AREA); cv2.imwrite(sys.argv[1]+'/leaves.webp',(im*255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,80]); cv2.imwrite(sys.argv[1]+'/../gobo_preview.png',255-(im*255).astype(np.uint8))
+im=cv2.GaussianBlur(im,(0,0),5)*f[:,None]*np.where(np.arange(n)<60,f,1)[None]; im=cv2.resize(im,(512,512),interpolation=cv2.INTER_AREA); Image.fromarray((im*255).astype(np.uint8)).save(sys.argv[1]+'/leaves.avif',quality=70,speed=4)

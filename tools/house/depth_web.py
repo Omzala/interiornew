@@ -1,17 +1,55 @@
-import os; HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out'); ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); os.makedirs(OUT, exist_ok=True)
-import cv2, numpy as np, glob, os
-from concurrent.futures import ThreadPoolExecutor
-S=OUT; P=ROOT+'/public'
-def guided(I,p,r,e):
-    b=lambda x: cv2.boxFilter(x,-1,(r,r)); mI,mp=b(I),b(p); a=(b(I*p)-mI*mp)/(b(I*I)-mI*mI+e); return b(a)*I+b(mp-a*mI)
-def go(f):
-    slug,i=os.path.basename(f)[:-4].split('__'); d=cv2.imread(f,cv2.IMREAD_UNCHANGED).astype(np.float32)/65535
-    rgb=cv2.imread(f'{P}/projects/{slug}/{i}-1000.jpg',0); g=cv2.resize(rgb,(d.shape[1],d.shape[0]),interpolation=cv2.INTER_AREA).astype(np.float32)/255
-    d=.35*guided(g,d,9,.002)+.65*d
-    # grow foreground slightly so parallax tears happen in the background, where they are invisible
-    d=cv2.dilate(d,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5))); d=cv2.GaussianBlur(d,(0,0),1.1)
-    # spread values so mid depths get their share of the range
-    d=(d-d.min())/(d.max()-d.min()); w=512; h=round(w*d.shape[0]/d.shape[1]/2)*2; d=cv2.resize(d,(w,h),interpolation=cv2.INTER_AREA)
-    os.makedirs(f'{P}/depth/{slug}',exist_ok=True); o=f'{P}/depth/{slug}/{i}.webp'; cv2.imwrite(o,(d*255).round().astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,93]); return os.path.getsize(o)
-with ThreadPoolExecutor(3) as ex: r=list(ex.map(go,sorted(glob.glob(S+'/depth/*.png'))))
-print(len(r),'maps, total',sum(r)//1024,'KB, avg',sum(r)//len(r)//1024,'KB')
+"""Turns the raw depth estimates (out/depth) into the small maps the site loads (public/depth)."""
+import glob
+import os
+from concurrent.futures import ProcessPoolExecutor
+
+import cv2
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, 'out')
+PUBLIC = os.path.abspath(os.path.join(HERE, '..', '..', 'public'))
+WIDTH = 960
+
+
+def snap(depth, rgb, r=5, colour=0.055, reach=4.0):
+    """Moves depth edges onto the photo's own edges: each pixel takes the depth of nearby pixels of its colour."""
+    h, w = depth.shape
+    total, weight = np.zeros_like(depth), np.full_like(depth, 1e-6)
+    d = cv2.copyMakeBorder(depth, r, r, r, r, cv2.BORDER_REPLICATE)
+    c = cv2.copyMakeBorder(rgb, r, r, r, r, cv2.BORDER_REPLICATE)
+    for y in range(-r, r + 1):
+        for x in range(-r, r + 1):
+            if x * x + y * y > r * r:
+                continue
+            window = np.s_[r + y : r + y + h, r + x : r + x + w]
+            diff = c[window] - rgb
+            k = cv2.exp(-(diff * diff).sum(2) / (2 * colour**2) - (x * x + y * y) / (2 * reach**2))
+            total += k * d[window]
+            weight += k
+    return total / weight
+
+
+def convert(path):
+    cv2.setNumThreads(1)
+    slug, name = os.path.basename(path)[:-4].split('__')
+    depth = cv2.imread(path, cv2.IMREAD_UNCHANGED).astype(np.float32) / 65535
+    size = (WIDTH, round(WIDTH * depth.shape[0] / depth.shape[1] / 2) * 2)
+    rgb = cv2.resize(cv2.imread(f'{PUBLIC}/projects/{slug}/{name}.jpg'), size, interpolation=cv2.INTER_AREA)
+    rgb = rgb.astype(np.float32) / 255
+    depth = cv2.resize(depth, size, interpolation=cv2.INTER_LINEAR)
+    depth = snap(snap(depth, rgb), rgb)
+    # grow what is in front a little, so any stretching falls on the wall behind it, where it is invisible
+    depth = cv2.dilate(depth, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    depth = cv2.GaussianBlur(depth, (0, 0), 1.0)
+    depth = (depth - depth.min()) / (depth.max() - depth.min())
+    os.makedirs(f'{PUBLIC}/depth/{slug}', exist_ok=True)
+    out = f'{PUBLIC}/depth/{slug}/{name}.webp'
+    cv2.imwrite(out, (depth * 255).round().astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90])
+    return os.path.getsize(out)
+
+
+if __name__ == '__main__':
+    with ProcessPoolExecutor() as pool:
+        sizes = list(pool.map(convert, sorted(glob.glob(f'{OUT}/depth/*__*.png'))))
+    print(len(sizes), 'maps,', sum(sizes) // 1024, 'KB, average', sum(sizes) // len(sizes) // 1024, 'KB')

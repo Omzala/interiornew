@@ -6,8 +6,9 @@ import App from './App.jsx';
 export { headHtml, allPaths, metaFor } from './seo/meta';
 export { SITE_URL } from './data/site';
 
-export const render = (url) => renderToString(
-  <StaticRouter location={url}>
-    <App />
-  </StaticRouter>,
-);
+export const render = (url) =>
+  renderToString(
+    <StaticRouter location={url}>
+      <App />
+    </StaticRouter>,
+  );

@@ -7,7 +7,8 @@ import App from './App.jsx';
 const root = document.getElementById('root');
 const app = (
   <StrictMode>
-    <BrowserRouter>
+    {/* page changes are urgent: the doorway animation waits for them */}
+    <BrowserRouter useTransitions={false}>
       <App />
     </BrowserRouter>
   </StrictMode>

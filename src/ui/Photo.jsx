@@ -2,7 +2,10 @@ import { forwardRef } from 'react';
 import { imageSet } from '../lib/images';
 
 /** A project photo as <picture>: AVIF first, JPEG fallback, true dimensions so nothing jumps while loading. */
-const Photo = forwardRef(function Photo({ src, alt = '', sizes = '100vw', priority = false, className = '', style, ...rest }, ref) {
+const Photo = forwardRef(function Photo(
+  { src, alt = '', sizes = '100vw', priority = false, className = '', style, ...rest },
+  ref,
+) {
   const s = imageSet(src);
   return (
     <picture className={`photo ${className}`} style={{ '--tone': s.color, ...style }}>

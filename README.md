@@ -47,7 +47,7 @@ New photos work without a depth map: the 3D effect falls back to a generic room 
 ```
 src/
   data/     content: site.js, projects.js, services.js
-  home/     home page sections, and Stage.jsx, which connects scrolling to the 3D house
+  home/     home page sections, and director.js, which connects scrolling to the 3D house
   pages/    projects, project, services, service, consultation, 404
   three/    the 3D house: house.js (engine), shaders.js, rig.js (camera), planLines.js, looks.js
   gl/       depth.js, the 3D photos

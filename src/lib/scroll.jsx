@@ -13,7 +13,11 @@ export function SmoothScroll({ children }) {
     const l = new Lenis({ lerp: 0.11, wheelMultiplier: 1, autoRaf: false, anchors: false });
     lenis.current = l;
     const off = onTick((_, __, ms) => l.raf(ms), -10);
-    return () => { off(); l.destroy(); lenis.current = null; };
+    return () => {
+      off();
+      l.destroy();
+      lenis.current = null;
+    };
   }, []);
   return <Ctx.Provider value={lenis}>{children}</Ctx.Provider>;
 }
@@ -25,11 +29,16 @@ export const useScroller = () => {
       const el = typeof target === 'string' ? document.getElementById(target) : target;
       const y = target === 0 ? 0 : el ? el.getBoundingClientRect().top + window.scrollY + offset : null;
       if (y === null) return;
-      if (lenis.current) lenis.current.scrollTo(y, { immediate, duration, force: true });
-      else window.scrollTo({ top: y, behavior: immediate || calm() ? 'auto' : 'smooth' });
+      if (lenis.current) {
+        lenis.current.resize(); // it measures the page with a delay, which is too late right after a page change
+        lenis.current.scrollTo(y, { immediate, duration, force: true });
+      } else window.scrollTo({ top: y, behavior: immediate || calm() ? 'auto' : 'smooth' });
     },
     lock(on) {
-      if (lenis.current) { if (on) lenis.current.stop(); else lenis.current.start(); }
+      if (lenis.current) {
+        if (on) lenis.current.stop();
+        else lenis.current.start();
+      }
       document.documentElement.classList.toggle('is-locked', on);
     },
   };

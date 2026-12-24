@@ -14,7 +14,9 @@ const HOUR_ICON = {
 /** Repaint the finished room, then take the choice along to the consultation form. */
 function Restyle() {
   const [pick, setPick] = useState({ paint: 'gulabi', fabric: 'kesar', hour: 'evening', touched: false });
-  useEffect(() => { if (pick.touched) look.save(pick); }, [pick]);
+  useEffect(() => {
+    if (pick.touched) look.save(pick);
+  }, [pick]);
   const choose = (k, v) => {
     setPick((p) => ({ ...p, [k]: v, touched: true }));
     if (k === 'paint') look.paint(ROOM_PAINTS.find((x) => x.id === v).hex);
@@ -27,7 +29,9 @@ function Restyle() {
       <div className="rs-row">
         {list.map((o) => (
           <label key={o.id} className="rs-dot" style={{ '--c': o.chip ?? o.hex }}>
-            <input type="radio" name={`rs-${k}`} checked={pick[k] === o.id} onChange={() => choose(k, o.id)} /><i /><span>{o.label.split(' ')[0]}</span>
+            <input type="radio" name={`rs-${k}`} checked={pick[k] === o.id} onChange={() => choose(k, o.id)} />
+            <i />
+            <span>{o.label.split(' ')[0]}</span>
           </label>
         ))}
       </div>
@@ -44,12 +48,29 @@ function Restyle() {
           {ROOM_HOURS.map((o) => (
             <label key={o.id} className="rs-hour">
               <input type="radio" name="rs-hour" checked={pick.hour === o.id} onChange={() => choose('hour', o.id)} />
-              <i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={HOUR_ICON[o.id]} /></svg></i><span>{o.label}</span>
+              <i>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={HOUR_ICON[o.id]} />
+                </svg>
+              </i>
+              <span>{o.label}</span>
             </label>
           ))}
         </div>
       </fieldset>
-      <TLink to="/consultation" className="link">Send this look with your enquiry <ArrowRight size={18} /></TLink>
+      <TLink to="/consultation" className="link">
+        Send this look with your enquiry <ArrowRight size={18} />
+      </TLink>
     </div>
   );
 }
@@ -59,20 +80,42 @@ export default function Process() {
     <section id="process" className="proc" data-tone="light" data-ground="#eef1ea" aria-labelledby="process-title">
       <div className="proc-pin">
         <div className="proc-panel">
-          <h2 id="process-title" className="h-lg">From a line to a room</h2>
+          <h2 id="process-title" className="h-lg">
+            From a line to a room
+          </h2>
           <ol className="proc-steps">
             {steps.map((s, i) => (
               <li key={s.title} data-step className={i === 0 ? 'is-on' : ''}>
                 <span className="proc-bar" aria-hidden="true" />
                 <h3>{s.title}</h3>
-                <div className="proc-more"><div><p className="proc-line">{s.line}.</p><p>{s.text}</p></div></div>
+                <div className="proc-more">
+                  <div>
+                    <p className="proc-line">{s.line}.</p>
+                    <p>{s.text}</p>
+                  </div>
+                </div>
               </li>
             ))}
           </ol>
           <Restyle />
         </div>
-        <picture className="proc-still"><source type="image/avif" srcSet="/stills/model.avif" /><img src="/stills/model.jpg" alt="Cutaway 3D model of a living room, half drawn plan and half finished room" width="1200" height="900" loading="lazy" decoding="async" /></picture>
-        <span className="dim" aria-hidden="true">8.0 m</span><span className="dim dim--v" aria-hidden="true">6.4 m</span>
+        <picture className="proc-still">
+          <source type="image/avif" srcSet="/stills/model.avif" />
+          <img
+            src="/stills/model.jpg"
+            alt="Cutaway 3D model of a living room, half drawn plan and half finished room"
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <span className="dim" aria-hidden="true">
+          8.0 m
+        </span>
+        <span className="dim dim--v" aria-hidden="true">
+          6.4 m
+        </span>
       </div>
     </section>
   );

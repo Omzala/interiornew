@@ -21,7 +21,9 @@ export default function App() {
   return (
     <SmoothScroll>
       <ThresholdProvider>
-        <a className="skip" href="#main">Skip to content</a>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
         <Header />
         <main id="main" key={pathname}>
           <Routes>
