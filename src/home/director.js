@@ -145,7 +145,8 @@ export function directHouse(stage, canvas) {
       if (dead) return;
       stage.classList.add('is-live');
       born = performance.now();
-      h.loadMoods(['noon', 'evening', 'night']).catch(() => {}); // a missing hour falls back to the nearest one
+      // the light someone is about to need comes first; a missing hour falls back to the nearest one
+      h.loadMoods(zone === 'contact' ? ['night', 'evening', 'noon'] : ['noon', 'evening', 'night']).catch(() => {});
     } catch (err) {
       if (err?.code !== 'NO_WEBGL') console.warn('The 3D house could not start; showing pictures instead.', err);
       if (!dead) {
@@ -196,7 +197,7 @@ export function directHouse(stage, canvas) {
   }
 
   /* ---------------------------------------------------------------- picture: one function per zone */
-  function drawWalk(time, p) {
+  function drawWalk(time, dt, p) {
     const s = house.state,
       age = performance.now() - born;
     pose(WALK, p, aspect(), now_);
@@ -224,6 +225,7 @@ export function directHouse(stage, canvas) {
       wallAtStart = [house.project(-2, 0, 1.5, {}), house.project(-1, 0, 1.5, {})];
     }
     aim(now_);
+    s.mood = house.settle(now_.mood, dt);
     house.render(time);
     paintHeadline(p);
   }
@@ -269,9 +271,9 @@ export function directHouse(stage, canvas) {
     if (p < 0.86) look.mood = null;
     hour = look.mood === null || hour === null ? now_.mood : damp(hour, look.mood, 3.2, dt);
     aim(now_);
-    s.mood = hour;
-    s.exposure = lerp(1.62, exposureAt(hour), span(p, 0.7, 0.9));
-    s.balance = BALANCE.day.map((v, i) => lerp(v, BALANCE.lamps[i], span(hour, 1, 2)));
+    s.mood = house.settle(hour, dt);
+    s.exposure = lerp(1.62, exposureAt(s.mood), span(p, 0.7, 0.9));
+    s.balance = BALANCE.day.map((v, i) => lerp(v, BALANCE.lamps[i], span(s.mood, 1, 2)));
     look.ease(dt);
     house.render(time);
 
@@ -287,6 +289,8 @@ export function directHouse(stage, canvas) {
     now_.cam[0] += eye.x * 0.3;
     now_.cam[2] -= eye.y * 0.12;
     doors = damp(doors, look.knock, 2.2, dt);
+    const night = house.settle(now_.mood, dt) / now_.mood;
+    aim(now_);
     Object.assign(house.state, {
       level: true,
       mode: 'walk',
@@ -295,10 +299,11 @@ export function directHouse(stage, canvas) {
       rangoli: 1,
       shaft: 1,
       reflect: 1,
-      balance: BALANCE.moon,
+      mood: night * now_.mood,
+      exposure: lerp(1.05, now_.ex, night),
+      balance: BALANCE.day.map((v, i) => lerp(v, BALANCE.moon[i], night)),
       diya: clamp((time - arrived - 0.5) / 2.8), // the lamps are lit one after another as you arrive
     });
-    aim(now_);
     house.render(time);
   }
 
@@ -352,7 +357,7 @@ export function directHouse(stage, canvas) {
     eye.x = damp(eye.x, eye.toX, 2.6, dt);
     eye.y = damp(eye.y, eye.toY, 2.6, dt);
     refit();
-    if (zone === 'walk') drawWalk(time, at.walk);
+    if (zone === 'walk') drawWalk(time, dt, at.walk);
     else if (zone === 'process') drawProcess(time, dt, at.process);
     else drawContact(time, dt);
     keepPace(dt);

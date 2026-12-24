@@ -509,6 +509,9 @@ html:not(.house-on) .proc-bar::after {
 .house-on .knk-still {
   display: none;
 }
+html:not(.house-on) .knk {
+  background: #42565a;
+}
 .knk-grid {
   display: grid;
   grid-template-columns: minmax(0, 580px);
@@ -742,6 +745,14 @@ html:not(.house-on) .proc-bar::after {
   }
   .knk-grid {
     grid-template-columns: 1fr;
+  }
+  .knk-still {
+    bottom: auto;
+    height: 66vh;
+    mask-image: linear-gradient(#000 88%, transparent);
+  }
+  .knk-still img {
+    object-position: 73% 50%;
   }
   .knk-card {
     margin-inline: calc(12px - var(--gutter));

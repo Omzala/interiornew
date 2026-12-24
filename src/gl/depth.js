@@ -67,6 +67,7 @@ let core = null;
 function boot() {
   if (core !== null) return core;
   core = false;
+  if (!document.documentElement.classList.contains('gpu')) return core; // decided in index.html
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl2', {
     alpha: true,

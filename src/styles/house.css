@@ -390,6 +390,33 @@ html:not(.house-on) .chip {
   grid-template-columns: 1.7fr 1fr;
   align-items: end;
 }
+/* on wide screens the headline sits on the picture's empty wall, just as it does in the 3D house */
+@media (min-width: 641px) and (orientation: landscape) {
+  html:not(.house-on) .walk {
+    overflow-x: clip;
+  }
+  html:not(.house-on) .hero-wall,
+  html:not(.house-on) .walk-pin > .stop-still {
+    grid-area: 1 / 1;
+    height: 100svh;
+    min-height: 420px;
+  }
+  html:not(.house-on) .hero-wall {
+    position: relative;
+    z-index: 1;
+    padding: 88px 0 60px;
+  }
+  html:not(.house-on) .hero-wall > * {
+    max-width: min(46vw, 720px);
+  }
+  html:not(.house-on) .walk-pin > .stop-still {
+    aspect-ratio: auto;
+    margin-inline: calc(50% - 50vw);
+  }
+  html:not(.house-on) .walk-pin > .stop-still img {
+    object-position: 68.5% 50%;
+  }
+}
 html:not(.house-on) .chip .stop-still {
   aspect-ratio: 4 / 3;
 }

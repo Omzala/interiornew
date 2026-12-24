@@ -5,11 +5,13 @@ import { Chat, Phone } from './icons';
 import { studio, telHref } from '../data/site';
 
 const FIELD = 'input, textarea, select, [contenteditable="true"]';
+const OWN = 'main a[href="/consultation"], main form';
 
-/** Phone-only quick actions. Steps aside for the keyboard and wherever a page has its own bottom controls. */
+/** Phone-only quick actions. Steps aside for the keyboard and whenever the page's own booking button is on screen. */
 export default function MobileDock() {
   const { pathname } = useLocation();
   const [typing, setTyping] = useState(false);
+  const [doubled, setDoubled] = useState(true);
   const off = pathname === '/consultation';
   useEffect(() => {
     const inn = (e) => setTyping(Boolean(e.target.matches?.(FIELD)));
@@ -23,9 +25,25 @@ export default function MobileDock() {
       document.removeEventListener('focusout', out);
     };
   }, []);
+  useEffect(() => {
+    const seen = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      setDoubled(seen.size > 0);
+    });
+    const t = setTimeout(() => {
+      const own = document.querySelectorAll(OWN);
+      own.forEach((n) => io.observe(n));
+      if (!own.length) setDoubled(false);
+    }, 60);
+    return () => {
+      clearTimeout(t);
+      io.disconnect();
+    };
+  }, [pathname]);
   if (off) return null;
   return (
-    <div className={`dock${typing ? ' is-away' : ''}`} role="group" aria-label="Quick contact">
+    <div className={`dock${typing || doubled ? ' is-away' : ''}`} role="group" aria-label="Quick contact">
       <DoorLink to="/consultation" tone="kesar">
         Book a consultation
       </DoorLink>

@@ -139,6 +139,7 @@
 }
 .floor li,
 .win {
+  scroll-margin-block: 28px;
   display: grid;
   grid-row: span 2;
   grid-template-rows: subgrid;

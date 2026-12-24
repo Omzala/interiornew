@@ -11,10 +11,6 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href="/fonts/gotu.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/hind-vadodara-400.woff2" as="font" type="font/woff2" crossorigin />
-    <!--home-->
-    <link rel="preload" as="image" type="image/avif" href="/stills/door-wide.avif" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
-    <link rel="preload" as="image" type="image/avif" href="/stills/door-tall.avif" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
-    <!--/home-->
     <script>
       // Decide before first paint whether this device gets the walk through the 3D house.
       (function (d) {
@@ -23,12 +19,32 @@
         var calm = m('(prefers-reduced-motion: reduce)').matches;
         var n = navigator.connection || {};
         var thin = n.saveData || /(^|-)2g$/.test(n.effectiveType || '');
-        var gl = false;
-        try { gl = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
-        if (gl && !calm && !thin && 'DecompressionStream' in window) c.add('house-on');
+        // Without a real graphics chip the 3D would stutter, so those visitors get the pictures instead.
+        try {
+          var g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+          var info = g && g.getExtension('WEBGL_debug_renderer_info');
+          var name = g ? String(g.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : g.RENDERER)) : 'software';
+          if (!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) c.add('gpu');
+        } catch (e) {}
+        if (c.contains('gpu') && !calm && !thin && 'DecompressionStream' in window) c.add('house-on');
         if (calm) c.add('calm');
       })(document.documentElement);
     </script>
+    <!--home-->
+    <script>
+      // Fetch the first picture early: the closed door behind the 3D house, or the open one when there is no 3D.
+      (function (d) {
+        var l = d.createElement('link');
+        var door = window.innerWidth > window.innerHeight ? 'door-wide' : 'door-tall';
+        l.rel = 'preload';
+        l.as = 'image';
+        l.type = 'image/avif';
+        l.href = '/stills/' + (d.documentElement.classList.contains('house-on') ? door : 'open') + '.avif';
+        l.setAttribute('fetchpriority', 'high');
+        d.head.appendChild(l);
+      })(document);
+    </script>
+    <!--/home-->
   </head>
   <body>
     <div id="root"><!--app--></div>

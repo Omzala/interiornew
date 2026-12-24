@@ -545,6 +545,25 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
   const cV = new Vector3();
   let buildK = 1;
 
+  /**
+   * The hour that can be shown when `wanted` is asked for. If its light is still downloading, stay at the latest one
+   * that has arrived, then let time run on until it catches up.
+   */
+  let hour = 0,
+    waiting = false;
+  function settle(wanted, dt) {
+    let goal = wanted;
+    if (!light[names[Math.round(wanted)]]) {
+      goal = Math.round(wanted) - 1;
+      while (goal > 0 && !light[names[goal]]) goal -= 1;
+      goal = Math.max(0, goal);
+      waiting = true;
+    }
+    hour = waiting ? hour + (goal - hour) * (1 - Math.exp(-2.6 * dt)) : wanted;
+    if (goal === wanted && Math.abs(goal - hour) < 0.02) waiting = false;
+    return hour;
+  }
+
   function visibility() {
     const y = -state.cam.z;
     if (state.mode === 'build') {
@@ -671,6 +690,7 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
     pivots,
     render,
     resize,
+    settle,
     /** Stream the remaining times of day, nearest first. */
     async loadMoods(order = ['noon', 'evening', 'night'], onEach) {
       for (const m of order) {
