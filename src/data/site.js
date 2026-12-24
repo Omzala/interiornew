@@ -3,8 +3,8 @@
  * Leave a value empty ('' or []) when it is not known: the site hides it instead of showing a placeholder.
  */
 
-/** Public address of the site. Change this (or set VITE_SITE_URL when building) if you move to your own domain. */
-export const SITE_URL = (import.meta.env?.VITE_SITE_URL || 'https://anveeinterior.vercel.app').replace(/\/$/, '');
+/** Public address of the site, used in search tags, the sitemap and link previews. VITE_SITE_URL overrides it. */
+export const SITE_URL = (import.meta.env?.VITE_SITE_URL || 'https://anveeinterior.com').replace(/\/$/, '');
 
 export const studio = {
   name: 'Anvee Interiors',

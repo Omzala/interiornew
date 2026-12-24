@@ -39,7 +39,7 @@ New photos work without a depth map: the 3D effect falls back to a generic room 
 ## Search
 
 - `npm run build` renders all pages to static HTML and writes `sitemap.xml`, `robots.txt` and a real `404.html`.
-- Moving to your own domain: change `SITE_URL` in `src/data/site.js`, or set `VITE_SITE_URL` in the host's build settings.
+- Search tags, the sitemap and link previews use `https://anveeinterior.com`. If the site ever moves, change `SITE_URL` in `src/data/site.js` or set `VITE_SITE_URL` in the host's build settings.
 - Google Search Console: set `GOOGLE_SITE_VERIFICATION` in the build settings to add the verification tag.
 
 ## How it is put together
