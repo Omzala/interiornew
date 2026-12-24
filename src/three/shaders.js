@@ -251,10 +251,10 @@ void main(){
   float s = max(0., dot(d, uSunDir)); c += uSunCol*(pow(s, 5.)*.16 + pow(s, 60.)*.5);
   // tree line, two depths
   float a = atan(d.x, -d.z)*5.; float t1 = -.014 + .036*vn(vec2(a*1.6, 3.)) + .012*vn(vec2(a*7., 9.)); float t2 = -.03 + .044*vn(vec2(a*2.7 + 9., 7.)) + .018*vn(vec2(a*13., 2.));
-  float px = (atan(d.x, -d.z) + .14)*52., py = (y + .005)/.0165, ph = palace(px);
-  if(ph > 0. && y > -.02){
+  float px = (atan(d.x, -d.z) + .14)*52., py = (y - .011)/.0165, ph = palace(px);
+  if(ph > 0. && y > -.04){
     float in_ = smoothstep(.05, -.05, py - ph); vec3 stone = mix(uGround, uHor, .42);
-    stone += uStars*vec3(.62, .30, .12)*(.18 + .82*exp(-py*.55))*(.7 + .3*step(.5, fract(px*1.3))); // floodlit after dark
+    stone += uStars*vec3(.62, .30, .12)*(.18 + .82*exp(-max(py, 0.)*.55))*(.7 + .3*step(.5, fract(px*1.3))); // floodlit after dark
     vec2 wg = vec2(px*2.6, py*1.7); vec2 wi = floor(wg); float lit = step(.42, h2(wi + 5.))*smoothstep(.3, .2, length((fract(wg) - .5)*vec2(1.15, .62)))*step(py, ph - .25);
     c = mix(c, stone + uStars*lit*vec3(1.6, .95, .42), in_);
   }
