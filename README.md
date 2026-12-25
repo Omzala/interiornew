@@ -1,71 +1,59 @@
-# Anvee Interiors — Website
+# Anvee Interiors
 
-A responsive, animated website for **Anvee Interiors**, built with React, Vite, Framer Motion and Lenis smooth scrolling.
+Website for **Anvee Interiors**, Anjali Zala's interior design studio in Vadodara. Built with React, Vite and three.js.
+
+The idea behind it: the logo is an arched doorway, so the whole site is a walk through doorways. The home page opens on a front door and walks you through a 3D house whose rooms are modelled on real Anvee projects, while the light moves from morning to night. Every project photo has a depth map, so you can look into it as if through a window.
 
 ## Run it
 
 ```bash
 npm install
-npm run dev      # local development at http://localhost:5173
-npm run build    # production build in /dist
-npm run preview  # preview the production build
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/, every page prerendered to HTML
+npm run preview  # serves dist/ the way the host does, at http://127.0.0.1:4173
+npm run lint
 ```
 
-When you deploy, route every URL to `index.html` so that `/projects/...` links work on a page refresh. On Netlify, Vercel and Cloudflare Pages, turn on the "SPA" or "rewrite all to index.html" option.
+Vercel needs no settings beyond the defaults (`npm run build`, output `dist`).
 
-## Adding your projects
+## Change the content
 
-All projects are stored in **`src/data/projects.js`**.
+| What | Where |
+| --- | --- |
+| Phone, email, address, social links, FAQs, testimonials, numbers | `src/data/site.js` |
+| Projects and photo captions | `src/data/projects.js` |
+| Service pages | `src/data/services.js` |
+| Page titles, descriptions, structured data | `src/seo/meta.js` |
+| Wall paints, fabrics, times of day in the 3D house | `src/three/looks.js` |
 
-1. Create a folder for the project's photos, e.g. `public/projects/my-villa/`, and copy the images into it.
-2. In `src/data/projects.js`, copy one of the existing project objects and edit its fields:
+Empty values in `site.js` (street address, PIN code, Google Maps link, social profiles) are simply not shown. Fill them in when you have them; they also go into the structured data that Google reads.
 
-```js
-{
-  slug: 'my-villa',                 // used in the URL: /projects/residential/my-villa
-  title: 'My Villa',
-  category: 'residential',          // residential, commercial, hospitality or industrial
-  location: 'Ahmedabad',
-  year: '2025',
-  area: '3,000 sq ft',
-  type: 'Private Villa',
-  cover: '/projects/my-villa/cover.jpg',
-  description: 'A short paragraph about the project.',
-  images: [
-    '/projects/my-villa/01.jpg',                                            // plain path
-    { src: '/projects/my-villa/02.jpg', caption: 'Living room', tag: 'Living' }, // with caption + filter tag
-  ],
-},
-```
+### Add a project
 
-Each new project automatically:
+1. Put the original photos in `project photos/<type>/<name>/` and add one line for the folder in `scripts/prepare-photos.mjs`.
+2. Run `npm run photos`. It writes the web sizes to `public/projects/` and records each photo's size and colour.
+3. Copy an existing entry in `src/data/projects.js` and edit it. The project then appears on its category page, in the sitemap and in the search metadata. To give it a window on the home page, add its slug to `FLOORS` in `src/home/Building.jsx`.
 
-- appears in its category listing and on the home page portfolio;
-- gets its own animated photo library at `/projects/<category>/<slug>`, with a masonry grid, room filters (built from the `tag` values) and a full-screen viewer that supports swipe and keyboard navigation.
+New photos work without a depth map: the 3D effect falls back to a generic room shape. Depth maps for the current photos are in `public/depth/` (made with Depth Anything, Apache 2.0).
 
-The portfolio contains 66 supplied images in 13 galleries across Residential, Commercial, Hospitality and Industrial. Krishnapark Waghodia is listed under Hospitality; Vriund's two properties share one gallery, matching the supplied folder.
+## Search
 
-Originals remain in `project photos/`. To regenerate the optimized JPEG copies and image dimensions after updating those originals, run:
+- `npm run build` renders all pages to static HTML and writes `sitemap.xml`, `robots.txt` and a real `404.html`.
+- Search tags, the sitemap and link previews use `https://anveeinterior.com`. If the site ever moves, change `SITE_URL` in `src/data/site.js` or set `VITE_SITE_URL` in the host's build settings.
+- Google Search Console: set `GOOGLE_SITE_VERIFICATION` in the build settings to add the verification tag.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/prepare-project-photos.ps1
-```
-
-The script produces thumbnail, gallery and full-size copies (320, 1000 and up to 2000 pixels wide) in `public/projects/`, plus `src/data/project-images.json`. Add new source folders to the script's folder map, then add their captions and tags in `src/data/projects.js`. Dates, floor areas and locations are optional and only displayed when supplied.
-
-## Studio details
-
-Contact details, services, process steps, testimonials and stats are in **`src/data/site.js`**.
-
-## Structure
+## How it is put together
 
 ```
 src/
-  data/        projects.js (portfolio) · site.js (studio content)
-  components/  Navbar, Footer, Loader, Cursor, Lightbox, ParallaxImage, …
-  sections/    Home page sections (Hero, Studio, Portfolio, Services, …)
-  pages/       Home · Projects (category listing) · ProjectGallery (photo library)
-  lib/         smooth scrolling, animation easings, helpers
+  data/     content: site.js, projects.js, services.js
+  home/     home page sections, and director.js, which connects scrolling to the 3D house
+  pages/    projects, project, services, service, consultation, 404
+  three/    the 3D house: house.js (engine), shaders.js, rig.js (camera), planLines.js, looks.js
+  gl/       depth.js, the 3D photos
+  seo/      meta.js
+  ui/       header, footer, doorways, page transitions, photo viewer
+tools/house/  Blender scripts that model the house and bake its light (only needed to change the 3D model)
 ```
 
-Animations respect the visitor's *reduce motion* setting.
+The light in the 3D house is path traced ahead of time for four times of day and stored in `public/house/`, so it runs on ordinary phones. Visitors who prefer reduced motion, are saving data or have no WebGL get the same story as pictures.

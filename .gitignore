@@ -25,3 +25,7 @@ dist-ssr
 
 .vercel
 .photo-review/
+
+# 3D house working files
+tools/house/out/
+.venv/
