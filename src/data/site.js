@@ -22,7 +22,7 @@ export const studio = {
   postcode: '',
   mapsUrl: '',
   /* Google Search Console's verification code (the content of its HTML tag). It has to stay for as long as you use it. */
-  googleVerification: '',
+  googleVerification: 'MujLGjso27XK5zKp3V_M_MKYrRVCzQvZTyIG_HYxhe4',
   /* Real profile links only, e.g. { label: 'Instagram', href: 'https://instagram.com/your-handle' }. */
   socials: [],
 };
