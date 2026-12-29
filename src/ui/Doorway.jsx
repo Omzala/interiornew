@@ -15,7 +15,7 @@ export default function Doorway({
   priority,
   arch = 1,
   thick = 0.12,
-  paint = '#c3d1c4',
+  paint = '#e7dccb',
   amp = 0.05,
   over = 1.08,
   light = 1,

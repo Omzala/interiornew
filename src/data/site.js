@@ -43,22 +43,22 @@ export const otherCities = ['Ahmedabad', 'Ankleshwar'];
 export const process = [
   {
     title: 'Discover',
-    line: 'It starts as a line on paper',
+    line: 'Site visit, brief and budget',
     text: 'We visit the site, understand how you live or work, and agree on the brief, budget and timeline.',
   },
   {
     title: 'Concept',
-    line: 'The line becomes a shape',
+    line: 'Layouts and materials',
     text: 'Mood boards, layouts and material palettes, refined together until the direction feels right.',
   },
   {
     title: 'Design',
-    line: 'The shape gets its colours',
+    line: '3D views and working drawings',
     text: '3D visualisations, working drawings and a detailed specification for every surface and fixture.',
   },
   {
     title: 'Deliver',
-    line: 'Someone switches on the lamp',
+    line: 'Site work to handover',
     text: 'Our project team runs the site, manages craftsmen and styles the space for a turnkey handover.',
   },
 ];

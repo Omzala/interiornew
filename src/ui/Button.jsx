@@ -1,14 +1,13 @@
 import { TLink } from './Threshold';
+import { ArrowRight } from './icons';
 
-/** Primary action: a pill with a small arched door that swings open on hover. */
+/** Primary action. */
 export function DoorLink({ to, href, children, tone = 'ink', className = '', ...rest }) {
   const cls = `btn btn--${tone} ${className}`;
   const inner = (
     <>
       <span>{children}</span>
-      <span className="btn-door" aria-hidden="true">
-        <i />
-      </span>
+      <ArrowRight size={19} w={1.7} />
     </>
   );
   if (href)

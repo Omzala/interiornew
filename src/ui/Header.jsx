@@ -164,7 +164,7 @@ export default function Header() {
             ))}
           </nav>
           <div className="mn-foot">
-            <DoorLink to="/consultation" tone="kesar" onClick={() => setOpen(false)}>
+            <DoorLink to="/consultation" onClick={() => setOpen(false)}>
               Book a consultation
             </DoorLink>
             <div className="mn-contact">

@@ -21,32 +21,11 @@ const STOPS = [
   { id: 'cafe', from: 0.668, to: 0.8 },
   { id: 'terrace', from: 0.885, to: 2 },
 ];
-/** Scroll position -> hour of the day. */
-const CLOCK = [
-  [0, 7],
-  [0.2, 8],
-  [0.4, 11.5],
-  [0.5, 14.5],
-  [0.62, 18.2],
-  [0.7, 19.6],
-  [0.85, 21],
-  [1, 21.75],
-];
 /** Where each step of the process section begins, and where the last one ends. */
 const STEPS = [0, 0.2, 0.45, 0.7, 0.9];
 /** Exposure for morning, afternoon, evening and night in the finished room. */
-const ROOM_EXPOSURE = [1.7, 1.55, 1.85, 2.0];
+const ROOM_EXPOSURE = [1.5, 1.35, 1.5, 1.8];
 
-const between = (table, x) => {
-  let i = 0;
-  while (i < table.length - 2 && x > table[i + 1][0]) i += 1;
-  return lerp(table[i][1], table[i + 1][1], span(x, table[i][0], table[i + 1][0]));
-};
-const clockText = (hour) => {
-  const minutes = Math.round((hour * 60) / 5) * 5,
-    h = Math.floor(minutes / 60);
-  return `${((h + 11) % 12) + 1}:${String(minutes % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
-};
 const exposureAt = (mood) => {
   const i = Math.min(2, Math.floor(mood));
   return lerp(ROOM_EXPOSURE[i], ROOM_EXPOSURE[i + 1], clamp(mood - i));
@@ -62,10 +41,14 @@ export function directHouse(stage, canvas) {
     contact = one('#contact');
   const wall = one('.hero-wall'),
     cue = one('.walk-cue'),
-    skip = one('.walk-skip'),
-    dial = one('.dial'),
-    dialText = one('.dial-text');
-  const stops = STOPS.map((s) => ({ ...s, el: one(`[data-stop="${s.id}"]`), shown: 0 }));
+    hint = one('.look-hint'),
+    tabs = one('.rooms');
+  const stops = STOPS.map((s) => ({
+    ...s,
+    el: one(`[data-stop="${s.id}"]`),
+    tab: one(`[data-room="${s.id}"]`),
+    shown: 0,
+  }));
   const steps = all('[data-step]'),
     dims = all('.dim'),
     controls = one('.restyle');
@@ -86,10 +69,10 @@ export function directHouse(stage, canvas) {
   let zone = '',
     doors = 0,
     hour = null,
-    arrived = 0, // when the visitor reached the front door again
     wallAtStart = null;
   const at = { walk: 0, process: 0 }; // smoothed scroll progress
   const eye = { x: 0, y: 0, toX: 0, toY: 0 }; // pointer or phone tilt, -0.5..0.5
+  const turn = { now: 0, to: 0, from: 0, startX: 0, startY: 0, id: null, live: false, used: false }; // looking around by dragging, in radians
   const pace = { frames: 0, slow: 0, count: 0, movedAt: 0, last: 0 };
   const now_ = blankPose(),
     start_ = blankPose();
@@ -165,18 +148,12 @@ export function directHouse(stage, canvas) {
       s.shown = k;
       s.el.style.setProperty('--k', k.toFixed(3));
       s.el.classList.toggle('is-on', k > 0.5);
+      s.tab?.classList.toggle('is-here', k > 0.5);
     }
-    const tone = p > 0.41 ? 'dark' : 'light';
-    if (walk.dataset.tone !== tone) walk.dataset.tone = tone;
     cue.style.opacity = 1 - span(p, 0.004, 0.03);
-    skip.classList.toggle('is-on', p > 0.02 && p < 0.86);
-
-    const time = between(CLOCK, p),
-      text = clockText(time);
-    dial.style.setProperty('--t', ((time - 6) / 17).toFixed(4));
-    dial.classList.toggle('is-on', p > 0.02 && p < 0.985);
-    dial.classList.toggle('is-night', time > 18.6);
-    if (dialText.textContent !== text) dialText.textContent = text;
+    tabs.classList.toggle('is-on', p > 0.06);
+    hint.classList.toggle('is-on', !turn.used && p > 0.22 && p < 0.385);
+    root.classList.toggle('dock-off', p > 0.05);
   }
 
   function pageProcess(p) {
@@ -190,13 +167,23 @@ export function directHouse(stage, canvas) {
     process.classList.toggle('is-night', night);
     process.classList.toggle('is-ready', ready);
     controls.inert = !ready;
-    if ((process.dataset.tone === 'dark') !== night) {
-      process.dataset.tone = night ? 'dark' : 'light';
-      process.dataset.ground = night ? '#2a0f26' : '#eef1ea';
-    }
+    const ground = night ? '#dfd1bc' : '#f9f6f0';
+    if (process.dataset.ground !== ground) process.dataset.ground = ground;
   }
 
   /* ---------------------------------------------------------------- picture: one function per zone */
+  /** Turn the head by however far the visitor has dragged. */
+  function lookAround(pose_, dt) {
+    turn.now = damp(turn.now, turn.to, turn.live ? 14 : 5, dt);
+    if (Math.abs(turn.now) < 0.0005) return;
+    const x = pose_.look[0] - pose_.cam[0],
+      y = pose_.look[1] - pose_.cam[1],
+      c = Math.cos(turn.now),
+      s = Math.sin(turn.now);
+    pose_.look[0] = pose_.cam[0] + x * c - y * s;
+    pose_.look[1] = pose_.cam[1] + x * s + y * c;
+  }
+
   function drawWalk(time, dt, p) {
     const s = house.state,
       age = performance.now() - born;
@@ -207,18 +194,18 @@ export function directHouse(stage, canvas) {
       mode: 'walk',
       bg: null,
       doors,
-      rangoli: Math.max(clamp((age - 900) / 2600), span(p, 0, 0.04)),
       shaft: 1,
       reflect: 1,
       balance: BALANCE.day,
-      diya: 0,
     });
     const sway = 0.09 + 0.16 * (1 - span(p, 0.05, 0.14));
     now_.cam[0] += eye.x * sway;
     now_.cam[2] -= eye.y * sway * 0.45;
     if (p > 0.16) now_.look[0] += eye.x * 0.5;
-    if (Math.abs(p - pace.last) > 0.0004) pace.movedAt = time;
+    if (Math.abs(p - pace.last) > 0.0004 || turn.live) pace.movedAt = time;
+    if (!turn.live) turn.to *= Math.max(0, 1 - Math.abs(p - pace.last) * 60); // walking on turns the head back
     pace.last = p;
+    lookAround(now_, dt);
     if (!wallAtStart) {
       aim(pose(WALK, 0, aspect(), start_));
       house.render(time);
@@ -265,14 +252,15 @@ export function directHouse(stage, canvas) {
     if (p > 0.9) {
       now_.cam[0] += eye.x * 0.5;
       now_.cam[2] -= eye.y * 0.16;
-    }
+    } else turn.to = 0;
+    lookAround(now_, dt);
 
     // the hour follows the story until the visitor picks one, and again if they scroll back
     if (p < 0.86) look.mood = null;
     hour = look.mood === null || hour === null ? now_.mood : damp(hour, look.mood, 3.2, dt);
     aim(now_);
     s.mood = house.settle(hour, dt);
-    s.exposure = lerp(1.62, exposureAt(s.mood), span(p, 0.7, 0.9));
+    s.exposure = lerp(1.45, exposureAt(s.mood), span(p, 0.7, 0.9));
     s.balance = BALANCE.day.map((v, i) => lerp(v, BALANCE.lamps[i], span(s.mood, 1, 2)));
     look.ease(dt);
     house.render(time);
@@ -289,20 +277,18 @@ export function directHouse(stage, canvas) {
     now_.cam[0] += eye.x * 0.3;
     now_.cam[2] -= eye.y * 0.12;
     doors = damp(doors, look.knock, 2.2, dt);
-    const night = house.settle(now_.mood, dt) / now_.mood;
+    const dusk = house.settle(now_.mood, dt) / now_.mood;
     aim(now_);
     Object.assign(house.state, {
       level: true,
       mode: 'walk',
       bg: null,
       doors,
-      rangoli: 1,
       shaft: 1,
       reflect: 1,
-      mood: night * now_.mood,
-      exposure: lerp(1.05, now_.ex, night),
-      balance: BALANCE.day.map((v, i) => lerp(v, BALANCE.moon[i], night)),
-      diya: clamp((time - arrived - 0.5) / 2.8), // the lamps are lit one after another as you arrive
+      mood: dusk * now_.mood,
+      exposure: lerp(1.05, now_.ex, dusk),
+      balance: BALANCE.day.map((v, i) => lerp(v, BALANCE.dusk[i], dusk)),
     });
     house.render(time);
   }
@@ -329,11 +315,9 @@ export function directHouse(stage, canvas) {
     if (next !== zone) {
       zone = next;
       stage.dataset.zone = zone;
-      root.classList.toggle('dock-off', Boolean(zone));
-      if (zone === 'contact') {
-        doors = look.knock;
-        arrived = time;
-      }
+      root.classList.toggle('dock-off', Boolean(zone) && zone !== 'walk');
+      turn.to = turn.now = 0;
+      if (zone === 'contact') doors = look.knock;
       if (zone === 'process') at.process = progress(rp);
       if (zone !== 'process' && house) {
         house.uniforms.uClay.value = 0;
@@ -401,6 +385,30 @@ export function directHouse(stage, canvas) {
       eye.toY = e.clientY / window.innerHeight - 0.5;
     }
   };
+  /** Dragging sideways looks around the room; dragging up or down is still scrolling. */
+  const canTurn = () => (zone === 'walk' && at.walk > 0.2) || (zone === 'process' && at.process > 0.93);
+  const onDown = (e) => {
+    if (!canTurn() || e.target.closest('a, button, input, label, .chip-card, .restyle')) return;
+    Object.assign(turn, { id: e.pointerId, startX: e.clientX, startY: e.clientY, from: turn.to, live: false });
+  };
+  const onDrag = (e) => {
+    if (turn.id !== e.pointerId) return;
+    const dx = e.clientX - turn.startX,
+      dy = e.clientY - turn.startY;
+    if (!turn.live) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) turn.id = null;
+      if (Math.abs(dx) < 8 || turn.id === null) return;
+      turn.live = turn.used = true;
+      root.classList.add('is-looking');
+    }
+    turn.to = clamp(turn.from + (dx / window.innerWidth) * (modest ? 1.15 : 1.5), -0.75, 0.75);
+  };
+  const onUp = (e) => {
+    if (turn.id !== e.pointerId) return;
+    turn.id = null;
+    turn.live = false;
+    root.classList.remove('is-looking');
+  };
   /** Tabbing to a link in a room walks there, so nothing in the house is out of reach of the keyboard. */
   const onFocus = (e) => {
     if (!e.target.matches(':focus-visible')) return;
@@ -416,6 +424,13 @@ export function directHouse(stage, canvas) {
   canvas.addEventListener('webglcontextrestored', onRestored);
   walk.addEventListener('focusin', onFocus);
   window.addEventListener('pointermove', onMove, { passive: true });
+  const looks = [
+    ['pointerdown', onDown],
+    ['pointermove', onDrag],
+    ['pointerup', onUp],
+    ['pointercancel', onUp],
+  ];
+  looks.forEach(([type, fn]) => window.addEventListener(type, fn, { passive: true }));
   const sizes = new ResizeObserver(fit);
   sizes.observe(stage);
   const stopTicking = onTick(tick, 10);
@@ -428,6 +443,8 @@ export function directHouse(stage, canvas) {
     stopTicking();
     sizes.disconnect();
     window.removeEventListener('pointermove', onMove);
+    looks.forEach(([type, fn]) => window.removeEventListener(type, fn));
+    root.classList.remove('is-looking');
     walk.removeEventListener('focusin', onFocus);
     canvas.removeEventListener('webglcontextlost', onLost);
     canvas.removeEventListener('webglcontextrestored', onRestored);

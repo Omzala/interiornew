@@ -12,13 +12,14 @@ import { photoSrc } from '../lib/images';
 import useReveal from '../lib/useReveal';
 import NotFound from './NotFound';
 
+/* [wall, inside of the opening] */
 const PAINT = {
-  'home-interior-design-vadodara': ['#ecccc0', '#d9ab9b', 0],
-  'kitchen-design-vadodara': ['#c3d1c4', '#a9bcab', 0],
-  'office-interior-design-vadodara': ['#7a2f50', '#93476a', 1],
-  'restaurant-interior-design-vadodara': ['#2a0f26', '#6b3a58', 1],
-  'turnkey-interiors-vadodara': ['#f0a63c', '#d78c28', 0],
-  'custom-furniture-vadodara': ['#aebfd0', '#8fa5bb', 0],
+  'home-interior-design-vadodara': ['#ebe1d1', '#d9cab3'],
+  'kitchen-design-vadodara': ['#e2ded5', '#cbc5b8'],
+  'office-interior-design-vadodara': ['#e1d3bd', '#cbb99d'],
+  'restaurant-interior-design-vadodara': ['#efe8dc', '#dbcfbc'],
+  'turnkey-interiors-vadodara': ['#d9d4c8', '#c0b9aa'],
+  'custom-furniture-vadodara': ['#e8dbc8', '#d3c2a8'],
 };
 const findPhoto = ([slug, id]) => {
   const p = projects.find((x) => x.slug === slug);
@@ -32,7 +33,7 @@ export default function Service() {
   const ref = useRef(null);
   useReveal(ref, [slug]);
   if (!s) return <NotFound />;
-  const [wall, reveal, dark] = PAINT[s.slug];
+  const [wall, reveal] = PAINT[s.slug];
   const hero = findPhoto(s.hero);
   const related = s.category
     ? getProjectsByCategory(s.category)
@@ -40,12 +41,7 @@ export default function Service() {
   const others = services.filter((x) => x !== s);
   return (
     <article ref={ref}>
-      <header
-        className={`sh${dark ? ' is-dark' : ''}`}
-        style={{ '--wall': wall }}
-        data-tone={dark ? 'dark' : 'light'}
-        data-ground={wall}
-      >
+      <header className="sh" style={{ '--wall': wall }} data-tone="light" data-ground={wall}>
         <div className="wrap sh-grid">
           <div>
             <nav className="crumbs" aria-label="Breadcrumb">
@@ -62,9 +58,7 @@ export default function Service() {
             <h1 className="h-xl">{s.title}</h1>
             <p className="lead">{s.lead}</p>
             <div className="sh-cta">
-              <DoorLink to="/consultation" tone={dark ? 'kesar' : 'ink'}>
-                Book a consultation
-              </DoorLink>
+              <DoorLink to="/consultation">Book a consultation</DoorLink>
               <a className="link" href={telHref(studio.phone)}>
                 or call {prettyPhone(studio.phone)}
               </a>
@@ -88,7 +82,7 @@ export default function Service() {
         </div>
       </header>
 
-      <section className="sb" data-tone="light" data-ground="#eef1ea">
+      <section className="sb" data-tone="light" data-ground="#f9f6f0">
         <div className="wrap sb-grid">
           <div className="sb-text">
             {s.sections.map((x) => (
@@ -112,7 +106,7 @@ export default function Service() {
         </div>
       </section>
 
-      <section className="sp" data-tone="light" data-ground="#eef1ea" aria-label="From our projects">
+      <section className="sp" data-tone="light" data-ground="#f9f6f0" aria-label="From our projects">
         <div className={`wrap sp-row sp-row--${s.photos.length}`}>
           {s.photos.map((ref_) => {
             const { p, im } = findPhoto(ref_);
@@ -124,7 +118,7 @@ export default function Service() {
                     alt={`${im.caption}, ${p.title}`}
                     arch={0.4}
                     thick={0.12}
-                    paint="#cfd8cd"
+                    paint="#dccfba"
                     amp={0.05}
                     sizes="(max-width: 800px) 90vw, 32vw"
                   />
@@ -138,26 +132,15 @@ export default function Service() {
         </div>
       </section>
 
-      <section className="sj" data-tone="light" data-ground="#ecccc0" aria-labelledby="how-title">
+      <section className="sj" data-tone="light" data-ground="#f1eade" aria-labelledby="how-title">
         <div className="wrap">
           <h2 id="how-title" className="h-lg" data-rv>
-            How it goes
+            How a project runs
           </h2>
           <ol>
             {steps.map((x, i) => (
               <li key={x.title} data-rv style={{ '--d': `${i * 0.08}s` }}>
-                <svg viewBox="0 0 40 46" width="40" height="46" aria-hidden="true">
-                  {[20, 14, 8].slice(0, Math.min(3, i + 1)).map((r) => (
-                    <path
-                      key={r}
-                      d={`M${20 - r} 45V21a${r} ${r} 0 0 1 ${r * 2} 0v24`}
-                      fill={i === 3 && r === 8 ? '#f0a63c' : 'none'}
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                    />
-                  ))}
-                  <path d="M0 45h40" stroke="currentColor" strokeWidth="1.6" />
-                </svg>
+                <span className="sj-n">{i + 1}</span>
                 <h3 className="h-md">{x.title}</h3>
                 <p>{x.text}</p>
               </li>
@@ -166,7 +149,7 @@ export default function Service() {
         </div>
       </section>
 
-      <section className="faq" data-tone="light" data-ground="#eef1ea">
+      <section className="faq" data-tone="light" data-ground="#f9f6f0">
         <div className="wrap faq-grid">
           <div>
             <h2 className="h-lg">Good to know</h2>
@@ -175,7 +158,7 @@ export default function Service() {
         </div>
       </section>
 
-      <section className="so" data-tone="light" data-ground="#c3d1c4">
+      <section className="so" data-tone="light" data-ground="#e7dccb">
         <div className="wrap so-grid">
           <nav aria-label="Related projects">
             <h2 className="h-md">Projects to look at</h2>

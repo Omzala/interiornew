@@ -1,4 +1,5 @@
 import { TLink } from './Threshold';
+import { DoorLink } from './Button';
 import { Mark } from './icons';
 import { categories } from '../data/projects';
 import { services } from '../data/services';
@@ -6,22 +7,16 @@ import { localities, otherCities, prettyPhone, studio, telHref } from '../data/s
 
 export default function Footer() {
   return (
-    <footer className="ft" data-tone="dark" data-ground="#2a0f26">
-      <img
-        className="ft-rangoli"
-        src="/house/rangoli.avif"
-        alt=""
-        width="560"
-        height="560"
-        loading="lazy"
-        decoding="async"
-      />
+    <footer className="ft" data-tone="light" data-ground="#e7dccb">
       <div className="wrap ft-grid">
-        <div className="ft-bye">
-          <p className="ft-gu" lang="gu">
-            આવજો
+        <div className="ft-lead">
+          <p className="ft-name">
+            <Mark size={38} /> {studio.name}
           </p>
-          <p className="ft-bye-text">Goodbye, the Gujarati way. It means “come again”.</p>
+          <p className="ft-text">
+            Interior design for homes, offices and restaurants, from the first drawing to handover.
+          </p>
+          <DoorLink to="/consultation">Book a consultation</DoorLink>
         </div>
         <div className="ft-col">
           <h2>Services in Vadodara</h2>
@@ -69,9 +64,6 @@ export default function Footer() {
         </address>
       </div>
       <div className="wrap ft-end">
-        <span className="ft-mark">
-          <Mark size={20} /> {studio.name}
-        </span>
         <p>
           Interior designers working across {studio.city}, including {localities.slice(0, -1).join(', ')} and{' '}
           {localities.at(-1)}, and in {otherCities.join(' and ')}.

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!--head-->
-    <meta name="theme-color" content="#c3d1c4" />
+    <meta name="theme-color" content="#e6dccb" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -35,11 +35,14 @@
       // Fetch the first picture early: the closed door behind the 3D house, or the open one when there is no 3D.
       (function (d) {
         var l = d.createElement('link');
-        var door = window.innerWidth > window.innerHeight ? 'door-wide' : 'door-tall';
+        var tall = window.innerWidth <= window.innerHeight;
         l.rel = 'preload';
         l.as = 'image';
         l.type = 'image/avif';
-        l.href = '/stills/' + (d.documentElement.classList.contains('house-on') ? door : 'open') + '.avif';
+        l.href =
+          '/stills/' +
+          (d.documentElement.classList.contains('house-on') ? (tall ? 'door-tall' : 'door-wide') : tall ? 'open-tall' : 'open') +
+          '.avif';
         l.setAttribute('fetchpriority', 'high');
         d.head.appendChild(l);
       })(document);

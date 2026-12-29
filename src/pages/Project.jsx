@@ -53,7 +53,7 @@ export default function Project() {
 
   return (
     <article ref={ref}>
-      <header className="pj" data-tone="dark" data-ground="#2a0f26">
+      <header className="pj" data-tone="dark" data-ground="#2b2520">
         <button type="button" className="pj-photo" onClick={show(cover)} aria-label={`Open photo: ${cover.caption}`}>
           <Doorway
             src={project.cover}
@@ -82,7 +82,7 @@ export default function Project() {
         </div>
       </header>
 
-      <section className="pj-about" data-tone="light" data-ground="#eef1ea" aria-label="About the project">
+      <section className="pj-about" data-tone="light" data-ground="#f9f6f0" aria-label="About the project">
         <div className="wrap pj-about-grid">
           <p className="pj-desc" data-rv>
             {project.description}
@@ -105,7 +105,7 @@ export default function Project() {
         </div>
       </section>
 
-      <section className="pj-rooms" data-tone="light" data-ground="#eef1ea" aria-label="Photographs">
+      <section className="pj-rooms" data-tone="light" data-ground="#f9f6f0" aria-label="Photographs">
         <div className="wrap">
           {rows(rest).map((row) => (
             <div key={row[0].src} className={`pj-row${row.length === 1 ? ' is-solo' : ''}`}>
@@ -138,7 +138,7 @@ export default function Project() {
         </div>
       </section>
 
-      <section className="nx" data-tone="dark" data-ground="#7a2f50" aria-labelledby="next-title">
+      <section className="nx" data-tone="light" data-ground="#e7dccb" aria-labelledby="next-title">
         <TLink
           ref={next}
           to={`/projects/${after.category}/${after.slug}`}
@@ -148,7 +148,7 @@ export default function Project() {
           onPointerLeave={() => nextDoor.current?.view?.zoom(0, 3)}
         >
           <span className="nx-text">
-            <span>Next door</span>
+            <span>Next project</span>
             <strong id="next-title" className="h-xl">
               {after.title}
             </strong>
@@ -160,7 +160,7 @@ export default function Project() {
             alt={`${after.images[0].caption}, ${after.title}`}
             arch={1}
             thick={0.15}
-            paint="#9b4a6e"
+            paint="#cfbea3"
             amp={0.06}
             sizes="(max-width: 800px) 86vw, 460px"
           />

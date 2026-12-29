@@ -51,7 +51,7 @@ void main(){
   // narrowly missing something well in front means this pixel is on its outline: blend, so outlines stay smooth
   float rim = smoothstep(-.13, 0., miss)*smoothstep(.05, .14, mt - t);
   c = mix(c, textureGrad(uImg, clamp(muv, .001, .999), gx, gy).rgb, rim);
-  float L = dot(c, vec3(.3,.59,.11)); vec3 dark = vec3(.10,.075,.15)*(.25 + L*.6); c = mix(dark, c*mix(uLamp, vec3(1.), smoothstep(.55, 1., uLight)), uLight);
+  float L = dot(c, vec3(.3,.59,.11)); vec3 dark = vec3(.12,.11,.10)*(.25 + L*.6); c = mix(dark, c*mix(uLamp, vec3(1.), smoothstep(.55, 1., uLight)), uLight);
   if(jamb > 0.){
     vec3 bounce = textureLod(uImg, clamp(uv, .06, .94), 5.).rgb*uLight; float side = .52 + .3*n.x + .2*n.y;
     float depthIn = clamp(-arch(p, asp, uArch)/max(uThick*.8, .001), 0., 1.);
@@ -265,7 +265,7 @@ export function depthView(
   {
     arch = 0,
     thick = 0.09,
-    paint = '#c3d1c4',
+    paint = '#e7dccb',
     amp = 0.05,
     over = 1.08,
     light = 1,

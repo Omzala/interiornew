@@ -23,9 +23,9 @@ for i in range(2600):
     for ox in (0,m,2*m):
         for oy in (0,m,2*m): cv2.circle(b,(int(cx+ox),int(cy+oy)),int(r),v,th,cv2.LINE_AA)
 save('boucle',b[m:2*m,m:2*m]*255,80)
-# terrazzo: marble chips in the house colours, calm at a distance
+# terrazzo: fine pale marble chips, calm at a distance
 n=1024; t=np.zeros((n*3,n*3,3),np.float32); hx=lambda h: np.array([int(h[i:i+2],16) for i in (4,2,0)],np.float32)
-t[:]=hx('d9d0c4'); cols=[(hx(c),p) for c,p in (('efe8dd',.34),('c6b9aa',.26),('a9b9ab',.14),('d9b4a6',.12),('8a6a72',.07),('b99a6e',.07))]; ps=np.array([p for _,p in cols]); ps/=ps.sum()
+t[:]=hx('ddd4c7'); cols=[(hx(c),p) for c,p in (('ebe4d9',.36),('cdc3b5',.3),('bdb2a2',.14),('d6c8b4',.12),('a89b89',.05),('d2cbc0',.03))]; ps=np.array([p for _,p in cols]); ps/=ps.sum()
 for i in range(2100):
     c=cols[rng.choice(len(cols),p=ps)][0]; cx,cy=rng.integers(0,n,2); r=rng.uniform(3,7) if rng.random()<.72 else rng.uniform(8,17); k=rng.integers(5,8); a=np.sort(rng.uniform(0,2*np.pi,k)); rr=r*rng.uniform(.65,1.15,k); pts=np.stack([cx+rr*np.cos(a),cy+rr*np.sin(a)*rng.uniform(.6,1)],1)
     for ox in (0,n,2*n):
@@ -35,7 +35,7 @@ t=t[n:2*n,n:2*n]*(.97+.06*tnoise(n,6,6,3,9))[...,None]; save('terrazzo',cv2.resi
 n=768; y,x=np.mgrid[0:n,0:n]/n*2-1; d=np.full((n,n),9.,np.float32); idx=np.zeros((n,n)); 
 for k,(cx,cy) in enumerate(((-.62,-.95),(.55,-.28),(-.5,.38),(.62,1.0),(1.25,-1.1),(-1.3,-.2),(-1.2,1.2))):
     q=np.hypot(x-cx,y-cy); idx=np.where(q<d,k,idx); d=np.minimum(d,q)
-r=.5+.5*np.sin(d*2*np.pi*11.5); r=np.clip((r-.32)*2.2,0,1); tuft=tnoise(n,150,150,2,5); pale,warm=hx('eee4d5'),hx('c9ad8a'); g=(warm[None,None]*(1-r[...,None])+pale[None,None]*r[...,None])*(.9+.2*tuft[...,None]); rad=np.hypot(x,y); g=np.where((rad>.955)[...,None],warm*.92,g); save('rug',cv2.resize(g,(512,512),interpolation=cv2.INTER_AREA),80)
+r=.5+.5*np.sin(d*2*np.pi*11.5); r=np.clip((r-.32)*2.2,0,1); tuft=tnoise(n,150,150,2,5); pale,warm=hx('efe8dc'),hx('d9cab3'); g=(warm[None,None]*(1-r[...,None])+pale[None,None]*r[...,None])*(.9+.2*tuft[...,None]); rad=np.hypot(x,y); g=np.where((rad>.955)[...,None],warm*.92,g); save('rug',cv2.resize(g,(512,512),interpolation=cv2.INTER_AREA),80)
 
 # hand-trowelled plaster: broad clouding plus a little grain, no visible repeat
 n=512; pl=.5*tnoise(n,3,3,4,31)+.3*tnoise(n,9,6,3,32)+.2*tnoise(n,120,120,2,33); pl=(pl-pl.min())/(pl.max()-pl.min()); save('plaster',90+150*pl,82)

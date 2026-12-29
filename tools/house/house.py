@@ -1,8 +1,8 @@
-"""The Anvee house: facade, living room, reception, cafe and a terrace with a hichko (swing).
+"""The Anvee house: facade, living room, reception, cafe and a terrace with a swing.
 Rooms are modelled on real Anvee projects. Units are metres; X east, Y into the house, Z up."""
 from lib import *
 import lib
-PAINT = dict(facade='#b9cdbd', living='#e5bfb2', office='#5e2a40', cafe='#46213a', terrace='#b9cdbd')
+PAINT = dict(facade='#e4d7c3', living='#ebe2d3', office='#d6cfc2', cafe='#ddd0bb', terrace='#e2d8c7')
 W, H, STEP, DEP, HT = 2.2, 3.1, .2, .16, 3.7
 ROOMS = dict(living=(.62, 7.0, -5.4, 2.6), office=(7.4, 13.6, -2.6, 5.4), cafe=(14.0, 20.4, -5.4, 2.6))
 OBS = []           # (object, atlas, part)
@@ -25,15 +25,15 @@ def reg(obs, atlas, part, tint=None, uv=1.0, weight=1.0):
 
 def materials(p=PAINT):
     for k, v in p.items(): material(k, v, .95, spec=.2)
-    material('ceilcafe', '#e0b7a6', .95, spec=.1)
-    material('floor', '#d3cabd', .14, spec=.5)
+    material('ceilcafe', '#efe7da', .95, spec=.1)
+    material('floor', '#d9cfc0', .14, spec=.5)
     material('ceil', '#efe6dc', .95, spec=.1)
-    material('oak', '#b98a5c', .55); material('walnut', '#6b4630', .5)
-    material('boucle', '#ebe3d6', 1, spec=.1); material('fabric', '#c98a3a', .9, spec=.2); material('turq', '#1d7a94', .9, spec=.2)
-    material('rug', '#d9c8ae', 1, spec=.05); material('stone', '#e6dccd', .5); material('brass', '#c79a55', .25, 1)
-    material('linen', '#f2ebdf', 1, spec=0); material('leaf', '#5b6b3c', .6); material('dark', '#2a1f22', .6)
-    material('glow', '#fff4e2', .5, emit='#ffd3a0', power=0); material('misc', '#cccccc', .8); material('celadon', '#a9c2b0', .6)
-    material('door', '#5a2a3f', .5); material('caster', '#33402a', 1)
+    material('oak', '#c39c70', .55); material('walnut', '#7d5d42', .5)
+    material('boucle', '#eee7db', 1, spec=.1); material('fabric', '#b4946e', .9, spec=.2); material('seat', '#8a968c', .9, spec=.2)
+    material('rug', '#d9c8ae', 1, spec=.05); material('stone', '#e6dccd', .5); material('brass', '#b2946a', .25, 1)
+    material('linen', '#f2ebdf', 1, spec=0); material('leaf', '#6d7558', .6); material('dark', '#2c2723', .6)
+    material('glow', '#fff4e2', .5, emit='#ffd3a0', power=0); material('misc', '#cccccc', .8); material('desk', '#e3dacb', .6)
+    material('door', '#8f7051', .5); material('caster', '#33402a', 1)
 
 TINTS = {}
 def tinted(hexcol, rough=.7):
@@ -195,7 +195,7 @@ def books(x, y, z, cols, rot=0):
     o = []; k = z
     for i, c in enumerate(cols): h = .024+.012*((i*7) % 3)/2; o += [box(.26-.02*i, .19-.012*i, h, tinted(c, .8), (x, y, k), .003, 1, (0, 0, rot+.13*i))]; k += h+.001
     return o
-def stems(x, y, z, seed, n=5, h=.7, col='#8a6f52', bud='#e2b0a0'):
+def stems(x, y, z, seed, n=5, h=.7, col='#8f7a5e', bud='#d2bd9a'):
     rnd = random.Random(seed); o = []
     for i in range(n):
         a = i*2.4; e = (x+.22*h*math.cos(a)*rnd.uniform(.6, 1.3), y+.22*h*math.sin(a)*rnd.uniform(.6, 1.3), z+h*rnd.uniform(.75, 1.1)); m = (x+.03*math.cos(a), y+.03*math.sin(a), z+h*.45)
@@ -208,7 +208,7 @@ def living():
     P = 'living_f'
     X, Y = -3.3, 6.42
     reg(sofa(X, Y, 0), 'furn', P, weight=1.25)
-    for (px, c, r) in ((-4.25, 'misc:#8c5a45', .12), (-3.95, 'fabric', -.1), (-2.62, 'misc:#cdb9a2', .1), (-2.34, 'misc:#8c5a45', -.14)):
+    for (px, c, r) in ((-4.25, 'misc:#a39781', .12), (-3.95, 'fabric', -.1), (-2.62, 'misc:#d8ccb9', .1), (-2.34, 'misc:#8f8e78', -.14)):
         m = tinted(c[5:]) if c.startswith('misc') else c
         reg(pillow(m, px, 6.36, .53, (-.28, r, 0), .44), 'furn', P)
     # daybed with bolsters on the west side
@@ -223,10 +223,10 @@ def living():
     rg = cyl(1, .018, 'rug', (0, 0, .001), 72, .006); rg.scale = (1.95, 1.75, 1); rg.location = (-3.2, 4.5, .001); reg(rg, 'furn', P, weight=1.1)
     # table things: wooden bowl, book, small vase
     z = .361
-    reg(vase(-3.42, 4.45, z, [(0, 0), (.07, 0), (.14, .05), (.165, .1), (.155, .1), (.12, .05), (0, .03)], '#7b4a33', rough=.5), 'furn', P)
-    for i, (dx, dy) in enumerate(((0, 0), (.06, .03), (-.05, .04), (.01, -.06))): reg(ball(.038, tinted('#5d3526', .5), (-3.42+dx, 4.45+dy, z+.075+.01*i), 12), 'furn', P)
-    reg(books(-3.0, 4.72, z, ['#e9dfd0', '#7a2f50'], .4), 'furn', P)
-    reg(vase(-2.98, 4.36, z, [(0, 0), (.035, 0), (.055, .05), (.045, .12), (.018, .16), (.022, .185), (.014, .185), (0, .16)], '#a9c2b0'), 'furn', P); reg(stems(-2.98, 4.36, z+.16, 2, 3, .3), 'furn', P)
+    reg(vase(-3.42, 4.45, z, [(0, 0), (.07, 0), (.14, .05), (.165, .1), (.155, .1), (.12, .05), (0, .03)], '#7d5d42', rough=.5), 'furn', P)
+    for i, (dx, dy) in enumerate(((0, 0), (.06, .03), (-.05, .04), (.01, -.06))): reg(ball(.038, tinted('#5f4c3b', .5), (-3.42+dx, 4.45+dy, z+.075+.01*i), 12), 'furn', P)
+    reg(books(-3.0, 4.72, z, ['#e9dfd0', '#8b7a66'], .4), 'furn', P)
+    reg(vase(-2.98, 4.36, z, [(0, 0), (.035, 0), (.055, .05), (.045, .12), (.018, .16), (.022, .185), (.014, .185), (0, .16)], '#a9a793'), 'furn', P); reg(stems(-2.98, 4.36, z+.16, 2, 3, .3), 'furn', P)
     # nested arch relief behind the sofa
     for k, (w, h, dep) in enumerate(((2.7, 2.95, .1), (2.26, 2.73, .065), (1.82, 2.51, .03))):
         a = sweep_arch(w-.44, h-.22, [(.22, 0), (.22, -dep+.01), (.21, -dep), (.012, -dep), (0, -dep+.012), (0, 0)], 'living', x=X, y=7.0, seg=40, name='relief')
@@ -244,21 +244,18 @@ def living():
         b = ball(r, 'glow', (x, y, z), 24, (1, .94, 1.22), rot=(.12*(i-1), .1, 0)); reg(b, 'furn', 'living_glow')
         reg([tube([(x, y, z+r*1.2), (x, y, HT)], .005, 'dark', 5), cyl(.022, .05, 'brass', (x, y, z+r*1.17), 12)], 'furn', P)
     reg(cyl(.26, .03, 'boucle', (-3.28, 4.63, HT-.03), 40, .008), 'furn', P)
-    # slatted screen with wooden beads by the arch
+    # slatted screen by the arch
     for i in range(7):
         y = 5.62+i*.2; reg(box(.05, .022, HT, 'walnut', (-1.36, y, 0), .004, 1), 'furn', P)
-        for k in range(3):
-            z = .7+((i*3+k*5) % 11)*.2+.35*k
-            if (i+k) % 2 == 0: reg(ball(.062, 'oak', (-1.36, y, min(3.2, z)), 12), 'furn', P)
     # relief art on the west wall: overlapping stone shapes in an oak frame (after Vrund Palace)
     A = []; ay, az, s = 4.15, 1.3, 1.45; xw = -5.4
     for (dy, dz, ww, hh) in ((0, 0, s, .05), (0, s-.05, s, .05)): A += [box(.05, ww, hh, 'oak', (xw+.025, ay, az+dz), .006, 1)]
     for sd in (-1, 1): A += [box(.05, .05, s, 'oak', (xw+.025, ay+sd*(s/2-.025), az), .006, 1)]
-    A += [box(.02, s-.06, s-.06, tinted('#d8c6b4', .9), (xw+.012, ay, az+.03))]
+    A += [box(.02, s-.06, s-.06, tinted('#ddd1be', .9), (xw+.012, ay, az+.03))]
     def slab(pts, col, d):
         ob = panel([(p[0], p[1]) for p in pts], [], tinted(col, .8), 0); place(ob, (xw+d, ay, az+s/2), (0, 0, pi/2)); apply(ob); orient(ob, lambda c: (1, 0, 0)); return ob
     circ = lambda cx, cz, r, a0=0, a1=2*pi, n=36: [(cx+r*math.cos(t), cz+r*math.sin(t)) for t in np.linspace(a0, a1, n, endpoint=a1-a0 < 6)]
-    A += [slab(circ(.2, .12, .43), '#e9e1d3', .036), slab(circ(.2, .12, .2), '#c98f7c', .04), slab([(-.69, -.69)]+[(x, -.38+.16*math.sin(x*4.2+.6)) for x in np.linspace(-.69, .69, 28)]+[(.69, -.69)], '#a9c2b0', .038), slab([(-.69, .69), (-.69, .05)]+[(-.69+.62*math.sin(t), .69-.64*math.cos(t)) for t in np.linspace(0, pi/2, 16)], '#7a2f50', .037)]
+    A += [slab(circ(.2, .12, .43), '#f0e9dc', .036), slab(circ(.2, .12, .2), '#b79c7c', .04), slab([(-.69, -.69)]+[(x, -.38+.16*math.sin(x*4.2+.6)) for x in np.linspace(-.69, .69, 28)]+[(.69, -.69)], '#c6b89f', .038), slab([(-.69, .69), (-.69, .05)]+[(-.69+.62*math.sin(t), .69-.64*math.cos(t)) for t in np.linspace(0, pi/2, 16)], '#6e6152', .037)]
     reg(A, 'furn', P)
     # curtains on the east windows
     for c in WINS['living']:
@@ -275,7 +272,7 @@ def office():
     cx, cy, R = 2.35, 10.95, .62          # corner centre
     path = [(4.55, cy-R)] + [(x, cy-R) for x in np.linspace(4.2, cx, 8)] + [(cx-R*math.sin(t), cy-R*math.cos(t)) for t in np.linspace(0, pi/2, 22)[1:]] + [(cx-R, y) for y in np.linspace(cy, 12.35, 7)[1:]]
     path = [Vector((p[0], p[1], 0)) for p in path]
-    sk = fluted_curve([(p.x, p.y) for p in path], 1.0, 'celadon', pitch=.062, depth=.02, z0=.05); orient(sk, lambda c: (-1, -1, 0) if c.x < 4.2 else (0, -1, 0)); reg(sk, 'furn', P, weight=1.35)
+    sk = fluted_curve([(p.x, p.y) for p in path], 1.0, 'desk', pitch=.062, depth=.02, z0=.05); orient(sk, lambda c: (-1, -1, 0) if c.x < 4.2 else (0, -1, 0)); reg(sk, 'furn', P, weight=1.35)
     def ribbon(off0, off1, z0, z1, mat, name):      # slab following the desk path
         v = []; f = []
         for i, p in enumerate(path):
@@ -296,7 +293,7 @@ def office():
     rnd = random.Random(8)
     for i in range(16):
         a = i*2.4; reg(place(leaf(rnd.uniform(.16, .26), .045, 'leaf', bend=.55, fold=.1, seg=4), (2.05, 10.62, z+.1), (0, rnd.uniform(-1.25, -.5), a)), 'furn', P)
-    reg(books(3.25, 10.42, z, ['#e9dfd0', '#a9c2b0', '#d58f33'], .1), 'furn', P)
+    reg(books(3.25, 10.42, z, ['#e9dfd0', '#b5b3a0', '#b08f69'], .1), 'furn', P)
     reg([cyl(.045, .015, 'brass', (2.72, 10.42, z), 20), ball(.036, 'brass', (2.72, 10.42, z+.02), 14, (1, 1, .75)), cyl(.006, .012, 'brass', (2.72, 10.42, z+.045), 8)], 'furn', P)
     # desk lamp with a small dome
     reg([cyl(.07, .018, 'brass', (3.95, 10.5, z), 24, .005), cyl(.007, .34, 'brass', (3.95, 10.5, z), 8)], 'furn', P)
@@ -316,7 +313,7 @@ def office():
     reg(box(2.24, .05, .012, 'glow', (3.1, 10.75, 2.507)), 'furn', 'office_glow')
     # geometric felt and timber wall with light lines (Racecourse meeting room)
     s_, gy, gz, X = .56, 8.0, .62, 5.4
-    cols = ['#a9c2b0', 'oak', '#e5d6c8', '#4e6f5f', '#a9c2b0', 'oak', '#d9c3b4', '#4e6f5f']; rr = random.Random(5)
+    cols = ['#cdc5b4', '#c4b08f', '#e8dfd1', '#aeae9b', '#d6cebf', '#b8a789', '#e0d6c6', '#aeae9b']; rr = random.Random(5)
     for r in range(4):
         for c in range(6):
             y, z_ = gy+c*s_, gz+r*s_; q = [(y+.006, z_+.006), (y+s_-.006, z_+.006), (y+s_-.006, z_+s_-.006), (y+.006, z_+s_-.006)]
@@ -329,8 +326,8 @@ def office():
             if split: reg(tube([(X-.05, *q[0]), (X-.05, *q[2])], .009, 'glow', 6), 'furn', 'office_glow')
     # bench
     reg([box(.5, 2.5, .36, tinted('#efe7db', .6), (5.12, 9.7, 0), .02), soft_box(.54, 2.52, .12, 'fabric', .045, (5.1, 9.7, .36), levels=1, puff=.01)], 'furn', P)
-    reg(pillow(tinted('#a9c2b0', .95), 5.2, 8.72, .47, (0, .3, pi/2), .4, .12), 'furn', P)
-    reg(fig_tree(4.95, 13.05, 2.2, seed=9, n=34, pot='#a9c2b0'), 'furn', P)
+    reg(pillow(tinted('#b4b29d', .95), 5.2, 8.72, .47, (0, .3, pi/2), .4, .12), 'furn', P)
+    reg(fig_tree(4.95, 13.05, 2.2, seed=9, n=34, pot='#d3cabb'), 'furn', P)
     for c in WINS['office']:
         for sd in (-1, 1): reg(pleats(-2.6+.09, c+sd*(WW/2+.12), 3.18, .42, int(c*10)+sd), 'furn', P, weight=.7)
     reg(tube([(-2.51, 7.7, 3.22), (-2.51, 13.3, 3.22)], .012, 'brass', 8), 'furn', P)
@@ -349,7 +346,7 @@ def cafe_chair(x, y, rot):
         o += [tube([(sx*.2, -.2, .43), (sx*.235, -.25, 0)], .018, 'oak', 6, taper=lambda t: 1-.35*t)]
         o += [tube(spline([(sx*.2, .2, 0), (sx*.195, .19, .43), (sx*.2, .25, .84)], 6), .018, 'oak', 6)]
         o += [tube([(sx*.2, -.2, .4), (sx*.2, .2, .4)], .014, 'oak', 6)]
-    o += [soft_box(.46, .46, .075, 'turq', .035, (0, -.01, .425), levels=1, puff=.008)]
+    o += [soft_box(.46, .46, .075, 'seat', .035, (0, -.01, .425), levels=1, puff=.008)]
     v = []; f = []; n = 12       # curved upholstered back
     for i in range(n+1):
         a = math.radians(-34+68*i/n); 
@@ -357,7 +354,7 @@ def cafe_chair(x, y, rot):
     for i in range(n):
         for k in range(4): q = (k+1) % 4; f.append((i*4+k, i*4+q, (i+1)*4+q, (i+1)*4+k))
     f += [(0, 1, 2, 3), tuple(n*4+k for k in (3, 2, 1, 0))]
-    b = fix_normals(add('back', v, f, 'turq')); modify(b, 'BEVEL', width=.016, segments=2, limit_method='ANGLE', angle_limit=math.radians(50)); bake_mods(b); shade(b, 60); o += [b]
+    b = fix_normals(add('back', v, f, 'seat')); modify(b, 'BEVEL', width=.016, segments=2, limit_method='ANGLE', angle_limit=math.radians(50)); bake_mods(b); shade(b, 60); o += [b]
     return group_transform(o, (x, y, 0), (0, 0, rot))
 
 def woven_pendant(x, y, z, r=.36):
@@ -375,17 +372,17 @@ def woven_pendant(x, y, z, r=.36):
     return o
 
 def place_setting(x, y, z, a):
-    t = tinted('#efe9df', .35); o = [lathe([(0, .004), (.085, .004), (.13, .016), (.128, .02), (.084, .009), (0, .009)], t, 20, (x, y, z)), lathe([(0, .01), (.05, .01), (.085, .024), (.083, .028), (.05, .015), (0, .015)], tinted('#a9c2b0', .4), 16, (x, y, z+.002))]
-    n = Vector((math.cos(a), math.sin(a), 0)); o.append(box(.05, .19, .008, tinted('#7a2f50', .9), Vector((x, y, z))+n*.19, .003, 1, (0, 0, a))); return o
+    t = tinted('#efe9df', .35); o = [lathe([(0, .004), (.085, .004), (.13, .016), (.128, .02), (.084, .009), (0, .009)], t, 20, (x, y, z)), lathe([(0, .01), (.05, .01), (.085, .024), (.083, .028), (.05, .015), (0, .015)], tinted('#d8d0c1', .4), 16, (x, y, z+.002))]
+    n = Vector((math.cos(a), math.sin(a), 0)); o.append(box(.05, .19, .008, tinted('#8f8d77', .9), Vector((x, y, z))+n*.19, .003, 1, (0, 0, a))); return o
 
 def cafe():
     P = 'cafe_f'; X = -5.4
     # banquette: channel tufted back, timber plinth
     y0, y1 = 14.75, 19.75; L = y1-y0
     reg(box(.5, L, .3, 'oak', (X+.27, (y0+y1)/2, 0), .01, 1), 'furn', P, weight=.7)
-    reg(soft_box(.62, L, .17, 'turq', .05, (X+.35, (y0+y1)/2, .3), levels=1, puff=.01), 'furn', P, weight=1.1)
+    reg(soft_box(.62, L, .17, 'seat', .05, (X+.35, (y0+y1)/2, .3), levels=1, puff=.01), 'furn', P, weight=1.1)
     n = 16
-    for i in range(n): reg(soft_box(.13, L/n+.004, .56, 'turq', .055, (X+.1, y0+L/n*(i+.5), .46), (0, -.1, 0), levels=1), 'furn', P)
+    for i in range(n): reg(soft_box(.13, L/n+.004, .56, 'seat', .055, (X+.1, y0+L/n*(i+.5), .46), (0, -.1, 0), levels=1), 'furn', P)
     # planter ledge along the top
     reg(box(.24, L+.1, .16, 'oak', (X+.12, (y0+y1)/2, 1.04), .008, 1), 'furn', P); rnd = random.Random(21); L_ = []
     for i in range(170):
@@ -411,10 +408,10 @@ def cafe():
     # lit arch niche with shelves on the north wall
     nx, y = -3.2, 20.4; W_, H_ = 1.7, 2.5
     fr = sweep_arch(W_, H_, [(.09, 0), (.09, -.05), (.082, -.058), (.008, -.058), (0, -.05), (0, 0)], 'oak', x=nx, y=y, z0=.0, seg=32); fix_normals(fr); reg(fr, 'furn', P)
-    bk = panel(opening(0, W_, H_, 32), [], tinted('#7a2f50', .9), 0); place(bk, (nx, y-.012, 0)); apply(bk); reg(orient(bk, lambda c: (0, -1, 0)), 'furn', P, weight=1.2)
+    bk = panel(opening(0, W_, H_, 32), [], tinted('#cbb393', .9), 0); place(bk, (nx, y-.012, 0)); apply(bk); reg(orient(bk, lambda c: (0, -1, 0)), 'furn', P, weight=1.2)
     for z in (.78, 1.22, 1.66): reg(box(W_-.03, .22, .03, 'oak', (nx, y-.12, z), .005, 1), 'furn', P)
     reg(box(W_, .4, .75, 'oak', (nx, y-.2, 0), .01, 1), 'furn', P); reg(box(W_+.1, .46, .04, 'stone', (nx, y-.23, .75), .008, 2), 'furn', P)
-    rnd = random.Random(2); cs = ['#efe9df', '#a9c2b0', '#d58f33', '#e2b0a0', '#c79a55', '#1f7f86']
+    rnd = random.Random(2); cs = ['#efe9df', '#bcbda9', '#a98a63', '#dccdb7', '#8f7350', '#8a968c']
     for z in (.81, 1.25, 1.69):
         x = nx-W_/2+.16
         while x < nx+W_/2-.12:
@@ -425,42 +422,39 @@ def cafe():
         for sd in (-1, 1): reg(pleats(2.6-.09, c+sd*(WW/2+.12), 3.18, .42, int(c*10)+sd), 'furn', P, weight=.6)
     reg(tube([(2.51, 14.3, 3.22), (2.51, 20.1, 3.22)], .012, 'brass', 8), 'furn', P); reg(olive(1.8, 19.55, seed=12), 'furn', P)
 
-# ------------------------------------------------------------------ terrace with the hichko
+# ------------------------------------------------------------------ terrace with the swing
 SWING = Vector((0, 23.9, 2.86))
+TERRACE_GLOBES = ((-1.5, 21.9, .17), (1.6, 22.05, .12))
 def terrace():
     P = 'terrace'; y0, y1 = 20.8, 26.4
     reg(quad((-7, y0, 0), (7, y0, 0), (7, y1, 0), (-7, y1, 0), 'floor', 'terrace_floor'), 'arch', 'floor', weight=.9)
     bk = panel(rect(-7, 7, 0, 5.2), [opening(0)], 'terrace', y0, flip=True); reg(bk, 'arch', 'terrace', weight=.4)
-    # jaali parapet: pierced diamond lattice (front skin and hole walls; the back is never seen)
-    pw, ph, t = 1.2, .98, .07
-    for k in range(-4, 5):
-        holes = []; sx_, sz_ = .2, .19
-        for r in range(4):
-            for c in range(6 if r % 2 == 0 else 5):
-                cx, cz = -.5+(.1 if r % 2 else 0)+c*sx_, .22+r*sz_; holes.append([(cx-.072, cz), (cx, cz-.082), (cx+.072, cz), (cx, cz+.082)])
-        v = []; f = []; X = k*(pw+.1)
-        pn = panel(rect(-pw/2, pw/2, .05, ph), holes, 'terrace', 0); place(pn, (X, y1-t, 0)); apply(pn); reg(pn, 'arch', 'terrace', weight=.5)
-        for h in holes:
-            for (a, b) in zip(h, h[1:]+h[:1]): i = len(v); v += [(X+a[0], y1-t, a[1]), (X+b[0], y1-t, b[1]), (X+b[0], y1, b[1]), (X+a[0], y1, a[1])]; f.append((i, i+1, i+2, i+3))
-        inner = add('jaali_in', v, f, 'terrace'); cs_ = [((sum(p[0] for p in h)/4)+X, sum(p[1] for p in h)/4) for h in holes]
-        orient(inner, lambda c: min(((q[0]-c.x, 0, q[1]-c.z) for q in cs_), key=lambda d: d[0]**2+d[2]**2)); reg(inner, 'arch', 'terrace', weight=.3)
-        reg(box(.1, .14, ph+.08, 'terrace', (X+pw/2+.05, y1-.035, 0), .008, 1), 'arch', 'terrace', weight=.4)
-    reg(box(14, .2, .07, 'terrace', (0, y1-.035, ph+.02), .012, 2), 'arch', 'terrace', weight=.6)
+    # parapet: a low plaster plinth with slim uprights and a cap
+    ph, t = .98, .07
+    reg(box(14, .12, .3, 'terrace', (0, y1-.06, 0), .01, 1), 'arch', 'terrace', weight=.6)
+    fins = []
+    for k in range(93): fins.append(box(.028, .06, ph-.28, 'terrace', (-6.9+k*.15, y1-.06, .29), .004, 1))
+    reg(join(fins, 'fins'), 'arch', 'terrace', weight=.22)
+    reg(box(14, .2, .07, 'terrace', (0, y1-.06, ph), .012, 2), 'arch', 'terrace', weight=.6)
     # pergola that carries the swing
     S_ = SWING
     for sx in (-1, 1): reg(box(.14, .14, 3.0, 'walnut', (sx*1.75, S_.y, 0), .01, 1), 'furn', P)
     reg([box(4.1, .13, .17, 'walnut', (0, S_.y, 2.96), .012, 1)]+[box(.07, 2.6, .11, 'walnut', (-1.8+i*.6, S_.y, 3.13), .006, 1) for i in range(7)], 'furn', P)
     # the swing itself (separate part so it can move)
-    sw = [box(1.62, .62, .05, 'walnut', (0, S_.y, .5), .014, 2), soft_box(1.5, .54, .1, 'fabric', .035, (0, S_.y, .55), levels=1, puff=.012)]
+    sw = [box(1.62, .62, .05, 'walnut', (0, S_.y, .5), .014, 2), soft_box(1.5, .54, .1, 'boucle', .035, (0, S_.y, .55), levels=1, puff=.012)]
     for sx in (-1, 1):
         sw += [cyl(.085, .5, 'fabric', (sx*.66, S_.y-.25, .73), 18, .03, rot=(-pi/2, 0, 0), bseg=3)]
-        for sy in (-1, 1): sw += [tube([(sx*.74, S_.y+sy*.25, .53), (sx*.74, S_.y+sy*.03, 1.5), (sx*.74, S_.y, S_.z+.1)], .008, 'brass', 6)]
-        for z in (1.5, 1.72, 1.94, 2.2, 2.46): sw += [ball(.024, 'brass', (sx*.74, S_.y, z), 10)]
-        sw += [ball(.045, 'brass', (sx*.74, S_.y, 2.72), 14, (1, 1, 1.3))]
+        for sy in (-1, 1): sw += [tube([(sx*.74, S_.y+sy*.25, .53), (sx*.74, S_.y+sy*.02, 1.35), (sx*.74, S_.y, S_.z+.1)], .0085, 'dark', 6)]
     reg(sw, 'furn', 'swing', weight=1.2)
-    # lanterns and planters
-    for (x, y, h) in ((-1.45, 21.75, .42), (-1.72, 22.15, .28), (1.55, 21.95, .36)):
-        reg([box(.2, .2, .02, 'brass', (x, y, 0), .003, 1), box(.2, .2, .02, 'brass', (x, y, h), .003, 1)]+[box(.014, .014, h, 'brass', (x+a*.09, y+b*.09, 0)) for a in (-1, 1) for b in (-1, 1)]+[tube([(x-.05, y, h+.02), (x, y, h+.12), (x+.05, y, h+.02)], .005, 'brass', 5)], 'furn', P); reg(cyl(.045, h*.42, 'glow', (x, y, .02), 16, .008), 'furn', 'terrace_glow')
+    # two frosted garden globes and planters
+    for (x, y, r) in TERRACE_GLOBES: reg([ball(r, 'glow', (x, y, r*.96), 24)], 'furn', 'terrace_glow'); reg(cyl(r*.5, .02, 'dark', (x, y, 0), 24, .004), 'furn', P)
+    # long planters with grasses in front of the railing
+    rnd = random.Random(33); G_ = []
+    for (x0, x1) in ((-4.6, -2.3), (-1.15, 1.15), (2.3, 4.6)):
+        reg(box(x1-x0, .34, .4, tinted('#d9cfbf', .7), ((x0+x1)/2, y1-.36, 0), .012, 1), 'furn', P, weight=.8)
+        for i in range(int((x1-x0)*62)):
+            G_.append(place(leaf(rnd.uniform(.32, .62), rnd.uniform(.012, .024), 'leaf', bend=.45, fold=.1, seg=3), (rnd.uniform(x0+.08, x1-.08), y1-.36+rnd.uniform(-.1, .1), .38), (rnd.uniform(-.25, .25), rnd.uniform(-1.5, -.95), rnd.uniform(-pi, pi))))
+    reg(join(G_, 'grasses'), 'furn', P, weight=.7)
     for (x, y, sd) in ((-2.75, 24.9, 31), (2.75, 25.1, 17), (3.7, 23.2, 5)): reg(olive(x, y, 2.4, seed=sd, n=230), 'furn', P)
 
 # ------------------------------------------------------------------ front doors: two arched leaves, modelled shut
@@ -479,16 +473,23 @@ def doors():
         while x < r-m-.02:
             rr = r-m; top = zc+math.sqrt(max(0, rr*rr-(x+pitch/2)**2)); fl = flutes(pitch, top-1.32, 'door', r=pitch/2, n=1, seg=5); fl.location = (sd*(x+pitch/2)-pitch/2, Y-.001, 1.32); o.append(fl); 
             fl = flutes(pitch, .98, 'door', r=pitch/2, n=1, seg=5); fl.location = (sd*(x+pitch/2)-pitch/2, Y-.001, .16); o.append(fl); x += pitch
-        o.append(box(r-2*m, .02, .012, 'brass', (sd*r/2, Y-.004, 1.225), .003, 1))
-        for k in range(5): o.append(ball(.017, 'brass', (sd*(m+.03+k*(r-2*m-.06)/4), Y-.006, 1.235), 10, (1, .6, 1)))
         # half-moon pulls that make a full ring when shut
         o.append(tube([(sd*(.03+.115*math.sin(t)), Y-.05, 1.62+.17*math.cos(t)) for t in np.linspace(.12, pi-.12, 18)], .011, 'brass', 8))
         for z in (1.62+.165, 1.62-.165): o.append(tube([(sd*.045, Y-.05, z), (sd*.045, Y, z)], .009, 'brass', 6))
         reg(o, 'furn', 'door_l' if sd < 0 else 'door_r', weight=1.5)
 
+# ------------------------------------------------------------------ beside the front door
+SCONCES = ((-2.0, 2.05), (2.0, 2.05))
+def entrance():
+    P = 'facade_f'
+    reg(olive(2.62, -.62, 2.35, seed=8, n=300), 'furn', P, weight=.9)
+    for (x, z) in SCONCES:
+        reg([cyl(.043, .24, 'dark', (x, -.085, z-.12), 24, .004), box(.03, .06, .08, 'dark', (x, -.03, z-.04), .004, 1)], 'furn', P)
+        for zz in (z-.123, z+.119): reg(cyl(.034, .004, 'glow', (x, -.085, zz), 20), 'furn', 'facade_glow')
+
 # ------------------------------------------------------------------ cut faces, only shown in the drawing-to-room model
 def cuts():
-    material('cut', '#3a1431', 1); x0, x1, y0, y1, h, t, n, b = -5.4, 2.6, .62, 7.0, HT, .2, .4, -.16
+    material('cut', '#4a3f33', 1); x0, x1, y0, y1, h, t, n, b = -5.4, 2.6, .62, 7.0, HT, .2, .4, -.16
     q = [((x0-t, y1, h), (x1, y1, h), (x1, y1+n, h), (x0-t, y1+n, h), (0, 0, 1)), ((x0-t, y0, h), (x0, y0, h), (x0, y1, h), (x0-t, y1, h), (0, 0, 1)),
          ((x1, y1, b), (x1, y1+n, b), (x1, y1+n, h), (x1, y1, h), (1, 0, 0)), ((x0-t, y0, b), (x0, y0, b), (x0, y0, h), (x0-t, y0, h), (0, -1, 0)),
          ((x0-t, y0, b), (x1, y0, b), (x1, y0, 0), (x0-t, y0, 0), (0, -1, 0)), ((x1, y0, b), (x1, y1, b), (x1, y1, 0), (x1, y0, 0), (1, 0, 0))]

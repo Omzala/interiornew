@@ -25,10 +25,12 @@ export function SmoothScroll({ children }) {
 export const useScroller = () => {
   const lenis = useContext(Ctx);
   return {
-    to(target, { immediate = false, offset = 0, duration = 1.4 } = {}) {
+    to(target, { offset = 0, ...how } = {}) {
       const el = typeof target === 'string' ? document.getElementById(target) : target;
       const y = target === 0 ? 0 : el ? el.getBoundingClientRect().top + window.scrollY + offset : null;
-      if (y === null) return;
+      if (y !== null) this.toY(y, how);
+    },
+    toY(y, { immediate = false, duration = 1.4 } = {}) {
       if (lenis.current) {
         lenis.current.resize(); // it measures the page with a delay, which is too late right after a page change
         lenis.current.scrollTo(y, { immediate, duration, force: true });

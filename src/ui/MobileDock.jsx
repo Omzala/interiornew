@@ -5,7 +5,7 @@ import { Chat, Phone } from './icons';
 import { studio, telHref } from '../data/site';
 
 const FIELD = 'input, textarea, select, [contenteditable="true"]';
-const OWN = 'main a[href="/consultation"], main form';
+const OWN = 'main a[href="/consultation"], main form, footer a[href="/consultation"]';
 
 /** Phone-only quick actions. Steps aside for the keyboard and whenever the page's own booking button is on screen. */
 export default function MobileDock() {
@@ -44,7 +44,7 @@ export default function MobileDock() {
   if (off) return null;
   return (
     <div className={`dock${typing || doubled ? ' is-away' : ''}`} role="group" aria-label="Quick contact">
-      <DoorLink to="/consultation" tone="kesar">
+      <DoorLink to="/consultation">
         Book a consultation
       </DoorLink>
       <a href={studio.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
