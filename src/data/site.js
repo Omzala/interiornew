@@ -15,13 +15,14 @@ export const studio = {
   whatsapp: 'https://wa.me/919227029055',
   city: 'Vadodara',
   cityAlt: 'Baroda',
-  cityGujarati: 'વડોદરા',
   region: 'Gujarat',
   country: 'IN',
   /* Fill these in to strengthen local search: street address, PIN code and your Google Business Profile link. */
   street: '',
   postcode: '',
   mapsUrl: '',
+  /* Google Search Console's verification code (the content of its HTML tag). It has to stay for as long as you use it. */
+  googleVerification: '',
   /* Real profile links only, e.g. { label: 'Instagram', href: 'https://instagram.com/your-handle' }. */
   socials: [],
 };
@@ -41,22 +42,22 @@ export const otherCities = ['Ahmedabad', 'Ankleshwar'];
 export const process = [
   {
     title: 'Discover',
-    line: 'It starts as a line on paper',
+    line: 'Site visit, brief and budget',
     text: 'We visit the site, understand how you live or work, and agree on the brief, budget and timeline.',
   },
   {
     title: 'Concept',
-    line: 'The line becomes a shape',
+    line: 'Layouts and materials',
     text: 'Mood boards, layouts and material palettes, refined together until the direction feels right.',
   },
   {
     title: 'Design',
-    line: 'The shape gets its colours',
+    line: '3D views and working drawings',
     text: '3D visualisations, working drawings and a detailed specification for every surface and fixture.',
   },
   {
     title: 'Deliver',
-    line: 'Someone switches on the lamp',
+    line: 'Site work to handover',
     text: 'Our project team runs the site, manages craftsmen and styles the space for a turnkey handover.',
   },
 ];
@@ -67,7 +68,7 @@ export const testimonials = [
       'Anvee understood our family before they drew a single line. Our home is calm, beautiful and completely ours.',
     author: 'Hemang & Monika Jani',
     role: 'Vrund Palace · Residential',
-    project: null,
+    project: 'vrund-palace',
   },
   {
     quote: 'The office has changed how our team works. Clients walk in and immediately understand who we are.',

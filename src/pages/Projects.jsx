@@ -8,21 +8,21 @@ import { serviceForCategory } from '../data/services';
 import useReveal from '../lib/useReveal';
 import NotFound from './NotFound';
 
-/* Each project hangs on its own painted wall. */
+/* Each project has its own wall: [wall, inside of the opening]. */
 const WALLS = [
-  { wall: '#c3d1c4', reveal: '#a9bcab', dark: false },
-  { wall: '#7a2f50', reveal: '#8f4365', dark: true },
-  { wall: '#ecccc0', reveal: '#d9ab9b', dark: false },
-  { wall: '#2a0f26', reveal: '#6b3a58', dark: true },
-  { wall: '#f0a63c', reveal: '#d78c28', dark: false },
-  { wall: '#aebfd0', reveal: '#8fa5bb', dark: false },
+  ['#ebe1d1', '#d9cab3'],
+  ['#e2ded5', '#cbc5b8'],
+  ['#e1d3bd', '#cbb99d'],
+  ['#efe8dc', '#dbcfbc'],
+  ['#d9d4c8', '#c0b9aa'],
+  ['#e8dbc8', '#d3c2a8'],
 ];
 const ARCH = [1, 0.4, 1, 0.4, 1];
 
 const HEAD = {
   all: {
     title: 'Interior design projects',
-    text: 'Homes, offices, a restaurant, a recording studio and an industrial office. Pick a door.',
+    text: 'Homes, offices, a restaurant, a recording studio and an industrial office.',
   },
   residential: {
     title: 'Home interiors',
@@ -43,14 +43,14 @@ const line = (p) => [p.type, p.location].filter(Boolean).join(', ');
 function Wall({ project, i, lead }) {
   const ref = useRef(null),
     door = useRef(null);
-  const w = WALLS[i % WALLS.length],
+  const [wall, reveal] = WALLS[i % WALLS.length],
     arch = ARCH[i % ARCH.length];
   return (
     <TLink
       ref={ref}
       to={`/projects/${project.category}/${project.slug}`}
-      className={`wall${lead ? ' wall--lead' : ''}${w.dark ? ' is-dark' : ''}`}
-      style={{ '--wall': w.wall }}
+      className={`wall${lead ? ' wall--lead' : ''}`}
+      style={{ '--wall': wall }}
       door={() => ({ node: ref.current.querySelector('.doorway'), view: door.current?.view })}
       onPointerEnter={(e) => {
         if (e.pointerType === 'mouse') door.current?.view?.zoom(0.18, 3);
@@ -63,7 +63,7 @@ function Wall({ project, i, lead }) {
         alt={`${project.images[0].caption}, ${project.title}`}
         arch={arch}
         thick={0.13}
-        paint={w.reveal}
+        paint={reveal}
         amp={lead ? 0.042 : 0.052}
         priority={i === 0}
         sizes={lead ? '(max-width: 800px) 130vw, 64vw' : '(max-width: 800px) 130vw, 56vw'}
@@ -88,7 +88,7 @@ export default function Projects() {
   const service = category ? serviceForCategory(category) : null;
   return (
     <div ref={ref}>
-      <section className="ph" data-tone="light" data-ground="#eef1ea">
+      <section className="ph" data-tone="light" data-ground="#f9f6f0">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">
             <ol>
@@ -117,7 +117,7 @@ export default function Projects() {
           </nav>
         </div>
       </section>
-      <section className="walls" data-tone="light" data-ground="#eef1ea" aria-label="Projects">
+      <section className="walls" data-tone="light" data-ground="#f9f6f0" aria-label="Projects">
         <ul className={list.length === 1 ? 'is-single' : ''}>
           {list.map((p, i) => (
             <li key={p.slug} className={i % 5 === 0 && list.length > 2 ? 'is-lead' : ''} data-rv="fade">
@@ -127,7 +127,7 @@ export default function Projects() {
         </ul>
       </section>
       {service && (
-        <section className="also" data-tone="light" data-ground="#c3d1c4">
+        <section className="also" data-tone="light" data-ground="#f1eade">
           <div className="wrap also-row">
             <p className="h-md">Planning something like this?</p>
             <TLink className="link" to={`/services/${service.slug}`}>

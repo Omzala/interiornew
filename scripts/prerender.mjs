@@ -9,14 +9,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssr = path.join(root, 'dist-ssr');
-const { render, headHtml, allPaths, metaFor, SITE_URL } = await import(
+const { render, headHtml, allPaths, metaFor, SITE_URL, studio } = await import(
   pathToFileURL(path.join(ssr, 'entry-server.js')).href
 );
 
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 for (const slot of ['<!--head-->', '<!--app-->'])
   if (!template.includes(slot)) throw new Error(`index.html is missing ${slot}`);
-const verification = process.env.GOOGLE_SITE_VERIFICATION || '';
+const verification = process.env.GOOGLE_SITE_VERIFICATION || studio.googleVerification;
 const HOME_ONLY = /\s*<!--home-->[\s\S]*?<!--\/home-->/g;
 
 async function page(url, file) {

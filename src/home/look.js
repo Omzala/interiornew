@@ -5,17 +5,17 @@
 import { FABRICS, MOODS, PAINTS } from '../three/looks';
 
 export const ROOM_PAINTS = [
-  { id: 'gulabi', label: 'Gulabi', hex: PAINTS.living, chip: '#e5bfb2' },
-  { id: 'pista', label: 'Pista', hex: '#b4c9b6', chip: '#b4c9b6' },
-  { id: 'chuna', label: 'Chuna', hex: '#e6e2d6', chip: '#e6e2d6' },
-  { id: 'neel', label: 'Neel', hex: '#7f97b8', chip: '#7f97b8' },
-  { id: 'jamun', label: 'Jamun', hex: '#6d3550', chip: '#6d3550' },
+  { id: 'ivory', label: 'Ivory', hex: PAINTS.living, chip: '#ebe2d3' },
+  { id: 'oat', label: 'Oat', hex: '#dac8ac', chip: '#dac8ac' },
+  { id: 'greige', label: 'Greige', hex: '#cbc4b7', chip: '#cbc4b7' },
+  { id: 'sage', label: 'Sage', hex: '#bcc0ab', chip: '#bcc0ab' },
+  { id: 'clay', label: 'Clay', hex: '#cfae97', chip: '#cfae97' },
 ];
 export const ROOM_FABRICS = [
-  { id: 'kesar', label: 'Kesar velvet', hex: FABRICS.kesar },
-  { id: 'pista', label: 'Pista velvet', hex: FABRICS.pista },
-  { id: 'jamun', label: 'Jamun velvet', hex: FABRICS.jamun },
-  { id: 'neel', label: 'Neel velvet', hex: FABRICS.neel },
+  { id: 'camel', label: 'Camel', hex: FABRICS.camel },
+  { id: 'olive', label: 'Olive', hex: FABRICS.olive },
+  { id: 'stone', label: 'Stone', hex: FABRICS.stone },
+  { id: 'charcoal', label: 'Charcoal', hex: FABRICS.charcoal },
 ];
 export const ROOM_HOURS = MOODS.map((m) => ({ id: m.id, label: m.label }));
 
@@ -64,7 +64,7 @@ export const look = {
     if (wallTo) house.paintTarget('living').lerp(wallTo, k);
     if (fabTo) house.fabricTarget().lerp(fabTo, k);
   },
-  ground: (dark) => mixHex('#eef1ea', '#2a0f26', dark),
+  ground: (dark) => mixHex('#f8f4ed', '#dfd1bc', dark),
   save(v) {
     try {
       sessionStorage.setItem(KEY, JSON.stringify(v));

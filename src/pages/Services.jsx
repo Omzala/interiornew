@@ -7,13 +7,14 @@ import { localities } from '../data/site';
 import { photoSrc } from '../lib/images';
 import useReveal from '../lib/useReveal';
 
+/* [wall, inside of the opening] */
 const PAINT = [
-  ['#ecccc0', '#d9ab9b', 0],
-  ['#c3d1c4', '#a9bcab', 0],
-  ['#7a2f50', '#93476a', 1],
-  ['#2a0f26', '#6b3a58', 1],
-  ['#f0a63c', '#d78c28', 0],
-  ['#aebfd0', '#8fa5bb', 0],
+  ['#ebe1d1', '#d9cab3'],
+  ['#e2ded5', '#cbc5b8'],
+  ['#e1d3bd', '#cbb99d'],
+  ['#efe8dc', '#dbcfbc'],
+  ['#d9d4c8', '#c0b9aa'],
+  ['#e8dbc8', '#d3c2a8'],
 ];
 
 export default function Services() {
@@ -21,7 +22,7 @@ export default function Services() {
   useReveal(ref);
   return (
     <div ref={ref}>
-      <section className="ph" data-tone="light" data-ground="#eef1ea">
+      <section className="ph" data-tone="light" data-ground="#f9f6f0">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">
             <ol>
@@ -38,16 +39,11 @@ export default function Services() {
           </p>
         </div>
       </section>
-      <section className="sv-list" data-tone="light" data-ground="#eef1ea" aria-label="Services">
+      <section className="sv-list" data-tone="light" data-ground="#f9f6f0" aria-label="Services">
         {services.map((s, i) => {
-          const [wall, reveal, dark] = PAINT[i];
+          const [wall, reveal] = PAINT[i];
           return (
-            <TLink
-              key={s.slug}
-              to={`/services/${s.slug}`}
-              className={`sv${dark ? ' is-dark' : ''}`}
-              style={{ '--wall': wall }}
-            >
+            <TLink key={s.slug} to={`/services/${s.slug}`} className="sv" style={{ '--wall': wall }}>
               <span className="wrap sv-in">
                 <span className="sv-text" data-rv>
                   <h2 className="h-lg">{s.name}</h2>
@@ -68,7 +64,7 @@ export default function Services() {
           );
         })}
       </section>
-      <section className="also" data-tone="light" data-ground="#eef1ea">
+      <section className="also" data-tone="light" data-ground="#f9f6f0">
         <div className="wrap also-row">
           <p className="h-md">Not sure which one you need?</p>
           <DoorLink to="/consultation">Ask us</DoorLink>

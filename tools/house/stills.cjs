@@ -8,14 +8,15 @@ const OUT = path.join(__dirname, '../../public/stills/');
 fs.mkdirSync(OUT, { recursive: true });
 const only = process.argv[2] ? process.argv[2].split(',') : null;
 const list = [
-  ['door-wide', 1920, 800, 'W', 0, { doors: 0, rangoli: 0 }, 1920],
-  ['door-tall', 880, 1100, 'T', 0, { doors: 0, rangoli: 0 }, 880],
-  ['open', 1600, 900, 'O', 0, { doors: 1, rangoli: 1 }, 1600],
+  ['door-wide', 1920, 800, 'W', 0, { doors: 0 }, 1920],
+  ['door-tall', 880, 1100, 'T', 0, { doors: 0 }, 880],
+  ['open', 1600, 900, 'O', 0, { doors: 1 }, 1600],
+  ['open-tall', 880, 1500, 'T', 0, { doors: 1 }, 880],
   ['living', 1200, 900, 'A', 0.3, {}, 1200],
   ['office', 1200, 900, 'A', 0.545, {}, 1200],
   ['cafe', 1200, 900, 'A', 0.735, {}, 1200],
   ['terrace', 1200, 900, 'A', 0.95, {}, 1200],
-  ['evening', 1600, 1000, 'F', 0, { doors: 0.7, rangoli: 1 }, 1600],
+  ['evening', 1600, 1000, 'F', 0, { doors: 0.45 }, 1600],
   ['model', 1200, 900, 'B', 0.6, {}, 1200],
 ];
 (async () => {
@@ -63,15 +64,14 @@ const list = [
         st.sx = o.sx;
         st.sy = o.sy;
         st.mood = o.mood;
-        st.exposure = kind === 'B' ? 1.6 : o.ex;
+        st.exposure = kind === 'B' ? 1.4 : o.ex;
         st.level = kind !== 'B';
         st.mode = kind === 'B' ? 'build' : 'walk';
-        st.bg = kind === 'B' ? '#eef1ea' : null;
+        st.bg = kind === 'B' ? '#f9f6f0' : null;
         st.shaft = kind === 'B' ? 0 : 1;
         st.doors = extra.doors ?? 1;
-        st.rangoli = extra.rangoli ?? 1;
-        st.balance = kind === 'F' ? BALANCE.moon : BALANCE.day;
-        st.diya = kind === 'F' ? 1 : 0;
+        const lamps = Math.min(1, Math.max(0, o.mood - 1)) * 0.5;
+        st.balance = kind === 'F' ? BALANCE.dusk : BALANCE.day.map((v, i) => v + (BALANCE.lamps[i] - v) * lamps);
         const u = H.uniforms;
         u.uClay.value = kind === 'B' ? 1 : 0;
         u.uWipe.value = kind === 'B' ? 0.55 : 1;

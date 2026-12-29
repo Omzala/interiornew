@@ -9,7 +9,7 @@ import { calm } from '../lib/ticker';
  * page, the route changes behind them, and the new page opens from the inside out.
  * A project window can also be stepped through: its photo grows until it is the next page's hero.
  */
-const PAINTS = ['#ecccc0', '#7a2f50', '#2a0f26'];
+const PAINTS = ['#e7dccb', '#d5c5ab', '#f1eade'];
 const Ctx = createContext({ go: () => {}, stepInto: () => {} });
 export const useThreshold = () => useContext(Ctx);
 

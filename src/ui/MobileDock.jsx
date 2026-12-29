@@ -5,7 +5,7 @@ import { Chat, Phone } from './icons';
 import { studio, telHref } from '../data/site';
 
 const FIELD = 'input, textarea, select, [contenteditable="true"]';
-const OWN = 'main a[href="/consultation"], main form';
+const OWN = 'main a[href="/consultation"], main form, footer a[href="/consultation"]';
 
 /** Phone-only quick actions. Steps aside for the keyboard and whenever the page's own booking button is on screen. */
 export default function MobileDock() {
@@ -32,7 +32,9 @@ export default function MobileDock() {
       setDoubled(seen.size > 0);
     });
     const t = setTimeout(() => {
-      const own = document.querySelectorAll(OWN);
+      // inside the 3D house the room cards come and go, and the walk itself decides when this bar shows
+      const walking = document.documentElement.classList.contains('house-on');
+      const own = [...document.querySelectorAll(OWN)].filter((n) => !(walking && n.closest('[data-stop]')));
       own.forEach((n) => io.observe(n));
       if (!own.length) setDoubled(false);
     }, 60);
@@ -44,9 +46,7 @@ export default function MobileDock() {
   if (off) return null;
   return (
     <div className={`dock${typing || doubled ? ' is-away' : ''}`} role="group" aria-label="Quick contact">
-      <DoorLink to="/consultation" tone="kesar">
-        Book a consultation
-      </DoorLink>
+      <DoorLink to="/consultation">Book a consultation</DoorLink>
       <a href={studio.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
         <Chat size={20} />
       </a>

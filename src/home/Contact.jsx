@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { prettyPhone, studio, telHref, waHref } from '../data/site';
+import { ArrowRight } from '../ui/icons';
 import useReveal from '../lib/useReveal';
 import { look } from './look';
 
 const kinds = ['Home', 'Office', 'Restaurant', 'Turnkey'];
 
-/** The front of the house in the evening. The doors open a little more with every answer. */
+/** The front door in the evening. The doors open a little more with every answer. */
 export default function Contact() {
   const ref = useRef(null);
   const [form, setForm] = useState({ kind: '', name: '', place: '', note: '' });
@@ -32,8 +33,8 @@ export default function Contact() {
       id="contact"
       ref={ref}
       className="knk"
-      data-tone="dark"
-      data-ground="#2a0f26"
+      data-tone="light"
+      data-ground="#cdbda4"
       aria-labelledby="contact-title"
     >
       <picture className="knk-still">
@@ -49,12 +50,9 @@ export default function Contact() {
           }}
         >
           <h2 id="contact-title" className="h-lg">
-            Knock any time
+            Start your project
           </h2>
-          <p>
-            Tell us a little and it arrives on {studio.owner.split(' ')[0]}’s WhatsApp, ready for a first conversation
-            and a site visit.
-          </p>
+          <p>A few details are enough. Your message goes straight to {studio.owner.split(' ')[0]}’s WhatsApp.</p>
           <fieldset className="pick">
             <legend>What is it?</legend>
             {kinds.map((k) => (
@@ -81,9 +79,7 @@ export default function Contact() {
           <div className="knk-send">
             <button type="submit" className="btn btn--ink">
               <span>Send on WhatsApp</span>
-              <span className="btn-door" aria-hidden="true">
-                <i />
-              </span>
+              <ArrowRight size={19} w={1.7} />
             </button>
             <a
               className="link"

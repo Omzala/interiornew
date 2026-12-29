@@ -310,8 +310,8 @@ export function createPlan() {
     uniforms: {
       uDraw: { value: 0 },
       uFade: { value: 1 },
-      uInk: { value: new Color('#3a1431').convertLinearToSRGB() },
-      uTip: { value: new Color('#f0a63c').convertLinearToSRGB() },
+      uInk: { value: new Color('#4a3f33').convertLinearToSRGB() },
+      uTip: { value: new Color('#b4946e').convertLinearToSRGB() },
     },
     transparent: true,
     depthWrite: false,

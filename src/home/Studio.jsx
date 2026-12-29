@@ -49,17 +49,17 @@ export function Studio() {
       ref={ref}
       className="std"
       data-tone="light"
-      data-ground="#ecccc0"
+      data-ground="#f1eade"
       aria-labelledby="studio-title"
     >
       <div className="wrap std-grid">
         <div className="std-door" data-rv="fade">
           <Doorway
-            src={photoSrc('vriund-residences', 1759)}
-            alt="Bedroom with a lit, arched headboard wall and marble floor, Vriund Residences"
+            src={photoSrc('vrund-palace', 1759)}
+            alt="Bedroom with a lit, arched headboard wall and marble floor, Vrund Palace"
             arch={1}
             thick={0.15}
-            paint="#e0b3a4"
+            paint="#ddcfb9"
             amp={0.06}
             sizes="(max-width: 900px) 88vw, 560px"
           />
@@ -99,34 +99,19 @@ export function Studio() {
   );
 }
 
-const PAINTS = [
-  ['#c3d1c4', '#ecccc0', '#7a2f50', '#f0a63c'],
-  ['#f0a63c', '#c3d1c4', '#ecccc0', '#2a0f26'],
-  ['#ecccc0', '#f0a63c', '#c3d1c4', '#7a2f50'],
-];
-const Arches = ({ colours }) => (
-  <svg className="arches" viewBox="0 0 120 132" aria-hidden="true">
-    {colours.map((c, i) => {
-      const r = 60 - i * 14.5;
-      return <path key={c} fill={c} d={`M${60 - r} 132V60a${r} ${r} 0 0 1 ${r * 2} 0v72Z`} />;
-    })}
-  </svg>
-);
-
 export function Words() {
   const ref = useRef(null);
   useReveal(ref);
   return (
-    <section ref={ref} className="wrd" data-tone="dark" data-ground="#7a2f50" aria-labelledby="words-title">
+    <section ref={ref} className="wrd" data-tone="light" data-ground="#f1eade" aria-labelledby="words-title">
       <div className="wrap">
         <h2 id="words-title" className="h-lg" data-rv>
-          What clients said once they had the keys
+          What clients say
         </h2>
         <ul>
           {testimonials.map((t, i) => (
             <li key={t.author} data-rv style={{ '--d': `${i * 0.12}s` }}>
               <figure>
-                <Arches colours={PAINTS[i % 3]} />
                 <blockquote>
                   <p>{t.quote}</p>
                 </blockquote>

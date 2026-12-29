@@ -13,7 +13,7 @@ const HOUR_ICON = {
 
 /** Repaint the finished room, then take the choice along to the consultation form. */
 function Restyle() {
-  const [pick, setPick] = useState({ paint: 'gulabi', fabric: 'kesar', hour: 'evening', touched: false });
+  const [pick, setPick] = useState({ paint: 'ivory', fabric: 'camel', hour: 'evening', touched: false });
   useEffect(() => {
     if (pick.touched) look.save(pick);
   }, [pick]);
@@ -31,7 +31,7 @@ function Restyle() {
           <label key={o.id} className="rs-dot" style={{ '--c': o.chip ?? o.hex }}>
             <input type="radio" name={`rs-${k}`} checked={pick[k] === o.id} onChange={() => choose(k, o.id)} />
             <i />
-            <span>{o.label.split(' ')[0]}</span>
+            <span>{o.label}</span>
           </label>
         ))}
       </div>
@@ -39,11 +39,11 @@ function Restyle() {
   );
   return (
     <div className="restyle" inert role="group" aria-label="Restyle the room">
-      <p className="rs-title">Now try it your way</p>
+      <p className="rs-title">Try your own finishes</p>
       {dots('paint', 'Walls', ROOM_PAINTS)}
       {dots('fabric', 'Chairs', ROOM_FABRICS)}
       <fieldset>
-        <legend>Hour</legend>
+        <legend>Light</legend>
         <div className="rs-row rs-hours">
           {ROOM_HOURS.map((o) => (
             <label key={o.id} className="rs-hour">
@@ -77,7 +77,7 @@ function Restyle() {
 
 export default function Process() {
   return (
-    <section id="process" className="proc" data-tone="light" data-ground="#eef1ea" aria-labelledby="process-title">
+    <section id="process" className="proc" data-tone="light" data-ground="#f9f6f0" aria-labelledby="process-title">
       <div className="proc-pin">
         <div className="proc-panel">
           <h2 id="process-title" className="h-lg">
@@ -90,7 +90,7 @@ export default function Process() {
                 <h3>{s.title}</h3>
                 <div className="proc-more">
                   <div>
-                    <p className="proc-line">{s.line}.</p>
+                    <p className="proc-line">{s.line}</p>
                     <p>{s.text}</p>
                   </div>
                 </div>

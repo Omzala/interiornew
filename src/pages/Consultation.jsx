@@ -7,7 +7,7 @@ import { photoSrc } from '../lib/images';
 import { useScroller } from '../lib/scroll';
 import { studio, waHref } from '../data/site';
 
-/* Three questions, three doorways. Answering one walks you through to the next room. */
+/* Three questions, one screen each. */
 const kinds = [
   {
     id: 'Home',
@@ -31,7 +31,7 @@ const kinds = [
     id: 'Turnkey',
     sub: 'Design to handover',
     icon: 'M15 5a4 4 0 1 1 0 8a4 4 0 0 1 0-8zM12.2 11.8L4 20M7 17l2 2M5 19l2 2',
-    photo: ['vriund-residences', 1759],
+    photo: ['vrund-palace', 1759],
   },
 ];
 const SPACES = {
@@ -42,7 +42,7 @@ const SPACES = {
 };
 const areas = ['Under 1,000', '1,000 to 2,000', 'Over 2,000'];
 const labels = ['What are we designing?', 'Which spaces?', 'How do we reach you?'];
-const GROUND = ['#c3d1c4', '#ecccc0', '#7a2f50'];
+const GROUND = ['#f1eade', '#e7dccb', '#dfd9cc'];
 const LAST = 2;
 
 export default function Consultation() {
@@ -60,10 +60,12 @@ export default function Consultation() {
   // A look chosen in the 3D room on the home page travels along.
   useEffect(() => {
     const v = look.read();
-    if (!v) return;
+    if (!v) return undefined;
     const name = (list, id) => list.find((x) => x.id === id)?.label;
+    const known = name(ROOM_PAINTS, v.paint) && name(ROOM_FABRICS, v.fabric) && name(ROOM_HOURS, v.hour);
+    if (!known) return look.clear(); // saved before the choice of finishes changed
     setStyle({
-      text: `${name(ROOM_PAINTS, v.paint)} walls, ${name(ROOM_FABRICS, v.fabric)?.toLowerCase()} and ${name(ROOM_HOURS, v.hour)?.toLowerCase()} light`,
+      text: `${name(ROOM_PAINTS, v.paint)} walls, ${name(ROOM_FABRICS, v.fabric).toLowerCase()} chairs, ${name(ROOM_HOURS, v.hour).toLowerCase()} light`,
       chips: [ROOM_PAINTS.find((x) => x.id === v.paint)?.hex, ROOM_FABRICS.find((x) => x.id === v.fabric)?.hex],
     });
   }, []);
@@ -101,13 +103,7 @@ export default function Consultation() {
   const photo = kinds.find((k) => k.id === f.kind)?.photo ?? ['samriddhi-60-onyx', 2225];
 
   return (
-    <section
-      className="cs"
-      data-step={step}
-      style={{ '--s': step }}
-      data-tone={step === 2 ? 'dark' : 'light'}
-      data-ground={GROUND[step]}
-    >
+    <section className="cs" data-step={step} style={{ '--s': step }} data-tone="light" data-ground={GROUND[step]}>
       <div className="cs-arches" aria-hidden="true">
         <i />
         <i />
@@ -254,9 +250,7 @@ export default function Consultation() {
             {step === 1 && (
               <button type="button" className="btn btn--ink" onClick={() => go(2)}>
                 <span>{f.spaces.length ? 'Continue' : 'Not sure yet, continue'}</span>
-                <span className="btn-door" aria-hidden="true">
-                  <i />
-                </span>
+                <ArrowRight size={19} w={1.7} />
               </button>
             )}
             {step === 0 && f.kind && (
@@ -265,11 +259,9 @@ export default function Consultation() {
               </button>
             )}
             {step === 2 && (
-              <button type="submit" form="cs-form" className="btn btn--kesar">
+              <button type="submit" form="cs-form" className="btn btn--ink">
                 <span>Send on WhatsApp</span>
-                <span className="btn-door" aria-hidden="true">
-                  <i />
-                </span>
+                <ArrowRight size={19} w={1.7} />
               </button>
             )}
           </div>
@@ -281,7 +273,7 @@ export default function Consultation() {
             alt=""
             arch={1}
             thick={0.14}
-            paint="#8b5170"
+            paint="#cdbca1"
             amp={0.06}
             sizes="(max-width: 900px) 10px, 480px"
           />

@@ -6,13 +6,13 @@ S = OUT
 T0 = time.time(); reset(); materials(); collection('all')
 facade()
 for k in ROOMS: shell(k, WINS[k], k != 'office')
-living(); office(); cafe(); terrace(); doors(); cuts()
+living(); office(); cafe(); terrace(); doors(); entrance(); cuts()
 def log(*a): print(*a, round(time.time()-T0, 1), flush=True)
 log('built', len(OBS))
 CLS = {}
-for k in ('facade', 'living', 'office', 'cafe', 'terrace', 'ceilcafe', 'door'): CLS[k] = 'paint'
-CLS.update(floor='floor', oak='wood', walnut='wood', boucle='soft', turq='soft', fabric='fabric', rug='rug', stone='matte', celadon='matte', dark='matte', brass='metal', linen='linen', leaf='leaf', glow='glow', cut='cut')
-HEX = dict(oak='#b98a5c', walnut='#6b4630', boucle='#ebe3d6', turq='#1d7a94', stone='#e6dccd', celadon='#a9c2b0', dark='#2a1f22')
+for k in ('facade', 'living', 'office', 'cafe', 'terrace', 'ceilcafe'): CLS[k] = 'paint'
+CLS.update(floor='floor', oak='wood', walnut='wood', door='wood', boucle='soft', seat='soft', fabric='fabric', rug='rug', stone='matte', desk='matte', dark='matte', brass='metal', linen='linen', leaf='leaf', glow='glow', cut='cut')
+HEX = dict(oak='#c39c70', walnut='#7d5d42', door='#8f7051', boucle='#eee7db', seat='#8a968c', stone='#e6dccd', desk='#e3dacb', dark='#2c2723')
 
 def uv0(ob):
     """Box projection in metres, grain (v) along the longest side."""

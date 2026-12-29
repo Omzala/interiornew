@@ -19,11 +19,8 @@ import {
   Group,
   InstancedBufferAttribute,
   InstancedBufferGeometry,
-  InstancedMesh,
-  LatheGeometry,
   LinearFilter,
   LinearMipmapLinearFilter,
-  Matrix4,
   Mesh,
   NoColorSpace,
   PerspectiveCamera,
@@ -33,7 +30,6 @@ import {
   ShaderMaterial,
   SphereGeometry,
   Texture,
-  Vector2,
   Vector3,
   WebGLRenderer,
   WebGLRenderTarget,
@@ -41,12 +37,6 @@ import {
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import {
-  BOWL_FRAG,
-  BOWL_VERT,
-  DIYA,
-  DIYA_DEFINES,
-  FLAME_FRAG,
-  FLAME_VERT,
   FRAG_FLOOR,
   FRAG_SKY,
   FRAG_SURFACE,
@@ -110,15 +100,12 @@ const HALOS = [
   [-4.18, 15.76, 0.81, 0.26],
   [-4.18, 17.41, 0.81, 0.26],
   [-4.18, 19.06, 0.81, 0.26],
-  [-1.45, 21.75, 0.2, 0.6],
-  [-1.72, 22.15, 0.14, 0.45],
-  [1.55, 21.95, 0.18, 0.55],
-];
-const STRINGS = [
-  [[-1.7, 20.95, 3.5], [-1.75, 23.8, 3.12], 0.34, 9],
-  [[1.7, 20.95, 3.5], [1.75, 23.8, 3.12], 0.34, 9],
-  [[-1.75, 23.95, 3.12], [-4.4, 26.2, 2.7], 0.3, 8],
-  [[1.75, 23.95, 3.12], [4.4, 26.2, 2.7], 0.3, 8],
+  [-1.5, 21.9, 0.17, 0.5],
+  [1.6, 22.05, 0.12, 0.36],
+  [-2.0, -0.085, 2.19, 0.3],
+  [-2.0, -0.085, 1.91, 0.3],
+  [2.0, -0.085, 2.19, 0.3],
+  [2.0, -0.085, 1.91, 0.3],
 ];
 
 export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } = {}) {
@@ -174,7 +161,7 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
     return light[mood];
   };
   const tex = (n, o) => fetchTexture(file(`${n}.avif`), { repeat: true, aniso, ...o });
-  const [model, metaJson, wood, boucle, terrazzo, rug, leaves, rangoli, plaster] = await Promise.all([
+  const [model, metaJson, wood, boucle, terrazzo, rug, leaves, plaster] = await Promise.all([
     fetchModel(signal).then((b) => loader.parseAsync(b, '')),
     fetch(file('meta.json')).then((r) => r.json()),
     tex('wood'),
@@ -182,13 +169,11 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
     tex('terrazzo'),
     tex('rug', { repeat: false }),
     tex('leaves', { repeat: false, flipY: true }),
-    tex('rangoli', { repeat: false }),
     tex('plaster'),
     loadLight('morning'),
   ]);
   meta = metaJson;
-  trash.push(wood, boucle, terrazzo, rug, leaves, rangoli, plaster);
-  const rang = { value: 0 };
+  trash.push(wood, boucle, terrazzo, rug, leaves, plaster);
 
   /* ---- materials */
   const reflectRT = new WebGLRenderTarget(4, 4, {
@@ -200,7 +185,7 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
   trash.push(reflectRT);
   const F = { uReflect: { value: reflectRT.texture }, uReflectOn: { value: 1 } };
   const tints = Object.fromEntries(Object.entries(PAINTS).map(([k, hex]) => [k, { value: lin(hex) }]));
-  const fabric = { value: lin(FABRICS.kesar) };
+  const fabric = { value: lin(FABRICS.camel) };
   const mats = [];
   const mat = (atlas, defines, extra = {}, opts = {}) => {
     const m = new ShaderMaterial({
@@ -236,8 +221,8 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
       floor: () =>
         mat(
           atlas,
-          part === 'floor_front' ? { GOBO: 1, RANGOLI: 1, ...DIYA_DEFINES } : {},
-          { ...F, uTex: { value: terrazzo }, uRangTex: { value: rangoli }, uRang: rang },
+          part === 'floor_front' ? { GOBO: 1 } : {},
+          { ...F, uTex: { value: terrazzo } },
           { frag: FRAG_FLOOR },
         ),
       wood: () => mat(atlas, { WOOD: 1 }, { uTex: { value: wood } }, { color: true }),
@@ -249,7 +234,7 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
       linen: () => mat(atlas, { LINEN: 1, DRAPE: 1 }, { uTint: { value: lin('#efe6d8') } }, { side: DoubleSide }),
       leaf: () => mat(atlas, { LEAF: 1, SWAY: 1 }, {}, { side: DoubleSide }),
       glow: () => mat(atlas, { GLOW: 1 }),
-      cut: () => mat(atlas, { CUT: 1 }, { uTint: { value: new Color('#3a1431').convertLinearToSRGB() } }),
+      cut: () => mat(atlas, { CUT: 1 }, { uTint: { value: new Color('#4a3f33').convertLinearToSRGB() } }),
     }[cls];
     const m = make();
     cache.set(id, m);
@@ -293,9 +278,6 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
     uGround: { value: new Color() },
     uSunCol: { value: new Color() },
     uSunDir: { value: new Vector3(0, 1, 0) },
-    uStars: { value: 0 },
-    uMoon: { value: 0 },
-    uTime: U.uTime,
     uExposure: U.uExposure,
   };
   const skyMat = new ShaderMaterial({
@@ -317,19 +299,7 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
   HALOS.forEach(([x, y, z, r]) => {
     const p = at(x, y, z);
     pts.push(p.x, p.y, p.z, r);
-    cols.push(1, 0.55, 0.22);
-  });
-  STRINGS.forEach(([a, b, sag, n]) => {
-    for (let i = 0; i <= n; i++) {
-      const t = i / n;
-      const p = at(
-        a[0] + (b[0] - a[0]) * t,
-        a[1] + (b[1] - a[1]) * t,
-        a[2] + (b[2] - a[2]) * t - sag * 4 * t * (1 - t),
-      );
-      pts.push(p.x, p.y, p.z, 0.2, p.x, p.y, p.z, 0.035);
-      cols.push(0.75, 0.4, 0.16, 6, 4.4, 2.8);
-    }
+    cols.push(1, 0.72, 0.44);
   });
   const quad = new PlaneGeometry(2, 2);
   const haloGeo = new InstancedBufferGeometry();
@@ -389,85 +359,6 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
     office: shaftGroup([9.15, 11.85], -2.6, new Vector3(0.714, -0.588, -0.38)),
   };
 
-  /* ---- dust in the morning sun */
-  const nd = low ? 90 : 170,
-    dp = new Float32Array(nd * 3);
-  for (let i = 0; i < nd; i++) {
-    const a = (i * 0.61803) % 1,
-      b = (i * 0.41421) % 1,
-      c = (i * 0.73205) % 1;
-    const p = at(-4.6 + 6.8 * a, 1.2 + 5.4 * b, 0.3 + 2.6 * c);
-    dp.set([p.x, p.y, p.z], i * 3);
-  }
-  const dg = new InstancedBufferGeometry();
-  dg.index = quad.index;
-  dg.setAttribute('position', quad.attributes.position);
-  dg.setAttribute('aP', new InstancedBufferAttribute(dp, 3));
-  dg.instanceCount = nd;
-  const dustMat = new ShaderMaterial({
-    vertexShader: /* glsl */ `attribute vec3 aP; uniform float uTime; varying vec2 vQ; varying float vA; void main(){ vQ = position.xy; float s = dot(aP, vec3(3.1,1.7,2.3)); vec3 p = aP + vec3(sin(uTime*.17 + s), sin(uTime*.11 + s*2.)*.7, cos(uTime*.13 + s*1.3))*.32; vA = .35 + .65*pow(.5 + .5*sin(uTime*.6 + s*9.), 3.); vec4 mv = viewMatrix*vec4(p, 1.); mv.xy += position.xy*.011; gl_Position = projectionMatrix*mv; }`,
-    fragmentShader: /* glsl */ `varying vec2 vQ; varying float vA; uniform float uPower; void main(){ gl_FragColor = vec4(vec3(1.,.86,.66)*vA*uPower*smoothstep(1., .2, length(vQ)), 1.); }`,
-    uniforms: { uTime: U.uTime, uPower: { value: 0 } },
-    blending: AdditiveBlending,
-    transparent: true,
-    depthWrite: false,
-  });
-  const dust = new Mesh(dg, dustMat);
-  dust.frustumCulled = false;
-  dust.renderOrder = 16;
-  scene.add(dust);
-  trash.push(dg, dustMat);
-
-  /* ---- diyas: clay bowls and flames around the rangoli. In `root`, so the floor reflects them */
-  const lamps = new Group();
-  lamps.visible = false;
-  root.add(lamps);
-  const profile = [
-    [0, 0],
-    [0.03, 0],
-    [0.053, 0.014],
-    [0.06, 0.032],
-    [0.053, 0.031],
-    [0.032, 0.016],
-    [0, 0.014],
-  ].map(([x, y]) => new Vector2(x, y));
-  const bowlGeo = new LatheGeometry(profile, 20);
-  const bowlMat = new ShaderMaterial({
-    vertexShader: BOWL_VERT,
-    fragmentShader: BOWL_FRAG,
-    uniforms: { uDiya: U.uDiya, uExposure: U.uExposure },
-    side: DoubleSide,
-  });
-  const bowls = new InstancedMesh(bowlGeo, bowlMat, DIYA.count);
-  const flame = new Float32Array(DIYA.count * 4);
-  for (let i = 0; i < DIYA.count; i++) {
-    const a = (i / DIYA.count) * Math.PI * 2,
-      x = Math.cos(a) * DIYA.ring,
-      z = DIYA.z + Math.sin(a) * DIYA.ring;
-    bowls.setMatrixAt(i, new Matrix4().makeTranslation(x, 0.001, z));
-    flame.set([x, 0.07, z, i], i * 4);
-  }
-  const flameGeo = new InstancedBufferGeometry();
-  flameGeo.index = quad.index;
-  flameGeo.setAttribute('position', quad.attributes.position);
-  flameGeo.setAttribute('aFlame', new InstancedBufferAttribute(flame, 4));
-  flameGeo.instanceCount = DIYA.count;
-  const flameMat = new ShaderMaterial({
-    vertexShader: FLAME_VERT,
-    fragmentShader: FLAME_FRAG,
-    defines: { DIYA_STEPS: (DIYA.count + 2).toFixed(1) },
-    uniforms: { uTime: U.uTime, uDiya: U.uDiya },
-    blending: AdditiveBlending,
-    transparent: true,
-    depthWrite: false,
-    side: DoubleSide,
-  });
-  const flames = new Mesh(flameGeo, flameMat);
-  flames.renderOrder = 21;
-  bowls.frustumCulled = flames.frustumCulled = false;
-  lamps.add(bowls, flames);
-  trash.push(bowls, bowlGeo, bowlMat, flameGeo, flameMat);
-
   /* ---- plan drawing for the process section (set later) */
   const extras = new Group();
   scene.add(extras);
@@ -482,13 +373,11 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
     mood: 0,
     exposure: 1,
     doors: 0,
-    rangoli: 0,
     mode: 'walk',
     shaft: 1,
     reflect: 1,
     bg: null,
     balance: [1, 1, 1], // white balance, as a camera would set it for lamplight
-    diya: 0, // 0 to 1 lights the oil lamps on the doorstep one by one
   };
   const size = { w: 1, h: 1 };
   const cA = new Color(),
@@ -532,15 +421,12 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
       .set(...A.sunDir)
       .lerp(cV.set(...B.sunDir), t)
       .normalize();
-    S.uStars.value = n('stars');
-    S.uMoon.value = n('stars');
     U.uLamp.value = n('lamp');
     U.uGobo.value = n('gobo');
     haloMat.uniforms.uPower.value = n('lamp') * 0.62;
     shafts.living.m.uniforms.uPower.value = Math.max(0, 1 - Math.abs(m)) * 0.052 * (16 / shafts.living.n) * state.shaft;
     shafts.office.m.uniforms.uPower.value =
       Math.max(0, 1 - Math.abs(m - 1) * 1.4) * 0.04 * (16 / shafts.office.n) * state.shaft;
-    dustMat.uniforms.uPower.value = Math.max(0, 1 - Math.abs(m) * 0.9) * 0.5 * state.shaft;
   }
   const cV = new Vector3();
   let buildK = 1;
@@ -579,13 +465,12 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
       haloGeo.instanceCount = 4; // only this room's lamps
       sky.visible = false;
       halos.visible = U.uLamp.value > 0.02;
-      dust.visible = false;
       shafts.living.mesh.visible = shafts.office.mesh.visible = false;
       return;
     }
     show(({ part, cls }) => {
       if (cls === 'cut') return false;
-      if (part === 'facade' || part === 'floor_front') return y < 0.9;
+      if (part.startsWith('facade') || part === 'floor_front') return y < 0.9;
       if (part.startsWith('door')) return y < 1.9;
       if (part.startsWith('living') || part === 'floor_living') return y < 7.6;
       if (part.startsWith('office')) return y < 14.2;
@@ -594,7 +479,6 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
     haloGeo.instanceCount = pts.length / 4;
     sky.visible = true;
     halos.visible = U.uLamp.value > 0.02;
-    dust.visible = y > -3 && y < 7.4 && dustMat.uniforms.uPower.value > 0.01;
     shafts.living.mesh.visible = y > -4 && y < 7.2 && shafts.living.m.uniforms.uPower.value > 0.001;
     shafts.office.mesh.visible = y > 5 && y < 14 && shafts.office.m.uniforms.uPower.value > 0.001;
   }
@@ -623,9 +507,6 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
     U.uTime.value = time;
     U.uExposure.value = state.exposure;
     U.uBalance.value.fromArray(state.balance);
-    U.uDiya.value = state.mode === 'walk' ? state.diya : 0;
-    lamps.visible = U.uDiya.value > 0;
-    rang.value = state.rangoli;
     U.uBuild.value = state.mode === 'build' ? 1 : 0;
     const d = state.doors;
     pivots.door_l.g.rotation.y = d * 2.55;
@@ -640,8 +521,8 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
       floors.forEach((p) => {
         p.node.visible = false;
       });
-      const keep = [halos.visible, dust.visible, shafts.living.mesh.visible, shafts.office.mesh.visible];
-      dust.visible = shafts.living.mesh.visible = shafts.office.mesh.visible = false;
+      const keep = [halos.visible, shafts.living.mesh.visible, shafts.office.mesh.visible];
+      shafts.living.mesh.visible = shafts.office.mesh.visible = false;
       root.scale.y = -1;
       halos.scale.y = 1;
       sky.scale.y = -1;
@@ -657,7 +538,7 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
       sky.scale.y = 1;
       root.updateMatrixWorld(true);
       sky.updateMatrixWorld(true);
-      [halos.visible, dust.visible, shafts.living.mesh.visible, shafts.office.mesh.visible] = keep;
+      [halos.visible, shafts.living.mesh.visible, shafts.office.mesh.visible] = keep;
       floors.forEach((p) => {
         p.node.visible = true;
       });

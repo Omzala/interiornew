@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/projects/residential/vriund-residences", "destination": "/projects/residential/vrund-palace", "permanent": true },
+    { "source": "/projects/vriund-residences/:file", "destination": "/projects/vrund-palace/:file", "permanent": true }
+  ],
   "headers": [
     { "source": "/(assets|fonts)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
     { "source": "/(house|stills|projects|depth|og)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }] },

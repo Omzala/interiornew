@@ -60,17 +60,17 @@ export const projects = [
     ]),
   },
   {
-    slug: 'vriund-residences',
-    metaTitle: 'Vriund Residences Home Interiors | Anvee Interiors',
+    slug: 'vrund-palace',
+    metaTitle: 'Vrund Palace Home Interiors | Anvee Interiors, Vadodara',
     summary:
-      'Two Vriund homes by Anvee Interiors, Vadodara: curved sofas, a burgundy kitchen, a dining corner under a statement pendant and lit headboard walls.',
-    title: 'Vriund Residences',
+      'Two Vrund Palace homes by Anvee Interiors, Vadodara: curved sofas, a burgundy kitchen, a dining corner under a statement pendant and lit headboard walls.',
+    title: 'Vrund Palace',
     category: 'residential',
     type: 'Two Residential Properties',
-    cover: photo('vriund-residences', 1661),
+    cover: photo('vrund-palace', 1661),
     description:
-      'A collection of interiors across two Vriund properties. Sculptural seating, layered lighting and tailored storage connect the living spaces, while each kitchen and bedroom has its own material palette and character.',
-    images: gallery('vriund-residences', [
+      'A collection of interiors across two properties at Vrund Palace. Sculptural seating, layered lighting and tailored storage connect the living spaces, while each kitchen and bedroom has its own material palette and character.',
+    images: gallery('vrund-palace', [
       [1661, 'Living room with curved sofas and an arched feature wall', 'Living'],
       [1671, 'Lounge with media wall and accent chairs', 'Living'],
       [1666, 'Kitchen with burgundy cabinetry', 'Kitchen'],
