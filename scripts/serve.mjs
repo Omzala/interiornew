@@ -1,6 +1,6 @@
 /* Serves dist/ the way the host does: clean URLs, real 404s, compression. Usage: npm run preview [port] */
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { createGzip } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -24,12 +24,21 @@ const TYPES = {
   '.webmanifest': 'application/manifest+json',
   '.bin': 'application/octet-stream',
 };
+const { redirects = [] } = JSON.parse(readFileSync(path.join(dist, '..', 'vercel.json'), 'utf8'));
+const moved = (url) => {
+  for (const r of redirects) {
+    const hit = url.match(new RegExp(`^${r.source.replace(/:(\w+)/g, '(?<$1>[^/]+)')}$`));
+    if (hit) return r.destination.replace(/:(\w+)/g, (_, k) => hit.groups[k]);
+  }
+  return null;
+};
 const isFile = (f) => existsSync(f) && statSync(f).isFile();
 
 createServer((req, res) => {
   const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  if (url !== '/' && url.endsWith('/')) {
-    res.writeHead(308, { Location: url.replace(/\/+$/, '') });
+  const to = moved(url) ?? (url !== '/' && url.endsWith('/') ? url.replace(/\/+$/, '') : null);
+  if (to) {
+    res.writeHead(308, { Location: to });
     res.end();
     return;
   }

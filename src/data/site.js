@@ -22,6 +22,8 @@ export const studio = {
   street: '',
   postcode: '',
   mapsUrl: '',
+  /* Google Search Console's verification code (the content of its HTML tag). It has to stay for as long as you use it. */
+  googleVerification: '',
   /* Real profile links only, e.g. { label: 'Instagram', href: 'https://instagram.com/your-handle' }. */
   socials: [],
 };
@@ -67,7 +69,7 @@ export const testimonials = [
       'Anvee understood our family before they drew a single line. Our home is calm, beautiful and completely ours.',
     author: 'Hemang & Monika Jani',
     role: 'Vrund Palace · Residential',
-    project: null,
+    project: 'vrund-palace',
   },
   {
     quote: 'The office has changed how our team works. Clients walk in and immediately understand who we are.',

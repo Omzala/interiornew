@@ -55,8 +55,8 @@ export function Studio() {
       <div className="wrap std-grid">
         <div className="std-door" data-rv="fade">
           <Doorway
-            src={photoSrc('vriund-residences', 1759)}
-            alt="Bedroom with a lit, arched headboard wall and marble floor, Vriund Residences"
+            src={photoSrc('vrund-palace', 1759)}
+            alt="Bedroom with a lit, arched headboard wall and marble floor, Vrund Palace"
             arch={1}
             thick={0.15}
             paint="#e0b3a4"

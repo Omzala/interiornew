@@ -40,7 +40,7 @@ New photos work without a depth map: the 3D effect falls back to a generic room 
 
 - `npm run build` renders all pages to static HTML and writes `sitemap.xml`, `robots.txt` and a real `404.html`.
 - Search tags, the sitemap and link previews use `https://anveeinterior.com`. If the site ever moves, change `SITE_URL` in `src/data/site.js` or set `VITE_SITE_URL` in the host's build settings.
-- Google Search Console: set `GOOGLE_SITE_VERIFICATION` in the build settings to add the verification tag.
+- Google Search Console: the verification code is `googleVerification` in `src/data/site.js` (or set `GOOGLE_SITE_VERIFICATION` in the build settings).
 
 ## How it is put together
 

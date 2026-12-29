@@ -31,7 +31,7 @@ const kinds = [
     id: 'Turnkey',
     sub: 'Design to handover',
     icon: 'M15 5a4 4 0 1 1 0 8a4 4 0 0 1 0-8zM12.2 11.8L4 20M7 17l2 2M5 19l2 2',
-    photo: ['vriund-residences', 1759],
+    photo: ['vrund-palace', 1759],
   },
 ];
 const SPACES = {

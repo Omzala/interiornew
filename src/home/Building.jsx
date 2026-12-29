@@ -6,7 +6,7 @@ import useReveal from '../lib/useReveal';
 
 /* The portfolio as a building after dark. Every lit window is a finished project. */
 const FLOORS = [
-  { id: 'top', arch: 1, slugs: ['hiya-horizon', 'vriund-residences', 'auro-vivanta'] },
+  { id: 'top', arch: 1, slugs: ['hiya-horizon', 'vrund-palace', 'auro-vivanta'] },
   { id: 'second', arch: 0.42, slugs: ['samriddhi-60-onyx', 'aaranya-99', 'ankleshwar'] },
   {
     id: 'first',

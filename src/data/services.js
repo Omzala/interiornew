@@ -17,7 +17,7 @@ export const services = [
     sections: [
       {
         h: 'Living and dining',
-        p: 'Most homes here open from the front door straight into the living room, so it has to greet guests and still work for a family on a weekday. At Hiya Horizon we used a curved seating group and a plaster arch to give one open room a clear centre. At Vriund, a breakfast counter and a display cabinet separate the lounge from the kitchen without a wall.',
+        p: 'Most homes here open from the front door straight into the living room, so it has to greet guests and still work for a family on a weekday. At Hiya Horizon we used a curved seating group and a plaster arch to give one open room a clear centre. At Vrund Palace, a breakfast counter and a display cabinet separate the lounge from the kitchen without a wall.',
       },
       {
         h: 'Bedrooms',
@@ -36,7 +36,7 @@ export const services = [
       'Furniture, curtains and styling',
     ],
     photos: [
-      ['vriund-residences', 1671],
+      ['vrund-palace', 1671],
       ['auro-vivanta', 2214],
       ['samriddhi-60-onyx', 2225],
     ],
@@ -60,7 +60,7 @@ export const services = [
     description:
       'Kitchen design in Vadodara by Anvee Interiors: layout, cabinetry, counters and lighting, planned with the rest of your home. See four real kitchens.',
     category: 'residential',
-    hero: ['vriund-residences', 1666],
+    hero: ['vrund-palace', 1666],
     lead: 'A kitchen is the most used room in the house and the hardest one to change later. We draw it to the way your family cooks, then match it to the rooms around it.',
     sections: [
       {
@@ -69,7 +69,7 @@ export const services = [
       },
       {
         h: 'Four kitchens, four directions',
-        p: 'Hiya Horizon has grey-green base units under a patterned backsplash. The two Vriund homes went opposite ways: one in deep burgundy, the other in warm neutral tones that run into the dining corner. Aaranya 99 is compact, so a breakfast counter does the work of a table.',
+        p: 'Hiya Horizon has grey-green base units under a patterned backsplash. The two Vrund Palace homes went opposite ways: one in deep burgundy, the other in warm neutral tones that run into the dining corner. Aaranya 99 is compact, so a breakfast counter does the work of a table.',
       },
       {
         h: 'Light and storage',
@@ -85,7 +85,7 @@ export const services = [
     ],
     photos: [
       ['hiya-horizon', 2220],
-      ['vriund-residences', 1682],
+      ['vrund-palace', 1682],
       ['aaranya-99', 2201],
     ],
     faqs: [
@@ -192,7 +192,7 @@ export const services = [
     description:
       'Turnkey interiors in Vadodara: one studio for design, procurement, site work and handover. Homes, offices and restaurants by Anvee Interiors.',
     category: null,
-    hero: ['vriund-residences', 1759],
+    hero: ['vrund-palace', 1759],
     lead: 'Design, buying, site work and handover, all from one studio. You approve the drawings and the budget. We deal with the carpenter, the electrician and the delivery that turns up a day early.',
     sections: [
       {
@@ -240,12 +240,12 @@ export const services = [
     description:
       'Custom furniture in Vadodara, drawn for your room by Anvee Interiors and made by artisans: sofas, beds, dining tables, wardrobes and reception desks.',
     category: null,
-    hero: ['vriund-residences', 1684],
+    hero: ['vrund-palace', 1684],
     lead: 'Shop furniture is made to fit every room, which means it rarely fits yours. We draw pieces for the wall they stand against, and our network of artisans makes them.',
     sections: [
       {
         h: 'Drawn with the room',
-        p: 'A dining table with a fluted edge that turns the corner at Vriund. Wardrobes with arched, patterned fronts at Auro Vivanta. A reception desk that curves so nobody meets a sharp corner on the way in. Each one was designed with the space around it.',
+        p: 'A dining table with a fluted edge that turns the corner at Vrund Palace. Wardrobes with arched, patterned fronts at Auro Vivanta. A reception desk that curves so nobody meets a sharp corner on the way in. Each one was designed with the space around it.',
       },
       {
         h: 'Made here',
@@ -266,7 +266,7 @@ export const services = [
     photos: [
       ['auro-vivanta', 2219],
       ['samriddhi-60-onyx', 1474],
-      ['vriund-residences', 1844],
+      ['vrund-palace', 1844],
     ],
     faqs: [{ q: 'Who makes the furniture?', a: 'Our network of artisans, from drawings made for your room.' }],
   },

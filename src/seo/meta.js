@@ -135,7 +135,7 @@ const CATEGORY_META = {
   residential: {
     title: 'Home interior projects',
     description:
-      'Homes designed by Anvee Interiors in and around Vadodara: living rooms, kitchens and bedrooms at Hiya Horizon, Vriund, Auro Vivanta, Samriddhi 60 Onyx and more.',
+      'Homes designed by Anvee Interiors in and around Vadodara: living rooms, kitchens and bedrooms at Hiya Horizon, Vrund Palace, Auro Vivanta and more.',
   },
   commercial: {
     title: 'Office interior projects',

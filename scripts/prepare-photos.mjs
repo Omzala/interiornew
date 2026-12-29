@@ -22,7 +22,7 @@ const FOLDERS = {
   'residential/hiya horizon': 'hiya-horizon',
   'residential/Krishnapark waghodia': 'krishnapark-waghodia',
   'residential/Samriddhi 60 onyx': 'samriddhi-60-onyx',
-  'residential/vriund (2 Properties)': 'vriund-residences',
+  'residential/vriund (2 Properties)': 'vrund-palace',
   'commercial/Ahmedabad office': 'ahmedabad-office',
   'commercial/janmahal Sayajigunj office': 'janmahal-sayajigunj-office',
   'commercial/manjalpur office': 'manjalpur-office',

@@ -250,7 +250,7 @@ def living():
         for k in range(3):
             z = .7+((i*3+k*5) % 11)*.2+.35*k
             if (i+k) % 2 == 0: reg(ball(.062, 'oak', (-1.36, y, min(3.2, z)), 12), 'furn', P)
-    # relief art on the west wall: overlapping stone shapes in an oak frame (after Vriund)
+    # relief art on the west wall: overlapping stone shapes in an oak frame (after Vrund Palace)
     A = []; ay, az, s = 4.15, 1.3, 1.45; xw = -5.4
     for (dy, dz, ww, hh) in ((0, 0, s, .05), (0, s-.05, s, .05)): A += [box(.05, ww, hh, 'oak', (xw+.025, ay, az+dz), .006, 1)]
     for sd in (-1, 1): A += [box(.05, .05, s, 'oak', (xw+.025, ay+sd*(s/2-.025), az), .006, 1)]
