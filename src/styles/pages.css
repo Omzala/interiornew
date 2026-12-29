@@ -449,10 +449,14 @@
     height: 80svh;
   }
   .pj-chip {
-    padding-bottom: 18px;
+    width: 100%;
+    border-radius: 22px 22px 0 0;
+    padding: 24px var(--gutter) 10px;
   }
   .pj-about {
-    padding: 36px 0 44px;
+    position: relative;
+    margin-top: -1px; /* no hairline of photo where the two meet */
+    padding: 26px 0 44px;
   }
   .pj-about .btn {
     width: 100%;

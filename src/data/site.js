@@ -15,7 +15,6 @@ export const studio = {
   whatsapp: 'https://wa.me/919227029055',
   city: 'Vadodara',
   cityAlt: 'Baroda',
-  cityGujarati: 'વડોદરા',
   region: 'Gujarat',
   country: 'IN',
   /* Fill these in to strengthen local search: street address, PIN code and your Google Business Profile link. */

@@ -540,6 +540,57 @@ html:not(.house-on) .chip-card {
   }
 }
 /* small phones: keep the front door clear of the words above it */
+/* a phone held sideways: fewer lines, and everything clear of the header, the tabs and each other */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero-wall {
+    padding-top: 66px;
+    padding-bottom: 18px;
+  }
+  .hero-wall > * {
+    max-width: 47vw;
+  }
+  .hero-big {
+    max-width: 10.4em;
+    font-size: min(8.8vh, 3.75vw);
+    line-height: 1.08;
+  }
+  .hero-sub {
+    margin-top: 0.5em;
+    font-size: 17px;
+  }
+  .hero-cta {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .hero-cta > * {
+    min-height: 48px;
+    white-space: nowrap;
+  }
+  .hero-wall ~ .walk-cue {
+    display: none;
+  }
+  .house-on .look-hint {
+    left: max(var(--edge), env(safe-area-inset-left));
+    top: 66px;
+    transform: none;
+  }
+  .house-on .rooms {
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .house-on .chip {
+    bottom: 72px;
+    width: max(34vw, 292px);
+  }
+  .chip-card .btn {
+    min-height: 48px;
+  }
+}
+@media (max-width: 740px) and (max-height: 480px) and (orientation: landscape) {
+  .hero-cta .btn-line {
+    display: none;
+  }
+}
 @media (max-width: 640px) and (max-height: 720px) and (orientation: portrait) {
   .hero-wall {
     padding-top: 72px;
