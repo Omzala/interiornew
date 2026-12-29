@@ -54,7 +54,7 @@ def dilate(c, m, n=10):
 
 
 def steady(c, m, sigma, thick=22):
-    """Narrow pieces (mouldings, rails, slats) are too thin for the denoiser, so average them within themselves."""
+    """Narrow pieces (mouldings, rails, slats) give the denoiser little to go on, so average them within themselves."""
     n, lab = cv2.connectedComponents(m.astype(np.uint8), connectivity=4)
     d = cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 3)
     mx = np.zeros(n, np.float32)
@@ -86,8 +86,10 @@ def encode(path, out, res, sizes, quality):
     a = np.load(path).astype(np.float32)
     m = (a[..., 3] > 0.5) & lit(atlas, res)
     c = np.nan_to_num(a[..., :3], nan=0, posinf=0, neginf=0)
+    # denoise first (blurring earlier would hide the grain from the denoiser), then even out the narrow pieces;
     # lamplight is noisier than sunlight but has no hard edges, so it can be averaged over a longer stretch
-    c = denoise(dilate(steady(c, m, 7 if mood in ('evening', 'night') else 2.8), m, 26))
+    c = denoise(dilate(c, m, 26))
+    c = dilate(steady(c, m, 6 if mood in ('evening', 'night') else 3), m, 12)
     scale = float(np.clip(np.percentile(c[m], 99.7), 0.25, 6))
     e = np.sqrt(np.clip(c / scale, 0, 1))
     for s in sizes:

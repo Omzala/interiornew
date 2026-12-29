@@ -103,13 +103,7 @@ export default function Consultation() {
   const photo = kinds.find((k) => k.id === f.kind)?.photo ?? ['samriddhi-60-onyx', 2225];
 
   return (
-    <section
-      className="cs"
-      data-step={step}
-      style={{ '--s': step }}
-      data-tone="light"
-      data-ground={GROUND[step]}
-    >
+    <section className="cs" data-step={step} style={{ '--s': step }} data-tone="light" data-ground={GROUND[step]}>
       <div className="cs-arches" aria-hidden="true">
         <i />
         <i />

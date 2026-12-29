@@ -414,6 +414,37 @@
 
 /* phones: photos run edge to edge */
 @media (max-width: 640px) {
+  .ph {
+    padding: 92px 0 26px;
+  }
+  .tabs {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 20px calc(var(--gutter) * -1) 0;
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tabs a {
+    align-items: center;
+    min-height: 46px;
+    padding: 3px 18px 0;
+    border-radius: 99px;
+    box-shadow: inset 0 0 0 1.5px var(--line);
+    font-size: 16.5px;
+    white-space: nowrap;
+  }
+  .tabs a::after {
+    display: none;
+  }
+  .tabs a[aria-current] {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: none;
+  }
   .pj {
     height: 80svh;
   }

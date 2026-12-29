@@ -24,8 +24,8 @@
 .stage.is-live canvas {
   opacity: 1;
 }
-.stage:not([data-zone]) canvas,
-.stage[data-zone=''] canvas {
+/* a hidden canvas forgets its picture, so it only shows again once a new one has been drawn */
+.stage:not(.is-drawn) canvas {
   visibility: hidden;
 }
 .stage-poster img {

@@ -304,6 +304,66 @@
     background: var(--card);
   }
 }
+/* phones: one clear column, with the way forward always under the thumb */
+@media (max-width: 640px) {
+  .cs-arches {
+    display: none;
+  }
+  .cs-grid {
+    padding-top: 80px;
+    padding-bottom: 0;
+  }
+  .cs-main {
+    min-height: calc(100svh - 80px);
+    gap: 18px;
+  }
+  .cs-kinds button {
+    min-height: 146px;
+  }
+  .cs-spaces button,
+  .cs-area span {
+    min-height: 50px;
+  }
+  #cs-form {
+    gap: 18px;
+  }
+  .cs-brief {
+    border-top: 0;
+    padding-top: 0;
+    color: var(--ink-soft);
+  }
+  .cs-nav {
+    position: sticky;
+    bottom: 0;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 14px;
+    margin: auto calc(var(--gutter) * -1) 0;
+    padding: 12px var(--gutter) max(14px, env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--at, var(--linen)) 22%);
+  }
+  .cs[data-step='0'] {
+    background: var(--linen);
+  }
+  .cs[data-step='1'] {
+    --at: var(--beige);
+    background: var(--beige);
+  }
+  .cs[data-step='2'] {
+    --at: #dfd9cc;
+    background: #dfd9cc;
+  }
+  .cs-nav:empty {
+    display: none;
+  }
+  .cs-nav .btn {
+    flex: 1;
+    padding-inline: 18px;
+    white-space: normal;
+    text-align: left;
+    line-height: 1.15;
+  }
+}
 @media (max-width: 360px) {
   .cs-kinds {
     grid-template-columns: 1fr;

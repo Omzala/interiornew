@@ -8,7 +8,7 @@ export const PAINTS = {
   terrace: '#e2d8c7',
 };
 /** White balance: neutral by day, a little cooler under lamps so paint keeps its own colour. */
-export const BALANCE = { day: [1, 1, 1], lamps: [0.93, 1, 1.13], dusk: [1.04, 1, 0.92] };
+export const BALANCE = { day: [1.01, 0.985, 1.035], lamps: [0.94, 0.985, 1.13], dusk: [1.03, 0.99, 0.96] };
 export const FABRICS = { camel: '#b4946e', olive: '#85856a', stone: '#cfc5b5', charcoal: '#57514a' };
 
 const dir = (el, az) => {

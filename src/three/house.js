@@ -359,35 +359,6 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
     office: shaftGroup([9.15, 11.85], -2.6, new Vector3(0.714, -0.588, -0.38)),
   };
 
-  /* ---- dust in the morning sun */
-  const nd = low ? 90 : 170,
-    dp = new Float32Array(nd * 3);
-  for (let i = 0; i < nd; i++) {
-    const a = (i * 0.61803) % 1,
-      b = (i * 0.41421) % 1,
-      c = (i * 0.73205) % 1;
-    const p = at(-4.6 + 6.8 * a, 1.2 + 5.4 * b, 0.3 + 2.6 * c);
-    dp.set([p.x, p.y, p.z], i * 3);
-  }
-  const dg = new InstancedBufferGeometry();
-  dg.index = quad.index;
-  dg.setAttribute('position', quad.attributes.position);
-  dg.setAttribute('aP', new InstancedBufferAttribute(dp, 3));
-  dg.instanceCount = nd;
-  const dustMat = new ShaderMaterial({
-    vertexShader: /* glsl */ `attribute vec3 aP; uniform float uTime; varying vec2 vQ; varying float vA; void main(){ vQ = position.xy; float s = dot(aP, vec3(3.1,1.7,2.3)); vec3 p = aP + vec3(sin(uTime*.17 + s), sin(uTime*.11 + s*2.)*.7, cos(uTime*.13 + s*1.3))*.32; vA = .35 + .65*pow(.5 + .5*sin(uTime*.6 + s*9.), 3.); vec4 mv = viewMatrix*vec4(p, 1.); mv.xy += position.xy*.011; gl_Position = projectionMatrix*mv; }`,
-    fragmentShader: /* glsl */ `varying vec2 vQ; varying float vA; uniform float uPower; void main(){ gl_FragColor = vec4(vec3(1.,.86,.66)*vA*uPower*smoothstep(1., .2, length(vQ)), 1.); }`,
-    uniforms: { uTime: U.uTime, uPower: { value: 0 } },
-    blending: AdditiveBlending,
-    transparent: true,
-    depthWrite: false,
-  });
-  const dust = new Mesh(dg, dustMat);
-  dust.frustumCulled = false;
-  dust.renderOrder = 16;
-  scene.add(dust);
-  trash.push(dg, dustMat);
-
   /* ---- plan drawing for the process section (set later) */
   const extras = new Group();
   scene.add(extras);
@@ -456,7 +427,6 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
     shafts.living.m.uniforms.uPower.value = Math.max(0, 1 - Math.abs(m)) * 0.052 * (16 / shafts.living.n) * state.shaft;
     shafts.office.m.uniforms.uPower.value =
       Math.max(0, 1 - Math.abs(m - 1) * 1.4) * 0.04 * (16 / shafts.office.n) * state.shaft;
-    dustMat.uniforms.uPower.value = Math.max(0, 1 - Math.abs(m) * 0.9) * 0.5 * state.shaft;
   }
   const cV = new Vector3();
   let buildK = 1;
@@ -495,7 +465,6 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
       haloGeo.instanceCount = 4; // only this room's lamps
       sky.visible = false;
       halos.visible = U.uLamp.value > 0.02;
-      dust.visible = false;
       shafts.living.mesh.visible = shafts.office.mesh.visible = false;
       return;
     }
@@ -510,7 +479,6 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
     haloGeo.instanceCount = pts.length / 4;
     sky.visible = true;
     halos.visible = U.uLamp.value > 0.02;
-    dust.visible = y > -3 && y < 7.4 && dustMat.uniforms.uPower.value > 0.01;
     shafts.living.mesh.visible = y > -4 && y < 7.2 && shafts.living.m.uniforms.uPower.value > 0.001;
     shafts.office.mesh.visible = y > 5 && y < 14 && shafts.office.m.uniforms.uPower.value > 0.001;
   }
@@ -553,8 +521,8 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
       floors.forEach((p) => {
         p.node.visible = false;
       });
-      const keep = [halos.visible, dust.visible, shafts.living.mesh.visible, shafts.office.mesh.visible];
-      dust.visible = shafts.living.mesh.visible = shafts.office.mesh.visible = false;
+      const keep = [halos.visible, shafts.living.mesh.visible, shafts.office.mesh.visible];
+      shafts.living.mesh.visible = shafts.office.mesh.visible = false;
       root.scale.y = -1;
       halos.scale.y = 1;
       sky.scale.y = -1;
@@ -570,7 +538,7 @@ export async function createHouse(canvas, { quality = 'high', dpr = 1, signal } 
       sky.scale.y = 1;
       root.updateMatrixWorld(true);
       sky.updateMatrixWorld(true);
-      [halos.visible, dust.visible, shafts.living.mesh.visible, shafts.office.mesh.visible] = keep;
+      [halos.visible, shafts.living.mesh.visible, shafts.office.mesh.visible] = keep;
       floors.forEach((p) => {
         p.node.visible = true;
       });

@@ -43,12 +43,7 @@ export default function Services() {
         {services.map((s, i) => {
           const [wall, reveal] = PAINT[i];
           return (
-            <TLink
-              key={s.slug}
-              to={`/services/${s.slug}`}
-              className="sv"
-              style={{ '--wall': wall }}
-            >
+            <TLink key={s.slug} to={`/services/${s.slug}`} className="sv" style={{ '--wall': wall }}>
               <span className="wrap sv-in">
                 <span className="sv-text" data-rv>
                   <h2 className="h-lg">{s.name}</h2>

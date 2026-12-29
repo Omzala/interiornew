@@ -44,9 +44,7 @@ export default function MobileDock() {
   if (off) return null;
   return (
     <div className={`dock${typing || doubled ? ' is-away' : ''}`} role="group" aria-label="Quick contact">
-      <DoorLink to="/consultation">
-        Book a consultation
-      </DoorLink>
+      <DoorLink to="/consultation">Book a consultation</DoorLink>
       <a href={studio.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
         <Chat size={20} />
       </a>

@@ -52,9 +52,7 @@ export default function Contact() {
           <h2 id="contact-title" className="h-lg">
             Start your project
           </h2>
-          <p>
-            A few details are enough. Your message goes straight to {studio.owner.split(' ')[0]}’s WhatsApp.
-          </p>
+          <p>A few details are enough. Your message goes straight to {studio.owner.split(' ')[0]}’s WhatsApp.</p>
           <fieldset className="pick">
             <legend>What is it?</legend>
             {kinds.map((k) => (

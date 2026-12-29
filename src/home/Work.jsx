@@ -10,13 +10,40 @@ import useReveal from '../lib/useReveal';
 /* The portfolio as the front of a building on wide screens, and as windows to swipe through on phones.
    Each row: how the tops are shaped, then project and width in twelfths. */
 const ROWS = [
-  { round: true, items: [['hiya-horizon', 4], ['vrund-palace', 4], ['auro-vivanta', 4]] },
-  { round: false, items: [['samriddhi-60-onyx', 4], ['aaranya-99', 4], ['ankleshwar', 4]] },
   {
     round: true,
-    items: [['janmahal-sayajigunj-office', 3], ['manjalpur-office', 3], ['racecourse-office', 3], ['ahmedabad-office', 3]],
+    items: [
+      ['hiya-horizon', 4],
+      ['vrund-palace', 4],
+      ['auro-vivanta', 4],
+    ],
   },
-  { round: false, items: [['studio', 3], ['krishnapark-waghodia', 4], ['jayant-packing', 3], ['yours', 2]] },
+  {
+    round: false,
+    items: [
+      ['samriddhi-60-onyx', 4],
+      ['aaranya-99', 4],
+      ['ankleshwar', 4],
+    ],
+  },
+  {
+    round: true,
+    items: [
+      ['janmahal-sayajigunj-office', 3],
+      ['manjalpur-office', 3],
+      ['racecourse-office', 3],
+      ['ahmedabad-office', 3],
+    ],
+  },
+  {
+    round: false,
+    items: [
+      ['studio', 3],
+      ['krishnapark-waghodia', 4],
+      ['jayant-packing', 3],
+      ['yours', 2],
+    ],
+  },
 ];
 const PLACE = Object.fromEntries(
   ROWS.flatMap((r, row) => r.items.map(([slug, span]) => [slug, { row, span, round: r.round }])),

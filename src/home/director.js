@@ -30,6 +30,8 @@ const exposureAt = (mood) => {
   const i = Math.min(2, Math.floor(mood));
   return lerp(ROOM_EXPOSURE[i], ROOM_EXPOSURE[i + 1], clamp(mood - i));
 };
+/** Neutral by day, corrected for lamplight by `share` once the lamps are on. */
+const balanceAt = (mood, share) => BALANCE.day.map((v, i) => lerp(v, BALANCE.lamps[i], span(mood, 1, 2) * share));
 const blankPose = () => ({ cam: [0, 0, 0], look: [0, 0, 0] });
 
 export function directHouse(stage, canvas) {
@@ -58,13 +60,14 @@ export function directHouse(stage, canvas) {
     Math.min(window.innerWidth, window.innerHeight) < 700 ||
     (navigator.deviceMemory ?? 8) <= 4;
   const quality = modest ? 'low' : 'high';
-  let ratio = Math.min(window.devicePixelRatio || 1, modest ? 1.5 : 1.75);
+  let ratio = Math.min(window.devicePixelRatio || 1, 1.75);
 
   let house = null,
     plan = null,
     dimensions = [],
     born = 0,
     asleep = 0, // set while the system has taken the graphics context away
+    drawn = false, // whether the stage has a picture for the current stretch of the page
     dead = false;
   let zone = '',
     doors = 0,
@@ -196,7 +199,6 @@ export function directHouse(stage, canvas) {
       doors,
       shaft: 1,
       reflect: 1,
-      balance: BALANCE.day,
     });
     const sway = 0.09 + 0.16 * (1 - span(p, 0.05, 0.14));
     now_.cam[0] += eye.x * sway;
@@ -213,6 +215,7 @@ export function directHouse(stage, canvas) {
     }
     aim(now_);
     s.mood = house.settle(now_.mood, dt);
+    s.balance = balanceAt(s.mood, 0.6);
     house.render(time);
     paintHeadline(p);
   }
@@ -261,7 +264,7 @@ export function directHouse(stage, canvas) {
     aim(now_);
     s.mood = house.settle(hour, dt);
     s.exposure = lerp(1.45, exposureAt(s.mood), span(p, 0.7, 0.9));
-    s.balance = BALANCE.day.map((v, i) => lerp(v, BALANCE.lamps[i], span(s.mood, 1, 2)));
+    s.balance = balanceAt(s.mood, 1);
     look.ease(dt);
     house.render(time);
 
@@ -315,6 +318,10 @@ export function directHouse(stage, canvas) {
     if (next !== zone) {
       zone = next;
       stage.dataset.zone = zone;
+      if (!zone) {
+        stage.classList.remove('is-drawn');
+        drawn = false;
+      }
       root.classList.toggle('dock-off', Boolean(zone) && zone !== 'walk');
       turn.to = turn.now = 0;
       if (zone === 'contact') doors = look.knock;
@@ -344,6 +351,10 @@ export function directHouse(stage, canvas) {
     if (zone === 'walk') drawWalk(time, dt, at.walk);
     else if (zone === 'process') drawProcess(time, dt, at.process);
     else drawContact(time, dt);
+    if (!drawn) {
+      drawn = true;
+      requestAnimationFrame(() => zone && stage.classList.add('is-drawn'));
+    }
     keepPace(dt);
   }
 
@@ -365,7 +376,8 @@ export function directHouse(stage, canvas) {
   /** Phones take WebGL away from pages in the background. Show the picture until it is given back. */
   const onLost = (e) => {
     e.preventDefault();
-    stage.classList.remove('is-live');
+    stage.classList.remove('is-live', 'is-drawn');
+    drawn = false;
     clearTimeout(asleep);
     asleep = setTimeout(() => root.classList.remove('house-on'), 12000); // not coming back: use the pictures
   };
@@ -452,7 +464,7 @@ export function directHouse(stage, canvas) {
     if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
     else clearTimeout(idle);
     root.classList.remove('dock-off');
-    stage.classList.remove('is-live');
+    stage.classList.remove('is-live', 'is-drawn');
     look.detach();
     plan?.dispose();
     house?.dispose();

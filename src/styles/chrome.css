@@ -209,6 +209,10 @@
   opacity: 0;
   transition: opacity 0.35s 0.1s;
 }
+.mn.is-open .mn-room {
+  opacity: 1;
+  transition: opacity 0.05s 0.26s;
+}
 .mn-links {
   display: grid;
 }
