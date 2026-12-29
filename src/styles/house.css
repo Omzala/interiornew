@@ -28,6 +28,12 @@
 .stage:not(.is-drawn) canvas {
   visibility: hidden;
 }
+/* Without a graphics chip, Chromium trims a canvas at the wrong end once a fully opaque section covers part of it, and
+   shows a black band. A shadow too faint to see keeps the sections that slide over the house from counting as opaque. */
+.house-on main > section:not(#walk, #process, #contact),
+.house-on main ~ footer {
+  box-shadow: 0 0 0 1px rgb(120 100 80 / 0.02);
+}
 .stage-poster img {
   position: absolute;
   top: 0;
