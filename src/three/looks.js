@@ -8,7 +8,7 @@ export const PAINTS = {
   terrace: '#e2d8c7',
 };
 /** White balance: neutral by day, a little cooler under lamps so paint keeps its own colour. */
-export const BALANCE = { day: [1.01, 0.985, 1.035], lamps: [0.94, 0.985, 1.13], dusk: [1.03, 0.99, 0.96] };
+export const BALANCE = { day: [1.03, 0.99, 1], lamps: [0.95, 0.985, 1.12], dusk: [0.98, 1, 1.06] };
 export const FABRICS = { camel: '#b4946e', olive: '#85856a', stone: '#cfc5b5', charcoal: '#57514a' };
 
 const dir = (el, az) => {
@@ -62,10 +62,10 @@ export const MOODS = [
     envWin: '#ffd2a6',
     envK: 0.4,
     envW: 1.0,
-    zen: '#b4c8dd',
-    hor: '#fff0de',
-    ground: '#8d947d',
-    skyK: 1.12,
+    zen: '#9cc0e8',
+    hor: '#ffe6c8',
+    ground: '#93997f',
+    skyK: 1.35,
     sunCol: '#ffb87c',
     sunK: 1.4,
     sunDir: dir(7, -80),
@@ -80,10 +80,10 @@ export const MOODS = [
     envWin: '#a9b8d2',
     envK: 0.3,
     envW: 0.5,
-    zen: '#a2b8d2',
-    hor: '#ffe7d0',
-    ground: '#80866f',
-    skyK: 0.98,
+    zen: '#8fb0d8',
+    hor: '#ffd9b8',
+    ground: '#838870',
+    skyK: 1.05,
     sunCol: '#e8b896',
     sunK: 0.35,
     sunDir: dir(-6, -60),

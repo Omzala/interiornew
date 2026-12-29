@@ -24,7 +24,7 @@ const STOPS = [
 /** Where each step of the process section begins, and where the last one ends. */
 const STEPS = [0, 0.2, 0.45, 0.7, 0.9];
 /** Exposure for morning, afternoon, evening and night in the finished room. */
-const ROOM_EXPOSURE = [1.5, 1.35, 1.5, 1.8];
+const ROOM_EXPOSURE = [1.56, 1.4, 1.56, 1.3];
 
 const exposureAt = (mood) => {
   const i = Math.min(2, Math.floor(mood));
@@ -215,7 +215,7 @@ export function directHouse(stage, canvas) {
     }
     aim(now_);
     s.mood = house.settle(now_.mood, dt);
-    s.balance = balanceAt(s.mood, 0.6);
+    s.balance = balanceAt(s.mood, 0.5);
     house.render(time);
     paintHeadline(p);
   }

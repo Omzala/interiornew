@@ -70,7 +70,8 @@ const list = [
         st.bg = kind === 'B' ? '#f9f6f0' : null;
         st.shaft = kind === 'B' ? 0 : 1;
         st.doors = extra.doors ?? 1;
-        st.balance = kind === 'F' ? BALANCE.dusk : BALANCE.day;
+        const lamps = Math.min(1, Math.max(0, o.mood - 1)) * 0.5;
+        st.balance = kind === 'F' ? BALANCE.dusk : BALANCE.day.map((v, i) => v + (BALANCE.lamps[i] - v) * lamps);
         const u = H.uniforms;
         u.uClay.value = kind === 'B' ? 1 : 0;
         u.uWipe.value = kind === 'B' ? 0.55 : 1;

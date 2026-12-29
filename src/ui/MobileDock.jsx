@@ -32,7 +32,9 @@ export default function MobileDock() {
       setDoubled(seen.size > 0);
     });
     const t = setTimeout(() => {
-      const own = document.querySelectorAll(OWN);
+      // inside the 3D house the room cards come and go, and the walk itself decides when this bar shows
+      const walking = document.documentElement.classList.contains('house-on');
+      const own = [...document.querySelectorAll(OWN)].filter((n) => !(walking && n.closest('[data-stop]')));
       own.forEach((n) => io.observe(n));
       if (!own.length) setDoubled(false);
     }, 60);
